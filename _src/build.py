@@ -377,10 +377,10 @@ BAG_PREVIEW = """<svg viewBox="0 0 600 380" class="bagsvg" role="img" aria-label
 </svg>"""
 
 page("custom-team-hockey-bags", "/custom-team-hockey-bags", "Custom Team Hockey Bags: Your Logo & Colors | AllBagsNorth",
-     "Design custom hockey bags for your team: upload your logo, pick your team colors and add names and numbers. 6-bag minimum. We'll send a mockup and quote.",
+     "Design custom hockey bags for your team: upload your logo, pick your team colors and add names and numbers. 10-bag minimum. We'll send a mockup and quote.",
 f"""
 <div class="pagehead"><div class="wrap"><span class="kicker">Custom / new team</span><h1>Design your team's bag</h1>
-<p class="muted" style="max-width:42em">Don't see your team? Upload your logo, pick your colors and we'll send you a mockup and quote, usually within 1 business day. <strong>New team logos have a 6-bag minimum.</strong></p></div></div>
+<p class="muted" style="max-width:42em">Don't see your team? Upload your logo, pick your colors and we'll send you a mockup and quote, usually within 1 business day. <strong>New team logos have a 10-bag minimum.</strong></p></div></div>
 <section><div class="wrap custom-grid">
   <div class="preview-col">
     <div class="preview-card" style="--b1:#111111;--b2:#ffffff">
@@ -400,7 +400,7 @@ f"""
       <fieldset><legend>1. Bag color</legend>{swatches("color1", "Black")}</fieldset>
       <fieldset><legend>2. Accent color <span class="hint" style="font-weight:500">(straps &amp; trim · zippers are black)</span></legend>{swatches("color2", "White")}</fieldset>
       <div class="row2">
-        <div><label for="quantity">Number of bags (6 minimum)</label><input id="quantity" name="quantity" type="number" min="6" value="6" required></div>
+        <div><label for="quantity">Number of bags (10 minimum)</label><input id="quantity" name="quantity" type="number" min="10" value="10" required></div>
         <div><label for="personalization">Names &amp; numbers</label>
           <select id="personalization" name="personalization"><option>None</option><option>Iron-on name / number</option><option>Embroidered name / number</option></select></div>
       </div>
