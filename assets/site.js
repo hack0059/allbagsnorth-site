@@ -25,7 +25,12 @@
           '<button class="btn" type="button" data-buy>Buy now</button></div>' +
           '<p class="hcard-note" data-msg hidden></p>' +
         '</div></article>';
-    }).join("");
+    }).join("") + (only ? "" :
+      '<a class="hcard hcard-custom" href="/custom-team-hockey-bags">' +
+        '<div class="hcard-top"><span class="hcard-team">Custom / new team</span><span class="hcard-nick">Any team</span></div>' +
+        '<div class="hcard-photo custom-art"><span>+</span><b>Your logo</b><small>Your colors</small></div>' +
+        '<div class="hcard-body"><p style="margin:0">Don\'t see your team? Upload your logo, pick your team colors and we\'ll send a mockup and quote.</p>' +
+        '<span class="btn" style="margin-top:auto">Design your bag</span></div></a>');
 
     box.addEventListener("change", function (e) {
       if (e.target.type !== "radio") return;
@@ -74,7 +79,43 @@
   var msg = document.querySelector("[data-form-msg]");
   if (msg) {
     if (/[?&]sent=1/.test(location.search)) { msg.hidden = false; msg.textContent = "Thanks! We got your message and will reply within 1 business day."; }
+    if (/[?&]error=file/.test(location.search)) { msg.hidden = false; msg.textContent = "That logo file couldn't be uploaded. Use a PNG, JPG, SVG, PDF, AI or EPS under 10 MB, or email it to support@allbagsnorth.com."; }
+    if (/[?&]sent=1/.test(location.search) && document.getElementById("customForm")) { msg.textContent = "Thanks! We got your logo and colors and will send a mockup and quote within 1 business day."; }
     if (/[?&]error=1/.test(location.search)) { msg.hidden = false; msg.textContent = "Sorry, something went wrong. Please email support@allbagsnorth.com."; }
   }
+  // ---- Custom bag live preview ----
+  var cf = document.getElementById("customForm"), pc = document.querySelector(".preview-card");
+  if (cf && pc) {
+    var hexOf = function (name) {
+      var r = cf.querySelector('input[name="' + name + '"]:checked');
+      if (!r) return "";
+      if (r.hasAttribute("data-other")) { var p = cf.querySelector('[data-picker="' + name + '"]'); return p ? p.value : ""; }
+      return r.getAttribute("data-hex") || "";
+    };
+    var paint = function () {
+      pc.style.setProperty("--b1", hexOf("color1") || "#111111");
+      pc.style.setProperty("--b2", hexOf("color2") || "#ffffff");
+      pc.style.setProperty("--b3", hexOf("color3") || "transparent");
+    };
+    cf.addEventListener("change", paint); cf.addEventListener("input", function (e) {
+      if (e.target.matches("[data-picker]")) {
+        var other = e.target.closest(".sw-other").querySelector("input[type=radio]"); other.checked = true;
+      }
+      paint();
+    });
+    var file = cf.querySelector("#logo"), img = pc.querySelector("[data-logo-img]"), hint = pc.querySelector("[data-logo-hint]"), ring = pc.querySelector("[data-logo-ring]");
+    file.addEventListener("change", function () {
+      var f = file.files && file.files[0];
+      if (!f) { img.style.display = "none"; hint.style.display = ""; ring.style.display = ""; return; }
+      if (f.size > 10 * 1024 * 1024) { alert("Please choose a logo under 10 MB."); file.value = ""; return; }
+      if (/^image\//.test(f.type)) {
+        var rd = new FileReader();
+        rd.onload = function () { img.setAttribute("href", rd.result); img.style.display = ""; hint.style.display = "none"; ring.style.display = "none"; };
+        rd.readAsDataURL(f);
+      } else { img.style.display = "none"; hint.textContent = "Logo file attached ✓"; hint.style.display = ""; }
+    });
+    paint();
+  }
+
   var y = document.querySelector("[data-year]"); if (y) y.textContent = new Date().getFullYear();
 })();

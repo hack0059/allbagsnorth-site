@@ -29,7 +29,7 @@ def _v(rel):
 
 TEAM_LINKS = "".join(f'<a href="/{t["slug"]}">{t["page_title"]}</a><br>' for t in TEAMS)
 
-NAV = [("/", "Home"), ("/shop", "Shop"), ("/about", "About"), ("/order", "Team orders")]
+NAV = [("/", "Home"), ("/shop", "Shop"), ("/custom-team-hockey-bags", "Custom"), ("/order", "Team orders")]
 NAV_CTA = ("/shop", "Shop bags")
 
 PUCK = '<svg class="puck" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="20" rx="14" ry="6" fill="#0b0d10"/><rect x="2" y="13" width="28" height="7" fill="#0b0d10"/><ellipse cx="16" cy="13" rx="14" ry="6" fill="#2a313b"/><ellipse cx="16" cy="13" rx="9" ry="3.6" fill="none" stroke="#b8442f" stroke-width="1.6"/></svg>'
@@ -87,7 +87,7 @@ def page(slug, path, title, desc, body, extra_head=""):
   <div class="cols">
     <div><a class="logo" href="/">{PUCK}AllBags<span>North</span></a>
       <p style="margin-top:12px">Custom team hockey bags with your logo, name and number, organized compartments and a hidden AirTag pocket.</p></div>
-    <div><strong>Team bags</strong>{TEAM_LINKS}<a href="/order">Other teams</a></div>
+    <div><strong>Team bags</strong>{TEAM_LINKS}<a href="/custom-team-hockey-bags">Custom / new team</a></div>
     <div><strong>Info</strong><a href="/shop">Shop all</a><br><a href="/about">About us</a><br><a href="/order">Team orders</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></div>
   </div>
   <div class="legal">&copy; <span data-year>{datetime.date.today().year}</span> AllBagsNorth &middot; <a href="/terms">Terms &amp; conditions</a> &middot; <a href="/privacy">Privacy policy</a></div>
@@ -127,7 +127,7 @@ f"""
     <span class="kicker">Custom team hockey bags</span>
     <h1>Your team.<br>Your name.<br><span class="red">Your bag.</span></h1>
     <p class="lead">Hockey bags in your team's colors with the team logo, plus your player's name and number, embroidered or iron-on. Divided compartments keep gear organized, and a hidden AirTag pocket keeps the bag from going missing.</p>
-    <div class="ctas"><a class="btn" href="/shop">Shop team bags</a><a class="btn ghost" href="/order">Team order</a></div>
+    <div class="ctas"><a class="btn" href="/shop">Shop team bags</a><a class="btn ghost" href="/custom-team-hockey-bags">Custom team</a></div>
     <ul class="chips"><li>Team logo</li><li>Name &amp; number</li><li>AirTag pocket</li><li>Divided compartments</li></ul>
   </div>
   <div class="hero-photo">
@@ -140,7 +140,7 @@ f"""
   <div class="section-head"><div><span class="kicker">Shop by team</span><h2>Pick your team</h2></div>
   <a class="btn ghost" href="/shop">All team bags</a></div>
   <div class="cards" data-products></div>
-  <p class="muted" style="margin-top:24px">Don't see your team? <a href="/order">We make bags for any team or association</a> in your colors with your logo.</p>
+  <p class="muted" style="margin-top:24px">Don't see your team? <a href="/custom-team-hockey-bags">Design one with your logo and colors</a> in your colors with your logo.</p>
 </div></section>
 
 <section><div class="wrap">
@@ -175,7 +175,7 @@ f"""
 <section><div class="wrap">
   <div class="section-head"><div><span class="kicker">How it works</span><h2>Three periods and you're done</h2></div></div>
   <div class="scoreboard">
-    <div class="period"><div class="lbl">1st period</div><div class="num">01</div><h3>Pick your team</h3><p>Choose your team's bag, or start a custom order for any team.</p></div>
+    <div class="period"><div class="lbl">1st period</div><div class="num">01</div><h3>Pick your team</h3><p>Choose your team's bag, or upload any team's logo and colors.</p></div>
     <div class="period"><div class="lbl">2nd period</div><div class="num">02</div><h3>Add name &amp; number</h3><p>Choose bag only, iron-on, or embroidered name and number.</p></div>
     <div class="period"><div class="lbl">3rd period</div><div class="num">03</div><h3>Check out</h3><p>Pay securely with card or PayPal. Reply to your confirmation email with the name and number.</p></div>
     <div class="period"><div class="lbl">Final</div><div class="num">W</div><h3>Hit the ice</h3><p>Your bag is made and ships to you, ready for the season.</p></div>
@@ -192,7 +192,7 @@ f"""
 <p class="muted" style="max-width:40em">Pick your team (tap the team name for its page), then choose bag only, iron-on name and number, or embroidered name and number. Every bag has divided compartments and a hidden AirTag pocket.</p></div></div>
 <section><div class="wrap">
   <div class="cards" data-products></div>
-  <div class="notice" style="margin-top:32px"><strong>Name &amp; number:</strong> after checkout, reply to your order confirmation email (or email <a href="mailto:{EMAIL}">{EMAIL}</a>) with the exact name and number to put on the bag. <strong>Different team?</strong> <a href="/order">Start a custom team order</a>.</div>
+  <div class="notice" style="margin-top:32px"><strong>Name &amp; number:</strong> after checkout, reply to your order confirmation email (or email <a href="mailto:{EMAIL}">{EMAIL}</a>) with the exact name and number to put on the bag. <strong>Different team?</strong> <a href="/custom-team-hockey-bags">Upload your logo and colors</a>.</div>
 </div></section>
 {REVIEW}
 """)
@@ -314,18 +314,90 @@ f"""
     <p><strong>Can I pay with PayPal?</strong> Yes, checkout accepts cards and PayPal.</p>
   </div>
 </div></section>
-<section class="white"><div class="wrap"><p class="muted" style="margin:0"><strong>Other team bags:</strong> {others} &middot; <a href="/order">Don't see your team?</a></p></div></section>
+<section class="white"><div class="wrap"><p class="muted" style="margin:0"><strong>Other team bags:</strong> {others} &middot; <a href="/custom-team-hockey-bags">Don't see your team? Design a custom bag</a></p></div></section>
 """, head)
 
 for _t in TEAMS:
     team_page(_t)
+
+COLORS = [("Black","#111111"),("White","#ffffff"),("Navy","#13294b"),("Royal blue","#1d4fa3"),("Red","#c8102e"),("Maroon","#6d1a2b"),
+          ("Kelly green","#1f8a3b"),("Forest green","#1d4d2f"),("Gold","#f2b81d"),("Orange","#e8641b"),("Purple","#4b2a7a"),("Silver / grey","#9aa3ad")]
+def swatches(name, default, optional=False):
+    out = []
+    if optional:
+        out.append(f'<label class="sw sw-none" title="None"><input type="radio" name="{name}" value="" data-hex="" checked><span>None</span></label>')
+    for n, h in COLORS:
+        chk = " checked" if (n == default and not optional) else ""
+        out.append(f'<label class="sw" title="{n}"><input type="radio" name="{name}" value="{n}" data-hex="{h}"{chk}><span style="--h:{h}"></span><em>{n}</em></label>')
+    out.append(f'<label class="sw sw-other" title="Other"><input type="radio" name="{name}" value="Other" data-other><span class="pick"><input type="color" value="#777777" aria-label="Pick exact color for {name}" data-picker="{name}"></span><em>Other</em></label>')
+    return '<div class="swatches" role="radiogroup">' + "".join(out) + "</div>"
+
+BAG_PREVIEW = """<svg viewBox="0 0 600 380" class="bagsvg" role="img" aria-label="Live preview of your custom team hockey bag">
+  <ellipse cx="300" cy="350" rx="250" ry="16" fill="#000" opacity=".12"/>
+  <path d="M220 92 q80-70 160 0" fill="none" stroke="var(--b2)" stroke-width="18" stroke-linecap="round"/>
+  <rect x="60" y="90" width="480" height="250" rx="46" fill="var(--b1)" stroke="rgba(0,0,0,.25)" stroke-width="3"/>
+  <rect x="60" y="90" width="480" height="250" rx="46" fill="url(#shade)"/>
+  <path d="M95 120 H505" stroke="var(--b2)" stroke-width="6" stroke-linecap="round"/>
+  <rect x="150" y="96" width="34" height="244" fill="var(--b2)"/><rect x="161" y="96" width="12" height="244" fill="var(--b3)"/>
+  <rect x="416" y="96" width="34" height="244" fill="var(--b2)"/><rect x="427" y="96" width="12" height="244" fill="var(--b3)"/>
+  <path d="M60 150 v130 M540 150 v130" stroke="var(--b2)" stroke-width="5"/>
+  <circle cx="300" cy="215" r="84" fill="rgba(255,255,255,.0)" stroke="rgba(0,0,0,.18)" stroke-width="2" stroke-dasharray="6 6" data-logo-ring/>
+  <text x="300" y="222" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="18" font-weight="700" fill="rgba(0,0,0,.45)" data-logo-hint>Your logo here</text>
+  <image x="216" y="131" width="168" height="168" preserveAspectRatio="xMidYMid meet" data-logo-img style="display:none"/>
+  <defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
+</svg>"""
+
+page("custom-team-hockey-bags", "/custom-team-hockey-bags", "Custom Team Hockey Bags: Your Logo & Colors | AllBagsNorth",
+     "Design a custom hockey bag for your team: upload your logo, pick your team colors and add names and numbers. We'll send a mockup and quote.",
+f"""
+<div class="pagehead"><div class="wrap"><span class="kicker">Custom / new team</span><h1>Design your team's bag</h1>
+<p class="muted" style="max-width:42em">Don't see your team? Upload your logo, pick your colors and we'll send you a mockup and quote, usually within 1 business day. Works for a single bag or the whole roster.</p></div></div>
+<section><div class="wrap custom-grid">
+  <div class="preview-col">
+    <div class="preview-card" style="--b1:#111111;--b2:#ffffff;--b3:transparent">
+      {BAG_PREVIEW}
+      <p class="muted" style="margin:10px 0 0;font-size:.9rem;text-align:center">Live preview: colors and logo placement are approximate. We'll send a real mockup before production.</p>
+    </div>
+  </div>
+  <div>
+    <p class="notice" data-form-msg hidden></p>
+    <div class="formcard"><form class="stack" action="/send.php" method="post" enctype="multipart/form-data" id="customForm">
+      <input type="hidden" name="form" value="custom">
+      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div><label for="team">Team / association name</label><input id="team" name="team" required placeholder="e.g. Lakeville Panthers 12U"></div>
+      <div><label for="logo">Upload your logo</label>
+        <input id="logo" name="logo" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml,application/pdf,.ai,.eps">
+        <p class="hint">PNG with a transparent background works best. JPG, SVG, PDF, AI or EPS also OK, up to 10 MB.</p></div>
+      <fieldset><legend>Main bag color</legend>{swatches("color1", "Black")}</fieldset>
+      <fieldset><legend>Trim &amp; strap color</legend>{swatches("color2", "White")}</fieldset>
+      <fieldset><legend>Accent stripe (optional)</legend>{swatches("color3", "", optional=True)}</fieldset>
+      <div class="row2">
+        <div><label for="quantity">Number of bags</label><input id="quantity" name="quantity" type="number" min="1" value="1"></div>
+        <div><label for="personalization">Names &amp; numbers</label>
+          <select id="personalization" name="personalization"><option>None</option><option>Iron-on name / number</option><option>Embroidered name / number</option></select></div>
+      </div>
+      <div class="row2">
+        <div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
+        <div><label for="email">Email</label><input id="email" type="email" name="email" required autocomplete="email"></div>
+      </div>
+      <div class="row2">
+        <div><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div><label for="needed_by">Needed by (optional)</label><input id="needed_by" name="needed_by" type="date"></div>
+      </div>
+      <div><label for="message">Notes (roster names/numbers, logo placement, questions)</label><textarea id="message" name="message"></textarea></div>
+      <button class="btn" type="submit">Request mockup &amp; quote</button>
+      <p class="hint" style="margin:0">No payment now. We'll reply with a mockup and price before anything is made.</p>
+    </form></div>
+  </div>
+</div></section>
+""")
 
 page("404", "/404", "Page not found | AllBagsNorth", "Page not found.",
 """<div class="pagehead"><div class="wrap"><span class="kicker">Offside</span><h1>Page not found</h1><p><a class="btn" href="/">Back to home</a></p></div></div>""",
 '<meta name="robots" content="noindex">')
 
 today = datetime.date.today().isoformat()
-urls = ["/", "/shop"] + ["/" + x["slug"] for x in TEAMS] + ["/about", "/order", "/terms", "/privacy"]
+urls = ["/", "/shop"] + ["/" + x["slug"] for x in TEAMS] + ["/custom-team-hockey-bags", "/about", "/order", "/terms", "/privacy"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
