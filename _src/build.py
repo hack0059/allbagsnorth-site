@@ -10,21 +10,21 @@ EMAIL = "support@allbagsnorth.com"
 NAV = [("/", "Home"), ("/shop", "Shop"), ("/about", "About"), ("/order", "Team orders")]
 NAV_CTA = ("/shop", "Shop bags")
 
-PUCK = '<svg class="puck" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="20" rx="14" ry="6" fill="#0b0d10"/><rect x="2" y="13" width="28" height="7" fill="#0b0d10"/><ellipse cx="16" cy="13" rx="14" ry="6" fill="#2a313b"/><ellipse cx="16" cy="13" rx="9" ry="3.6" fill="none" stroke="#c8102e" stroke-width="1.6"/></svg>'
+PUCK = '<svg class="puck" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="20" rx="14" ry="6" fill="#0b0d10"/><rect x="2" y="13" width="28" height="7" fill="#0b0d10"/><ellipse cx="16" cy="13" rx="14" ry="6" fill="#2a313b"/><ellipse cx="16" cy="13" rx="9" ry="3.6" fill="none" stroke="#b8442f" stroke-width="1.6"/></svg>'
 
 RINK = '''<svg class="rink" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <g opacity=".16">
-    <rect x="290" y="0" width="26" height="640" fill="#0033a0"/>
-    <rect x="884" y="0" width="26" height="640" fill="#0033a0"/>
-    <rect x="592" y="0" width="16" height="640" fill="#c8102e"/>
-    <circle cx="600" cy="320" r="150" fill="none" stroke="#0033a0" stroke-width="6"/>
-    <circle cx="600" cy="320" r="10" fill="#0033a0"/>
-    <circle cx="1090" cy="130" r="110" fill="none" stroke="#c8102e" stroke-width="6"/>
-    <circle cx="1090" cy="130" r="12" fill="#c8102e"/>
-    <circle cx="1090" cy="510" r="110" fill="none" stroke="#c8102e" stroke-width="6"/>
-    <circle cx="1090" cy="510" r="12" fill="#c8102e"/>
-    <circle cx="120" cy="130" r="110" fill="none" stroke="#c8102e" stroke-width="6"/>
-    <circle cx="120" cy="510" r="110" fill="none" stroke="#c8102e" stroke-width="6"/>
+  <g opacity=".07">
+    <rect x="290" y="0" width="26" height="640" fill="#1c1d1f"/>
+    <rect x="884" y="0" width="26" height="640" fill="#1c1d1f"/>
+    <rect x="592" y="0" width="16" height="640" fill="#b8442f"/>
+    <circle cx="600" cy="320" r="150" fill="none" stroke="#1c1d1f" stroke-width="6"/>
+    <circle cx="600" cy="320" r="10" fill="#1c1d1f"/>
+    <circle cx="1090" cy="130" r="110" fill="none" stroke="#b8442f" stroke-width="6"/>
+    <circle cx="1090" cy="130" r="12" fill="#b8442f"/>
+    <circle cx="1090" cy="510" r="110" fill="none" stroke="#b8442f" stroke-width="6"/>
+    <circle cx="1090" cy="510" r="12" fill="#b8442f"/>
+    <circle cx="120" cy="130" r="110" fill="none" stroke="#b8442f" stroke-width="6"/>
+    <circle cx="120" cy="510" r="110" fill="none" stroke="#b8442f" stroke-width="6"/>
   </g>
 </svg>'''
 
@@ -34,7 +34,7 @@ def page(slug, path, title, desc, body, extra_head=""):
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{SITE}{path}">
@@ -43,7 +43,7 @@ def page(slug, path, title, desc, body, extra_head=""):
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:image" content="{SITE}/assets/img/bag-white-team-logo.webp">
-<meta name="theme-color" content="#c8102e">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700&display=swap">
@@ -51,9 +51,10 @@ def page(slug, path, title, desc, body, extra_head=""):
 {extra_head}
 </head>
 <body>
-<div class="banner">Team bags from $99.99 &middot; Name &amp; number options &middot; <a href="/order">Ask about team pricing</a></div>
+<div class="banner">Team bags from $99.99 &middot; Name &amp; number options<span class="opt-m"> &middot; <a href="/order">Ask about team pricing</a></span></div>
 <header class="site"><div class="wrap">
   <a class="logo" href="/">{PUCK}AllBags<span>North</span></a>
+  <a class="btn mobile-bar" href="/shop">Shop</a>
   <nav class="main" aria-label="Main">{nav}<a class="cta" href="{NAV_CTA[0]}">{NAV_CTA[1]}</a></nav>
 </div></header>
 <main>
@@ -104,7 +105,7 @@ f"""
     <span class="kicker">Custom team hockey bags</span>
     <h1>Your team.<br>Your name.<br><span class="red">Your bag.</span></h1>
     <p class="lead">Hockey bags in your team's colors with the team logo, plus your player's name and number, embroidered or iron-on. Divided compartments keep gear organized, and a hidden AirTag pocket keeps the bag from going missing.</p>
-    <div class="ctas"><a class="btn" href="/shop">Shop team bags</a><a class="btn ghost" href="/order">Start a team order</a></div>
+    <div class="ctas"><a class="btn" href="/shop">Shop team bags</a><a class="btn ghost" href="/order">Team order</a></div>
     <ul class="chips"><li>Team logo</li><li>Name &amp; number</li><li>AirTag pocket</li><li>Divided compartments</li></ul>
   </div>
   <div class="hero-photo">
