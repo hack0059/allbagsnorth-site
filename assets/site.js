@@ -29,7 +29,7 @@
       '<a class="hcard hcard-custom" href="/custom-team-hockey-bags">' +
         '<div class="hcard-top"><span class="hcard-team">Custom / new team</span><span class="hcard-nick">Any team</span></div>' +
         '<div class="hcard-photo custom-art"><span>+</span><b>Your logo</b><small>Your colors</small></div>' +
-        '<div class="hcard-body"><p style="margin:0">Don\'t see your team? Upload your logo, pick your team colors and we\'ll send a mockup and quote.</p>' +
+        '<div class="hcard-body"><p style="margin:0">Don\'t see your team? Upload your logo, pick your team colors and we\'ll send a mockup and quote. 6-bag minimum.</p>' +
         '<span class="btn" style="margin-top:auto">Design your bag</span></div></a>');
 
     box.addEventListener("change", function (e) {
@@ -79,6 +79,7 @@
   var msg = document.querySelector("[data-form-msg]");
   if (msg) {
     if (/[?&]sent=1/.test(location.search)) { msg.hidden = false; msg.textContent = "Thanks! We got your message and will reply within 1 business day."; }
+    if (/[?&]error=min/.test(location.search)) { msg.hidden = false; msg.textContent = "New team logos have a 6-bag minimum. For fewer bags, email support@allbagsnorth.com and we'll see what we can do."; }
     if (/[?&]error=file/.test(location.search)) { msg.hidden = false; msg.textContent = "That logo file couldn't be uploaded. Use a PNG, JPG, SVG, PDF, AI or EPS under 10 MB, or email it to support@allbagsnorth.com."; }
     if (/[?&]sent=1/.test(location.search) && document.getElementById("customForm")) { msg.textContent = "Thanks! We got your logo and colors and will send a mockup and quote within 1 business day."; }
     if (/[?&]error=1/.test(location.search)) { msg.hidden = false; msg.textContent = "Sorry, something went wrong. Please email support@allbagsnorth.com."; }

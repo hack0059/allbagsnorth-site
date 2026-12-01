@@ -23,6 +23,7 @@ if ($form === 'newsletter') {
   $fields = ['name' => 'Name', 'phone' => 'Phone', 'team' => 'Team / association', 'quantity' => 'Number of bags',
              'color1' => 'Main bag color', 'color2' => 'Trim / strap color', 'color3' => 'Accent color',
              'personalization' => 'Name & number', 'needed_by' => 'Needed by', 'message' => 'Notes'];
+  if ((int)($_POST['quantity'] ?? 0) < 6) { header('Location: ' . $back . '?error=min'); exit; }
   $body = "New CUSTOM TEAM bag request from allbagsnorth.com\n\nEmail: $email\n";
   foreach ($fields as $k => $label) { $body .= $label . ': ' . clean($_POST[$k] ?? '') . "\n"; }
   $subject = 'Custom team bag request: ' . oneline($_POST['team'] ?? '', 80) . ' (' . oneline($_POST['name'] ?? $email, 60) . ')';
