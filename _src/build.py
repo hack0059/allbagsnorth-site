@@ -364,12 +364,12 @@ BAG_PREVIEW = """<svg viewBox="0 0 600 380" class="bagsvg" role="img" aria-label
   <rect x="150" y="96" width="34" height="244" fill="var(--b2)"/><rect x="161" y="96" width="12" height="244" fill="var(--b1)" opacity=".35"/>
   <rect x="416" y="96" width="34" height="244" fill="var(--b2)"/><rect x="427" y="96" width="12" height="244" fill="var(--b1)" opacity=".35"/>
   <path d="M60 150 v130 M540 150 v130" stroke="#111" stroke-width="5"/>
-  <circle cx="300" cy="215" r="84" fill="rgba(255,255,255,.0)" stroke="rgba(0,0,0,.18)" stroke-width="2" stroke-dasharray="6 6" data-logo-ring/>
-  <text x="300" y="222" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="18" font-weight="700" fill="rgba(0,0,0,.45)" data-logo-hint>Your logo here</text>
-  <image x="216" y="131" width="168" height="168" preserveAspectRatio="xMidYMid meet" data-logo-img style="display:none"/>
-  <text x="300" y="327" text-anchor="middle" font-family="'Big Shoulders Display',Impact,Arial Black,sans-serif" font-size="30" font-weight="800" letter-spacing="2" fill="var(--b2)" stroke="rgba(0,0,0,.35)" stroke-width=".8" data-pv-name></text>
-  <text x="105" y="240" text-anchor="middle" font-family="'Big Shoulders Display',Impact,Arial Black,sans-serif" font-size="56" font-weight="800" fill="var(--b2)" stroke="rgba(0,0,0,.35)" stroke-width="1" data-pv-num></text>
-  <text x="495" y="240" text-anchor="middle" font-family="'Big Shoulders Display',Impact,Arial Black,sans-serif" font-size="56" font-weight="800" fill="var(--b2)" stroke="rgba(0,0,0,.35)" stroke-width="1" data-pv-num></text>
+  <circle cx="300" cy="244" r="74" fill="rgba(255,255,255,.0)" stroke="rgba(0,0,0,.18)" stroke-width="2" stroke-dasharray="6 6" data-logo-ring/>
+  <text x="300" y="250" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="17" font-weight="700" fill="rgba(0,0,0,.45)" data-logo-hint>Your logo here</text>
+  <image x="226" y="170" width="148" height="148" preserveAspectRatio="xMidYMid meet" data-logo-img style="display:none"/>
+  <text x="300" y="156" text-anchor="middle" font-family="'Big Shoulders Display',Impact,Arial Black,sans-serif" font-size="30" font-weight="800" letter-spacing="2" fill="var(--b2)" stroke="rgba(0,0,0,.35)" stroke-width=".8" data-pv-name></text>
+  <text x="105" y="250" text-anchor="middle" font-family="'Big Shoulders Display',Impact,Arial Black,sans-serif" font-size="56" font-weight="800" fill="var(--b2)" stroke="rgba(0,0,0,.35)" stroke-width="1" data-pv-num></text>
+  <text x="495" y="250" text-anchor="middle" font-family="'Big Shoulders Display',Impact,Arial Black,sans-serif" font-size="56" font-weight="800" fill="var(--b2)" stroke="rgba(0,0,0,.35)" stroke-width="1" data-pv-num></text>
   <defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
 </svg>"""
 
