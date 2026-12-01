@@ -13,6 +13,7 @@ window.ABN_TEAMS = [
   "alt": "Navy Prior Lake Lakers hockey bag with gold and white straps and embroidered Lakers logo",
   "guard_text": "LAKERS",
   "guard_image": "/assets/img/guards-photo-lakers.webp",
+  "guard_player_image": "/assets/img/guards-player-lakers.webp",
   "page": "/prior-lake-hockey-bags",
   "options": [
    {
@@ -47,6 +48,7 @@ window.ABN_TEAMS = [
   "alt": "White SPL Loons hockey bag with the Shakopee Prior Lake Hockey loon logo on the side",
   "guard_text": "LOONS",
   "guard_image": "/assets/img/guards-photo-loons.webp",
+  "guard_player_image": "/assets/img/guards-player-loons.webp",
   "page": "/spl-loons-hockey-bags",
   "options": [
    {
@@ -78,6 +80,7 @@ window.ABN_TEAMS = [
   "alt": "Green Edina Hockey bag with gold and white straps and embroidered shield logo",
   "guard_text": "HORNETS",
   "guard_image": "/assets/img/guards-photo-edina.webp",
+  "guard_player_image": "/assets/img/guards-player-edina.webp",
   "page": "/edina-hockey-bags",
   "options": [
    {
@@ -112,6 +115,7 @@ window.ABN_TEAMS = [
   "alt": "Shakopee Sabers custom hockey bag with team logo",
   "guard_text": "SABERS",
   "guard_image": "/assets/img/guards-photo-sabers.webp",
+  "guard_player_image": "/assets/img/guards-player-sabers.webp",
   "fit": "contain",
   "page": "/shakopee-sabers-hockey-bags",
   "options": [

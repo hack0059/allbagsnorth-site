@@ -15,6 +15,7 @@ def write_products_js():
     for t in TEAMS:
         d = {k: t[k] for k in ("id", "team", "nick", "colors", "image", "alt", "guard_text")}
         if t.get("guard_image"): d["guard_image"] = t["guard_image"]
+        if t.get("guard_player_image"): d["guard_player_image"] = t["guard_player_image"]
         if t.get("fit"): d["fit"] = t["fit"]
         d["page"] = "/" + t["slug"]
         d["options"] = [{k: v for k, v in o.items() if v is not None} for o in t["options"]]
@@ -458,7 +459,14 @@ f"""
     <figure><img src="/assets/img/guards-photo-sabers.webp" alt="Red and black skate guards printed SABERS" width="1588" height="1192" loading="lazy"><figcaption>Sabers</figcaption></figure>
     <figure><img src="/assets/img/guards-photo-edina.webp" alt="Green and gold skate guards printed HORNETS" width="1588" height="1192" loading="lazy"><figcaption>Hornets</figcaption></figure>
   </div>
-  <p class="muted" style="margin-top:14px">Sample designs. Your guards are printed in your team's colors.</p>
+  <h2 style="margin-top:40px">Or the player's name and number</h2>
+  <div class="gallery g4">
+    <figure><img src="/assets/img/guards-player-lakers.webp" alt="Navy and gold skate guards printed with a player name and number, SMITH 17" width="1588" height="1192" loading="lazy"><figcaption>Lakers</figcaption></figure>
+    <figure><img src="/assets/img/guards-player-loons.webp" alt="Black and white skate guards printed SMITH 17" width="1588" height="1192" loading="lazy"><figcaption>Loons</figcaption></figure>
+    <figure><img src="/assets/img/guards-player-sabers.webp" alt="Red and black skate guards printed SMITH 17" width="1588" height="1192" loading="lazy"><figcaption>Sabers</figcaption></figure>
+    <figure><img src="/assets/img/guards-player-edina.webp" alt="Green and gold skate guards printed SMITH 17" width="1588" height="1192" loading="lazy"><figcaption>Hornets</figcaption></figure>
+  </div>
+  <p class="muted" style="margin-top:14px">Sample designs. Your guards are printed in your team's colors with your team name, or your player's name and number.</p>
 </div></section>
 """, f'<script type="application/ld+json">{json.dumps(GUARD_LD)}</script>')
 

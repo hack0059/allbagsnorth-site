@@ -21,7 +21,7 @@
   };
   var guardFields = function (pfx) {
     return '<div class="gopts"><div class="pz-row g2"><label>Size<select data-gsize><option>Youth</option><option>Adult</option></select></label>' +
-      '<label>On the guards<select data-gtext><option value="team">Team name</option><option value="player">Player name / number</option></select></label></div>' +
+      '<label>On the guards<select data-gtext><option value="team">Team name</option><option value="player">Name &amp; number</option></select></label></div>' +
       '<div class="pz-row gpz" hidden><label>Name on guards<input type="text" maxlength="12" autocomplete="off" data-gname placeholder="' + pfx + '"></label>' +
       '<label class="pz-num">Number<input type="text" inputmode="numeric" maxlength="2" autocomplete="off" data-gnum placeholder="17"></label></div></div>';
   };
@@ -134,13 +134,16 @@
       '<div class="buyrow"><label class="qty">Qty <input type="number" min="1" max="50" value="1" data-qty></label><button class="btn" type="button" data-gbuy>Buy now</button></div>' +
       '<p class="hcard-note" data-msg hidden></p></div></article>';
     var gc = gb.querySelector(".gcard");
-    gb.querySelector("[data-gteam]").addEventListener("change", function (e) {
-      var t = T[+e.target.value];
+    var gShow = function () {
+      var t = T[+gb.querySelector("[data-gteam]").value];
+      var player = gb.querySelector("[data-gtext]").value === "player";
       gc.style.setProperty("--c1", t.colors[0]); gc.style.setProperty("--c2", t.colors[1]);
-      gb.querySelector("[data-gnick]").textContent = t.guard_text;
-      gb.querySelector("[data-gimg]").src = t.guard_image || firstImg.guard_image;
-      gb.querySelector("[data-gsample]").hidden = !!t.guard_image;
-    });
+      gb.querySelector("[data-gnick]").textContent = player ? "Name & number" : t.guard_text;
+      var img = player ? t.guard_player_image : t.guard_image;
+      gb.querySelector("[data-gimg]").src = img || (player ? T[0].guard_player_image : firstImg.guard_image);
+      gb.querySelector("[data-gsample]").hidden = !!img;
+    };
+    gb.addEventListener("change", function (e) { if (e.target.matches("[data-gteam],[data-gtext]")) gShow(); });
     gb.querySelector("[data-gbuy]").addEventListener("click", function () {
       var t = T[+gb.querySelector("[data-gteam]").value], m = gb.querySelector("[data-msg]"), btn = this;
       var gd = readGuards(gb, t);
