@@ -27,6 +27,16 @@ window.ABN_TEAMS = [
     ]
   },
   {
+    id: "spl-loons", team: "SPL Loons", nick: "SPL", colors: ["#111111", "#ffffff"],
+    image: "/assets/img/bag-spl-loons.webp",
+    alt: "White SPL Loons hockey bag with the Shakopee Prior Lake Hockey loon logo on the side",
+    options: [
+      { label: "Team bag", variant: "variant_01M8R1891JXH8HEWY5CSCRTQCV", price: 99.99 },
+      { label: "+ Iron-on name / number", variant: "variant_01M8R18AQJ9FXSTXP55M021MG5", price: 119.99 },
+      { label: "+ Embroidered name / number", variant: "variant_01M8R18C4WTDG42X49Y0F9KABV", price: 129.99 }
+    ]
+  },
+  {
     id: "edina", team: "Edina", nick: "Hockey", colors: ["#1f8a3b", "#f2c230"],
     image: "/assets/img/bag-green-team.webp",
     alt: "Green Edina Hockey bag with gold and white straps and embroidered shield logo",

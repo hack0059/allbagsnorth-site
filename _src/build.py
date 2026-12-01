@@ -101,7 +101,7 @@ REVIEW = """
 ORG_LD = f"""<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"AllBagsNorth","url":"{SITE}","email":"{EMAIL}","description":"Custom team hockey bags with logos, names and numbers, organized compartments and a hidden AirTag pocket."}}</script>"""
 
 page("index", "/", "Custom Team Hockey Bags with Name & Number | AllBagsNorth",
-     "Custom team hockey bags for Prior Lake, Shakopee Prior Lake, Edina, Shakopee and your team. Add an embroidered or iron-on name and number. From $99.99.",
+     "Custom team hockey bags for Prior Lake, SPL Loons, Shakopee Prior Lake, Edina, Shakopee and your team. Add an embroidered or iron-on name and number. From $99.99.",
 f"""
 <section class="hero">{RINK}<div class="wrap">
   <div>
@@ -167,7 +167,7 @@ f"""
 """, ORG_LD)
 
 page("shop", "/shop", "Shop Team Hockey Bags | AllBagsNorth",
-     "Shop custom team hockey bags for Prior Lake, Shakopee Prior Lake, Edina and Shakopee. Bag only $99.99, iron-on name and number $119.99, embroidered $129.99.",
+     "Shop custom team hockey bags for Prior Lake, SPL Loons, Shakopee Prior Lake, Edina and Shakopee. Bag only $99.99, iron-on name and number $119.99, embroidered $129.99.",
 f"""
 <div class="pagehead"><div class="wrap"><span class="kicker">Shop</span><h1>Team hockey bags</h1>
 <p class="muted" style="max-width:40em">Pick your team, then choose bag only, iron-on name and number, or embroidered name and number. Every bag has divided compartments and a hidden AirTag pocket.</p></div></div>
