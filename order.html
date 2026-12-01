@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact & Team Orders | AllBagsNorth</title>
+<meta name="description" content="Questions about a custom hockey bag or a team order? Tell us your team, quantity and colors and we'll reply within one business day.">
+<link rel="canonical" href="https://allbagsnorth.com/order">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact & Team Orders | AllBagsNorth">
+<meta property="og:description" content="Questions about a custom hockey bag or a team order? Tell us your team, quantity and colors and we'll reply within one business day.">
+<meta property="og:url" content="https://allbagsnorth.com/order">
+<meta property="og:image" content="https://allbagsnorth.com/assets/img/hero.svg">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+
+</head>
+<body>
+<div class="banner">Team orders open for the season. <a href="/order">Ask about team pricing</a></div>
+<header class="site"><div class="wrap">
+  <a class="logo" href="/">ALLBAGS<span>NORTH</span></a>
+  <nav class="main" aria-label="Main"><a href="/">Home</a><a href="/shop">Shop</a><a href="/about">About</a><a href="/order" aria-current="page">Contact</a></nav>
+</div></header>
+<main>
+
+<div class="pagehead"><div class="wrap"><h1>Questions &amp; team orders</h1>
+<p class="muted">Tell us what you need and we'll reply within 1 business day. You can also email <a href="mailto:support@allbagsnorth.com">support@allbagsnorth.com</a>.</p></div></div>
+<section><div class="wrap" style="max-width:760px">
+  <p class="notice" data-form-msg hidden></p>
+  <form class="stack" action="/send.php" method="post">
+    <input type="hidden" name="form" value="order">
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="row2">
+      <div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
+      <div><label for="email">Email</label><input id="email" type="email" name="email" required autocomplete="email"></div>
+    </div>
+    <div class="row2">
+      <div><label for="item">Interested in</label>
+        <select id="item" name="item"><option value="player-bag">Custom player bag</option><option value="team-order">Team order (10+ bags)</option><option value="other">Something else</option></select></div>
+      <div><label for="quantity">How many bags?</label><input id="quantity" name="quantity" type="number" min="1" value="1"></div>
+    </div>
+    <div class="row2">
+      <div><label for="team">Team name / name on bag</label><input id="team" name="team"></div>
+      <div><label for="colors">Colors</label><input id="colors" name="colors" placeholder="e.g. navy and red"></div>
+    </div>
+    <div><label for="needed_by">Needed by (optional)</label><input id="needed_by" name="needed_by" type="date"></div>
+    <div><label for="message">Anything else?</label><textarea id="message" name="message" placeholder="Logo details, sizes, questions..."></textarea></div>
+    <button class="btn" type="submit">Send</button>
+  </form>
+</div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><a class="logo" href="/">ALLBAGS<span>NORTH</span></a>
+      <p style="margin-top:10px">Custom hockey bags built for organization, team branding and security, with a hidden AirTag pocket in every bag.</p></div>
+    <div><strong>Shop</strong><br><a href="/shop">All bags</a><br><a href="/order">Team orders</a><br><a href="/about">About us</a></div>
+    <div><strong>Contact</strong><br><a href="mailto:support@allbagsnorth.com">support@allbagsnorth.com</a><br><a href="/order">Ask a question</a></div>
+  </div>
+  <div class="legal">&copy; <span data-year>2026</span> AllBagsNorth &middot; <a href="/terms">Terms &amp; conditions</a> &middot; <a href="/privacy">Privacy policy</a></div>
+</div></footer>
+<script src="/assets/products.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>
