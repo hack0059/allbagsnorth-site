@@ -367,6 +367,9 @@ BAG_PREVIEW = """<svg viewBox="0 0 600 380" class="bagsvg" role="img" aria-label
   <circle cx="300" cy="215" r="84" fill="rgba(255,255,255,.0)" stroke="rgba(0,0,0,.18)" stroke-width="2" stroke-dasharray="6 6" data-logo-ring/>
   <text x="300" y="222" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="18" font-weight="700" fill="rgba(0,0,0,.45)" data-logo-hint>Your logo here</text>
   <image x="216" y="131" width="168" height="168" preserveAspectRatio="xMidYMid meet" data-logo-img style="display:none"/>
+  <text x="300" y="327" text-anchor="middle" font-family="'Big Shoulders Display',Impact,Arial Black,sans-serif" font-size="30" font-weight="800" letter-spacing="2" fill="var(--b2)" stroke="rgba(0,0,0,.35)" stroke-width=".8" data-pv-name></text>
+  <text x="105" y="240" text-anchor="middle" font-family="'Big Shoulders Display',Impact,Arial Black,sans-serif" font-size="56" font-weight="800" fill="var(--b2)" stroke="rgba(0,0,0,.35)" stroke-width="1" data-pv-num></text>
+  <text x="495" y="240" text-anchor="middle" font-family="'Big Shoulders Display',Impact,Arial Black,sans-serif" font-size="56" font-weight="800" fill="var(--b2)" stroke="rgba(0,0,0,.35)" stroke-width="1" data-pv-num></text>
   <defs><linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>
 </svg>"""
 
@@ -398,6 +401,10 @@ f"""
         <div><label for="personalization">Names &amp; numbers</label>
           <select id="personalization" name="personalization"><option>None</option><option>Iron-on name / number</option><option>Embroidered name / number</option></select></div>
       </div>
+      <div class="row2" data-pz-fields hidden>
+        <div><label for="bag_name">Player name for the sample bag</label><input id="bag_name" name="bag_name" maxlength="14" autocomplete="off" placeholder="e.g. SMITH" style="text-transform:uppercase"></div>
+        <div><label for="bag_number">Number</label><input id="bag_number" name="bag_number" inputmode="numeric" maxlength="2" pattern="[0-9]{1,2}" autocomplete="off" placeholder="17"></div>
+      </div>
       <div class="row2">
         <div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
         <div><label for="email">Email</label><input id="email" type="email" name="email" required autocomplete="email"></div>
@@ -406,7 +413,7 @@ f"""
         <div><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
         <div><label for="needed_by">Needed by (optional)</label><input id="needed_by" name="needed_by" type="date"></div>
       </div>
-      <div><label for="message">Notes (roster names/numbers, logo placement, questions)</label><textarea id="message" name="message"></textarea></div>
+      <div><label for="message">Notes (full roster names/numbers, logo placement, questions)</label><textarea id="message" name="message"></textarea></div>
       <button class="btn" type="submit">Request mockup &amp; quote</button>
       <p class="hint" style="margin:0">No payment now. We'll reply with a mockup and price before anything is made.</p>
     </form></div>

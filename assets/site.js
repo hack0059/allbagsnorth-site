@@ -183,9 +183,16 @@
       if (r.hasAttribute("data-other")) { var p = cf.querySelector('[data-picker="' + name + '"]'); return p ? p.value : ""; }
       return r.getAttribute("data-hex") || "";
     };
+    var pzSel = cf.querySelector("#personalization"), pzBox = cf.querySelector("[data-pz-fields]");
     var paint = function () {
       pc.style.setProperty("--b1", hexOf("color1") || "#111111");
       pc.style.setProperty("--b2", hexOf("color2") || "#ffffff");
+      var on = pzSel && pzSel.value !== "None";
+      if (pzBox) pzBox.hidden = !on;
+      var nm = on ? (cf.querySelector("#bag_name").value || "").trim().toUpperCase() : "";
+      var nu = on ? (cf.querySelector("#bag_number").value || "").replace(/[^0-9]/g, "").slice(0, 2) : "";
+      pc.querySelector("[data-pv-name]").textContent = nm;
+      pc.querySelectorAll("[data-pv-num]").forEach(function (el) { el.textContent = nu; });
     };
     cf.addEventListener("change", paint); cf.addEventListener("input", function (e) {
       if (e.target.matches("[data-picker]")) {
