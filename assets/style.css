@@ -283,3 +283,5 @@ footer.site .legal{border-top:1px solid #2a313b;margin-top:40px;padding-top:20px
 .gcard .hcard-photo img{object-fit:cover}
 
 [hidden]{display:none!important}
+.gallery.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.gallery.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}

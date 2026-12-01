@@ -30,14 +30,14 @@ TEAMS = [
         "options": opts("variant_01M8R1891JXH8HEWY5CSCRTQCV", "variant_01M8R18AQJ9FXSTXP55M021MG5", "variant_01M8R18C4WTDG42X49Y0F9KABV"),
     },
     {
-        "id": "spl", "guard_text": "SPL", "slug": "shakopee-prior-lake-hockey-bags", "team": "Shakopee Prior Lake", "nick": "SPL",
+        "id": "spl", "guard_text": "LOONS", "guard_image": "/assets/img/guards-photo-loons.webp", "slug": "shakopee-prior-lake-hockey-bags", "team": "Shakopee Prior Lake", "nick": "SPL",
         "page_title": "Shakopee Prior Lake (SPL) Hockey Bags", "colors": ["#111111", "#ffffff"], "color_words": "white and black",
         "image": "/assets/img/bag-white-team-logo.webp",
         "alt": "White SPL Shakopee Prior Lake hockey bag with black zippers and embroidered logo",
         "options": opts("variant_01KH1J2Q0QV6SCYCP58WFEMSCT", "variant_01KJ5MCDG4CC4AZ20JP85RDG3E", "variant_01KH1M18872MYDDYP005CQKP5Y", (129.00, 139.99, 159.99)),
     },
     {
-        "id": "edina", "guard_text": "EDINA", "slug": "edina-hockey-bags", "team": "Edina", "nick": "Hockey",
+        "id": "edina", "guard_text": "HORNETS", "guard_image": "/assets/img/guards-photo-edina.webp", "slug": "edina-hockey-bags", "team": "Edina", "nick": "Hockey",
         "page_title": "Edina Hockey Bags", "colors": ["#1f8a3b", "#f2c230"], "color_words": "green, gold and white",
         "image": "/assets/img/bag-green-team.webp",
         "alt": "Green Edina Hockey bag with gold and white straps and embroidered shield logo",

@@ -76,7 +76,8 @@ window.ABN_TEAMS = [
   ],
   "image": "/assets/img/bag-white-team-logo.webp",
   "alt": "White SPL Shakopee Prior Lake hockey bag with black zippers and embroidered logo",
-  "guard_text": "SPL",
+  "guard_text": "LOONS",
+  "guard_image": "/assets/img/guards-photo-loons.webp",
   "page": "/shakopee-prior-lake-hockey-bags",
   "options": [
    {
@@ -109,7 +110,8 @@ window.ABN_TEAMS = [
   ],
   "image": "/assets/img/bag-green-team.webp",
   "alt": "Green Edina Hockey bag with gold and white straps and embroidered shield logo",
-  "guard_text": "EDINA",
+  "guard_text": "HORNETS",
+  "guard_image": "/assets/img/guards-photo-edina.webp",
   "page": "/edina-hockey-bags",
   "options": [
    {

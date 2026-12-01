@@ -424,7 +424,7 @@ f"""
 
 ga = GUARDS["addon"]["price"]; gs = GUARDS["solo"]["price"]
 GUARD_LD = {"@context": "https://schema.org", "@type": "Product", "name": "Custom Team Skate Guards",
-            "image": [SITE + "/assets/img/guards-photo-lakers.webp", SITE + "/assets/img/guards-photo-loons.webp", SITE + "/assets/img/guards-photo-sabers.webp"],
+            "image": [SITE + "/assets/img/guards-photo-lakers.webp", SITE + "/assets/img/guards-photo-loons.webp", SITE + "/assets/img/guards-photo-sabers.webp", SITE + "/assets/img/guards-photo-edina.webp"],
             "brand": {"@type": "Brand", "name": "AllBagsNorth"},
             "description": "Soft stretchy canvas hockey skate guards with terry lining and a walkable rubber sole, in team colors with the team name or player name and number. Youth and adult sizes.",
             "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": f"{ga:.2f}", "highPrice": f"{gs:.2f}", "offerCount": 2,
@@ -452,10 +452,11 @@ f"""
   </div>
 </div></section>
 <section class="board"><div class="wrap">
-  <div class="gallery">
+  <div class="gallery g4">
     <figure><img src="/assets/img/guards-photo-lakers.webp" alt="Navy and gold skate guards printed LAKERS" width="1588" height="1192" loading="lazy"><figcaption>Lakers</figcaption></figure>
     <figure><img src="/assets/img/guards-photo-loons.webp" alt="Skate guards in Loons colors printed LOONS" width="1588" height="1192" loading="lazy"><figcaption>Loons</figcaption></figure>
     <figure><img src="/assets/img/guards-photo-sabers.webp" alt="Red and black skate guards printed SABERS" width="1588" height="1192" loading="lazy"><figcaption>Sabers</figcaption></figure>
+    <figure><img src="/assets/img/guards-photo-edina.webp" alt="Green and gold skate guards printed HORNETS" width="1588" height="1192" loading="lazy"><figcaption>Hornets</figcaption></figure>
   </div>
   <p class="muted" style="margin-top:14px">Sample designs. Your guards are printed in your team's colors.</p>
 </div></section>
