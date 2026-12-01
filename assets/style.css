@@ -269,3 +269,15 @@ footer.site .legal{border-top:1px solid #2a313b;margin-top:40px;padding-top:20px
   .formcard{padding:20px}
   footer.site{padding:40px 0 24px}
 }
+
+/* Skate guard add-on */
+.gaddon{border:1px dashed var(--line,#d9d6cf);border-radius:12px;padding:10px 12px;display:grid;gap:8px}
+.gchk{display:flex;align-items:center;gap:8px;margin:0;font-weight:700;cursor:pointer}
+.gchk input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
+.gchk span{flex:1}
+.gopts{display:grid;gap:8px}
+.gopts .pz-row.g2{grid-template-columns:1fr 1.4fr}
+.gopts label,.gteam{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0}
+.gopts select,.gopts input,.gteam select{margin-top:4px;padding:10px;width:100%}
+.gopts input{text-transform:uppercase}
+.gcard .hcard-photo img{object-fit:cover}

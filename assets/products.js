@@ -11,6 +11,8 @@ window.ABN_TEAMS = [
   ],
   "image": "/assets/img/bag-navy-team.webp",
   "alt": "Navy Prior Lake Lakers hockey bag with gold and white straps and embroidered Lakers logo",
+  "guard_text": "LAKERS",
+  "guard_image": "/assets/img/guards-photo-lakers.webp",
   "page": "/prior-lake-hockey-bags",
   "options": [
    {
@@ -43,6 +45,8 @@ window.ABN_TEAMS = [
   ],
   "image": "/assets/img/bag-spl-loons.webp",
   "alt": "White SPL Loons hockey bag with the Shakopee Prior Lake Hockey loon logo on the side",
+  "guard_text": "LOONS",
+  "guard_image": "/assets/img/guards-photo-loons.webp",
   "page": "/spl-loons-hockey-bags",
   "options": [
    {
@@ -72,6 +76,7 @@ window.ABN_TEAMS = [
   ],
   "image": "/assets/img/bag-white-team-logo.webp",
   "alt": "White SPL Shakopee Prior Lake hockey bag with black zippers and embroidered logo",
+  "guard_text": "SPL",
   "page": "/shakopee-prior-lake-hockey-bags",
   "options": [
    {
@@ -104,6 +109,7 @@ window.ABN_TEAMS = [
   ],
   "image": "/assets/img/bag-green-team.webp",
   "alt": "Green Edina Hockey bag with gold and white straps and embroidered shield logo",
+  "guard_text": "EDINA",
   "page": "/edina-hockey-bags",
   "options": [
    {
@@ -136,6 +142,8 @@ window.ABN_TEAMS = [
   ],
   "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KH1J2PS98XMQVP1BE3440J5R/assets/1c434067-400c-4c4e-a267-97f8be64b75d.jpg",
   "alt": "Shakopee Sabers custom hockey bag with team logo",
+  "guard_text": "SABERS",
+  "guard_image": "/assets/img/guards-photo-sabers.webp",
   "fit": "contain",
   "page": "/shakopee-sabers-hockey-bags",
   "options": [
@@ -160,3 +168,21 @@ window.ABN_TEAMS = [
   ]
  }
 ];
+window.ABN_GUARDS = {
+ "addon": {
+  "price": 29.99,
+  "product": "prod_01M8RX081W53ZMTFZGFQ2Y1D6S",
+  "sizes": {
+   "Youth": "variant_01M8RX0CB4JDKH81HM6J0N31TX",
+   "Adult": "variant_01M8RX0P86PX4943P5G90ZKAG0"
+  }
+ },
+ "solo": {
+  "price": 34.99,
+  "product": "prod_01M8RX097JD2BJDQ69S5GT90G4",
+  "sizes": {
+   "Youth": "variant_01M8RX0DMPEZ0BEH1BD2778V54",
+   "Adult": "variant_01M8RX0QHFWWZTP7QDS2PNYC71"
+  }
+ }
+};

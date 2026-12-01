@@ -2,6 +2,43 @@
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); };
   var money = function (n) { return "$" + n.toFixed(2); };
   var API = "https://api-ecommerce.hostinger.com/v2";
+  var G = window.ABN_GUARDS;
+  var newRef = function () { return "ABN-" + Date.now().toString(36).toUpperCase().slice(-6) + Math.random().toString(36).slice(2, 4).toUpperCase(); };
+  // Save the personalization privately, then open the store checkout. Falls back to the order form.
+  var checkout = function (items, pre, btn, msg, fallback, label) {
+    try { var fd = new FormData(); fd.append("form", "presale"); for (var k in pre) fd.append(k, pre[k]); navigator.sendBeacon("/send.php", fd); } catch (err) {}
+    btn.disabled = true; btn.textContent = "Loading checkout…";
+    fetch(API + "/channels/" + window.ABN_CHANNEL + "/checkout", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ items: items, success_url: location.origin + "/thanks?ref=" + pre.ref, cancel_url: location.href.split("?")[0], locale: "en" })
+    }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (d) { if (d && d.url) location.href = d.url; else throw 0; })
+      .catch(function () {
+        btn.disabled = false; btn.textContent = label;
+        msg.hidden = false;
+        msg.innerHTML = 'Online checkout is unavailable right now. <a href="' + esc(fallback) + '">Order through our form</a> and we\'ll send you a secure payment link.';
+      });
+  };
+  var guardFields = function (pfx) {
+    return '<div class="gopts"><div class="pz-row g2"><label>Size<select data-gsize><option>Youth</option><option>Adult</option></select></label>' +
+      '<label>On the guards<select data-gtext><option value="team">Team name</option><option value="player">Player name / number</option></select></label></div>' +
+      '<div class="pz-row gpz" hidden><label>Name on guards<input type="text" maxlength="12" autocomplete="off" data-gname placeholder="' + pfx + '"></label>' +
+      '<label class="pz-num">Number<input type="text" inputmode="numeric" maxlength="2" autocomplete="off" data-gnum placeholder="17"></label></div></div>';
+  };
+  // Returns {size, text} or an error string.
+  var readGuards = function (root, t, fbName, fbNum) {
+    var size = root.querySelector("[data-gsize]").value, mode = root.querySelector("[data-gtext]").value;
+    if (mode === "team") return { size: size, text: "TEAM NAME: " + t.guard_text };
+    var n = (root.querySelector("[data-gname]").value || "").trim().toUpperCase() || fbName || "";
+    var u = (root.querySelector("[data-gnum]").value || "").trim() || fbNum || "";
+    if (!n && !u) return "Please enter the name and/or number for the skate guards.";
+    if (u && !/^[0-9]{1,2}$/.test(u)) return "Numbers can be 0–99.";
+    return { size: size, text: "PLAYER: " + (n + " " + u).trim() };
+  };
+  document.addEventListener("change", function (e) {
+    if (e.target.matches("[data-gtext]")) e.target.closest(".gopts").querySelector(".gpz").hidden = e.target.value !== "player";
+    if (e.target.matches("[data-g]")) e.target.closest(".gaddon").querySelector(".gopts").hidden = !e.target.checked;
+  });
 
   // ---- Team bag cards (hockey-card style) ----
   var box = document.querySelector("[data-products]");
@@ -24,6 +61,7 @@
           '<div class="pz" hidden><div class="pz-row"><label>Name on bag<input type="text" maxlength="18" autocomplete="off" data-pname placeholder="e.g. SMITH"></label>' +
           '<label class="pz-num">Number<input type="text" inputmode="numeric" maxlength="2" pattern="[0-9]{1,2}" autocomplete="off" data-pnum placeholder="17"></label></div>' +
           '<p class="hint" style="margin:4px 0 0">Leave the number blank if you only want a name. Ordering several bags? Reply to your confirmation email with the other names and numbers.</p></div>' +
+          (G ? '<div class="gaddon"><label class="gchk"><input type="checkbox" data-g> <span>Add matching skate guards</span><b>+' + money(G.addon.price) + '</b></label>' + guardFields("SMITH").replace('<div class="gopts">', '<div class="gopts" hidden>') + '</div>' : '') +
           '<p class="leadtime"' + (o0.instock ? ' hidden' : '') + '>&#9201; <span><b>Made to order.</b> Ships in about ' + (window.ABN_LEADTIME || "3–6 weeks") + '.</span></p>' +
           '<div class="buyrow"><label class="qty">Qty <input type="number" min="1" max="50" value="1" data-qty></label>' +
           '<button class="btn" type="button" data-buy>Buy now</button></div>' +
@@ -37,7 +75,7 @@
         '<span class="btn" style="margin-top:auto">Design your bag</span></div></a>');
 
     box.addEventListener("change", function (e) {
-      if (e.target.type !== "radio") return;
+      if (e.target.type !== "radio" || !/^opt-/.test(e.target.name)) return;
       var card = e.target.closest(".hcard");
       var t = window.ABN_TEAMS.filter(function (x) { return x.id === card.getAttribute("data-team"); })[0];
       var o = t.options[+e.target.value];
@@ -63,27 +101,57 @@
         card.querySelector("[data-pname]").focus(); return;
       }
       if (pnum && !/^[0-9]{1,2}$/.test(pnum)) { msg.hidden = false; msg.textContent = "Numbers can be 0–99."; return; }
+      var gd = null, gbox = card.querySelector("[data-g]");
+      if (G && gbox && gbox.checked) {
+        gd = readGuards(card, t, pname, pnum);
+        if (typeof gd === "string") { msg.hidden = false; msg.textContent = gd; return; }
+      }
       msg.hidden = true;
-      var ref = "ABN-" + Date.now().toString(36).toUpperCase().slice(-6) + Math.random().toString(36).slice(2, 4).toUpperCase();
-      try {
-        var fd = new FormData();
-        fd.append("form", "presale"); fd.append("ref", ref); fd.append("team", t.team); fd.append("option", o.label);
-        fd.append("variant", o.variant); fd.append("quantity", String(qty)); fd.append("pname", pname); fd.append("pnum", pnum);
-        navigator.sendBeacon("/send.php", fd);
-      } catch (err) {}
-      var fallback = "/order?item=" + encodeURIComponent(t.team + " — " + o.label + (pname || pnum ? " — " + pname + " " + pnum : "")) + "&qty=" + qty;
-      btn.disabled = true; btn.textContent = "Loading checkout…";
-      fetch(API + "/channels/" + window.ABN_CHANNEL + "/checkout", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items: [{ variant_id: o.variant, quantity: qty }],
-          success_url: location.origin + "/thanks?ref=" + ref, cancel_url: location.origin + "/shop", locale: "en" })
-      }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-        .then(function (d) { if (d && d.url) location.href = d.url; else throw 0; })
-        .catch(function () {
-          btn.disabled = false; btn.textContent = "Buy now";
-          msg.hidden = false;
-          msg.innerHTML = 'Online checkout is unavailable right now. <a href="' + esc(fallback) + '">Order through our form</a> and we\'ll send you a secure payment link.';
-        });
+      var ref = newRef();
+      var items = [{ variant_id: o.variant, quantity: qty }];
+      var pre = { ref: ref, team: t.team, option: o.label, variant: o.variant, quantity: String(qty), pname: pname, pnum: pnum };
+      if (gd) {
+        items.push({ variant_id: G.addon.sizes[gd.size], quantity: qty });
+        pre.guards_variant = G.addon.sizes[gd.size]; pre.guards_size = gd.size; pre.guards_text = gd.text; pre.guards_qty = String(qty);
+      }
+      var fallback = "/order?item=" + encodeURIComponent(t.team + " — " + o.label + (pname || pnum ? " — " + pname + " " + pnum : "") + (gd ? " + skate guards (" + gd.size + ", " + gd.text + ")" : "")) + "&qty=" + qty;
+      checkout(items, pre, btn, msg, fallback, "Buy now");
+    });
+  }
+
+  // ---- Skate guards (standalone) ----
+  var gb = document.querySelector("[data-guards]");
+  if (gb && G && window.ABN_TEAMS) {
+    var T = window.ABN_TEAMS, firstImg = T.filter(function (x) { return x.guard_image; })[0];
+    gb.innerHTML = '<article class="hcard gcard" style="--c1:' + esc(T[0].colors[0]) + ';--c2:' + esc(T[0].colors[1]) + '">' +
+      '<div class="hcard-top"><span class="hcard-team">Skate guards</span><span class="hcard-nick" data-gnick>' + esc(T[0].guard_text) + '</span></div>' +
+      '<div class="hcard-photo"><img data-gimg src="' + esc(T[0].guard_image || firstImg.guard_image) + '" alt="Custom team skate guards"></div>' +
+      '<div class="hcard-body"><div class="hcard-price"><span>' + money(G.solo.price) + '</span> <small class="muted">per pair</small></div>' +
+      '<label class="gteam">Team<select data-gteam>' + T.map(function (x, i) { return '<option value="' + i + '">' + esc(x.team + (x.nick && !/^(Hockey|SPL)$/.test(x.nick) ? " " + x.nick : "")) + '</option>'; }).join("") + '</select></label>' +
+      '<p class="hint" data-gsample style="margin:-4px 0 0" hidden>Photo shows a sample design; yours will be in your team\'s colors.</p>' +
+      guardFields("SMITH") +
+      '<p class="leadtime">&#9201; <span><b>Made to order.</b> Ships in about ' + (window.ABN_LEADTIME || "3–6 weeks") + '.</span></p>' +
+      '<div class="buyrow"><label class="qty">Qty <input type="number" min="1" max="50" value="1" data-qty></label><button class="btn" type="button" data-gbuy>Buy now</button></div>' +
+      '<p class="hcard-note" data-msg hidden></p></div></article>';
+    var gc = gb.querySelector(".gcard");
+    gb.querySelector("[data-gteam]").addEventListener("change", function (e) {
+      var t = T[+e.target.value];
+      gc.style.setProperty("--c1", t.colors[0]); gc.style.setProperty("--c2", t.colors[1]);
+      gb.querySelector("[data-gnick]").textContent = t.guard_text;
+      gb.querySelector("[data-gimg]").src = t.guard_image || firstImg.guard_image;
+      gb.querySelector("[data-gsample]").hidden = !!t.guard_image;
+    });
+    gb.querySelector("[data-gbuy]").addEventListener("click", function () {
+      var t = T[+gb.querySelector("[data-gteam]").value], m = gb.querySelector("[data-msg]"), btn = this;
+      var gd = readGuards(gb, t);
+      if (typeof gd === "string") { m.hidden = false; m.textContent = gd; return; }
+      m.hidden = true;
+      var qty = Math.max(1, Math.min(50, parseInt(gb.querySelector("[data-qty]").value, 10) || 1));
+      var v = G.solo.sizes[gd.size], ref = newRef();
+      checkout([{ variant_id: v, quantity: qty }],
+        { ref: ref, team: t.team, option: "Skate guards only", variant: "", quantity: "0", pname: "", pnum: "",
+          guards_variant: v, guards_size: gd.size, guards_text: gd.text, guards_qty: String(qty) },
+        btn, m, "/order?item=" + encodeURIComponent("Skate guards — " + t.team + " — " + gd.size + " — " + gd.text) + "&qty=" + qty, "Buy now");
     });
   }
 

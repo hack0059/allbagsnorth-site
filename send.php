@@ -20,6 +20,9 @@ if (in_array($_POST['form'] ?? '', ['presale', 'presale_done'], true) && $_SERVE
   if ($_POST['form'] === 'presale' && !file_exists($file)) {
     $rec = ['ref' => $ref, 'started' => date('c'), 'checkout_returned' => null, 'team' => $f('team', 60), 'option' => $f('option', 60),
             'variant' => $f('variant', 60), 'quantity' => (int)$f('quantity', 3), 'name_on_bag' => strtoupper($f('pname', 18)), 'number' => $f('pnum', 2)];
+    if ($f('guards_variant', 60) !== '') {
+      $rec['guards'] = ['variant' => $f('guards_variant', 60), 'size' => $f('guards_size', 10), 'text' => strtoupper($f('guards_text', 40)), 'quantity' => (int)$f('guards_qty', 3)];
+    }
     @file_put_contents($file, json_encode($rec, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
   } elseif ($_POST['form'] === 'presale_done' && file_exists($file)) {
     $rec = json_decode((string)file_get_contents($file), true) ?: [];
