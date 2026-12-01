@@ -3,30 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact & Team Orders | AllBagsNorth</title>
-<meta name="description" content="Questions about a custom hockey bag or a team order? Tell us your team, quantity and colors and we'll reply within one business day.">
+<title>Team Orders & Questions | AllBagsNorth</title>
+<meta name="description" content="Order custom hockey bags for your whole team or association, or ask a question. Tell us your team, quantity and colors and we'll reply within one business day.">
 <link rel="canonical" href="https://allbagsnorth.com/order">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Contact & Team Orders | AllBagsNorth">
-<meta property="og:description" content="Questions about a custom hockey bag or a team order? Tell us your team, quantity and colors and we'll reply within one business day.">
+<meta property="og:title" content="Team Orders & Questions | AllBagsNorth">
+<meta property="og:description" content="Order custom hockey bags for your whole team or association, or ask a question. Tell us your team, quantity and colors and we'll reply within one business day.">
 <meta property="og:url" content="https://allbagsnorth.com/order">
 <meta property="og:image" content="https://allbagsnorth.com/assets/img/bag-white-team-logo.webp">
+<meta name="theme-color" content="#c8102e">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
 
 </head>
 <body>
-<div class="banner">Team orders open for the season. <a href="/order">Ask about team pricing</a></div>
+<div class="banner">Team bags from $99.99 &middot; Name &amp; number options &middot; <a href="/order">Ask about team pricing</a></div>
 <header class="site"><div class="wrap">
-  <a class="logo" href="/">ALLBAGS<span>NORTH</span></a>
-  <nav class="main" aria-label="Main"><a href="/">Home</a><a href="/shop">Shop</a><a href="/about">About</a><a href="/order" aria-current="page">Contact</a><a class="cta" href="/shop">Shop bags</a></nav>
+  <a class="logo" href="/"><svg class="puck" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="20" rx="14" ry="6" fill="#0b0d10"/><rect x="2" y="13" width="28" height="7" fill="#0b0d10"/><ellipse cx="16" cy="13" rx="14" ry="6" fill="#2a313b"/><ellipse cx="16" cy="13" rx="9" ry="3.6" fill="none" stroke="#c8102e" stroke-width="1.6"/></svg>AllBags<span>North</span></a>
+  <nav class="main" aria-label="Main"><a href="/">Home</a><a href="/shop">Shop</a><a href="/about">About</a><a href="/order" aria-current="page">Team orders</a><a class="cta" href="/shop">Shop bags</a></nav>
 </div></header>
 <main>
 
-<div class="pagehead"><div class="wrap"><h1>Questions &amp; team orders</h1>
-<p class="muted">Tell us what you need and we'll reply within 1 business day. You can also email <a href="mailto:support@allbagsnorth.com">support@allbagsnorth.com</a>.</p></div></div>
+<div class="pagehead"><div class="wrap"><span class="kicker">Team orders</span><h1>Outfit the whole team</h1>
+<p class="muted" style="max-width:40em">Bags for any team or association, in your colors with your logo. Tell us what you need and we'll reply within 1 business day. Or email <a href="mailto:support@allbagsnorth.com">support@allbagsnorth.com</a>.</p></div></div>
 <section><div class="wrap" style="max-width:820px">
   <p class="notice" data-form-msg hidden></p>
   <div class="formcard"><form class="stack" action="/send.php" method="post">
@@ -37,27 +38,28 @@
       <div><label for="email">Email</label><input id="email" type="email" name="email" required autocomplete="email"></div>
     </div>
     <div class="row2">
-      <div><label for="item">Interested in</label>
-        <select id="item" name="item"><option value="player-bag">Custom player bag</option><option value="team-order">Team order (10+ bags)</option><option value="other">Something else</option></select></div>
+      <div><label for="item">I'm interested in</label>
+        <select id="item" name="item"><option value="Team order (10+ bags)">Team order (10+ bags)</option><option value="Custom bag for my team">Custom bag for my team</option><option value="Question">Just a question</option></select></div>
       <div><label for="quantity">How many bags?</label><input id="quantity" name="quantity" type="number" min="1" value="1"></div>
     </div>
     <div class="row2">
-      <div><label for="team">Team name / name on bag</label><input id="team" name="team"></div>
-      <div><label for="colors">Colors</label><input id="colors" name="colors" placeholder="e.g. navy and red"></div>
+      <div><label for="team">Team / association</label><input id="team" name="team"></div>
+      <div><label for="colors">Team colors</label><input id="colors" name="colors" placeholder="e.g. navy and gold"></div>
     </div>
     <div><label for="needed_by">Needed by (optional)</label><input id="needed_by" name="needed_by" type="date"></div>
-    <div><label for="message">Anything else?</label><textarea id="message" name="message" placeholder="Logo details, sizes, questions..."></textarea></div>
+    <div><label for="message">Names, numbers, logo details or questions</label><textarea id="message" name="message"></textarea></div>
     <button class="btn" type="submit">Send</button>
   </form></div>
 </div></section>
 
 </main>
+<div class="stripes" aria-hidden="true"></div>
 <footer class="site"><div class="wrap">
   <div class="cols">
-    <div><a class="logo" href="/">ALLBAGS<span>NORTH</span></a>
-      <p style="margin-top:10px">Custom hockey bags built for organization, team branding and security, with a hidden AirTag pocket in every bag.</p></div>
-    <div><strong>Shop</strong><br><a href="/shop">All bags</a><br><a href="/order">Team orders</a><br><a href="/about">About us</a></div>
-    <div><strong>Contact</strong><br><a href="mailto:support@allbagsnorth.com">support@allbagsnorth.com</a><br><a href="/order">Ask a question</a></div>
+    <div><a class="logo" href="/"><svg class="puck" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="20" rx="14" ry="6" fill="#0b0d10"/><rect x="2" y="13" width="28" height="7" fill="#0b0d10"/><ellipse cx="16" cy="13" rx="14" ry="6" fill="#2a313b"/><ellipse cx="16" cy="13" rx="9" ry="3.6" fill="none" stroke="#c8102e" stroke-width="1.6"/></svg>AllBags<span>North</span></a>
+      <p style="margin-top:12px">Custom team hockey bags with your logo, name and number, organized compartments and a hidden AirTag pocket.</p></div>
+    <div><strong>Shop</strong><a href="/shop">Team bags</a><br><a href="/order">Team orders</a><br><a href="/about">About us</a></div>
+    <div><strong>Contact</strong><a href="mailto:support@allbagsnorth.com">support@allbagsnorth.com</a><br><a href="/order">Ask a question</a></div>
   </div>
   <div class="legal">&copy; <span data-year>2026</span> AllBagsNorth &middot; <a href="/terms">Terms &amp; conditions</a> &middot; <a href="/privacy">Privacy policy</a></div>
 </div></footer>
