@@ -41,7 +41,7 @@ if ($form === 'newsletter') {
   $body = "New newsletter signup on allbagsnorth.com\n\nEmail: $email\nDate: " . date('c') . "\n";
 } elseif ($form === 'custom') {
   $fields = ['name' => 'Name', 'phone' => 'Phone', 'team' => 'Team / association', 'quantity' => 'Number of bags',
-             'color1' => 'Bag color', 'color2' => 'Accent color (straps, zippers & trim)',
+             'color1' => 'Bag color', 'color2' => 'Accent color (straps & trim; zippers black)',
              'personalization' => 'Name & number', 'needed_by' => 'Needed by', 'message' => 'Notes'];
   if ((int)($_POST['quantity'] ?? 0) < 6) { header('Location: ' . $back . '?error=min'); exit; }
   $body = "New CUSTOM TEAM bag request from allbagsnorth.com\n\nEmail: $email\n";
