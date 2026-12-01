@@ -2,10 +2,18 @@ Options -Indexes
 ErrorDocument 404 /404.html
 
 RewriteEngine On
-# Force HTTPS and drop www
-RewriteCond %{HTTPS} off [OR]
-RewriteCond %{HTTP_HOST} ^www\. [NC]
+# Force HTTPS and drop www (only on the real domain)
+RewriteCond %{HTTP_HOST} ^www\.allbagsnorth\.com$ [NC]
 RewriteRule ^ https://allbagsnorth.com%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^allbagsnorth\.com$ [NC]
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://allbagsnorth.com%{REQUEST_URI} [L,R=301]
+
+# Keep temporary/preview addresses out of Google
+<IfModule mod_headers.c>
+  SetEnvIfNoCase Host "hostingersite\.com$" ABN_STAGING
+  Header set X-Robots-Tag "noindex, nofollow" env=ABN_STAGING
+</IfModule>
 
 # Old Website Builder URLs
 RewriteRule ^terms---conditions/?$ /terms [L,R=301]
