@@ -403,7 +403,7 @@ f"""
       </div>
       <div class="row2" data-pz-fields hidden>
         <div><label for="bag_name">Player name for the sample bag</label><input id="bag_name" name="bag_name" maxlength="14" autocomplete="off" placeholder="e.g. SMITH" style="text-transform:uppercase"></div>
-        <div><label for="bag_number">Number</label><input id="bag_number" name="bag_number" inputmode="numeric" maxlength="2" pattern="[0-9]{1,2}" autocomplete="off" placeholder="17"></div>
+        <div><label for="bag_number">Number</label><input id="bag_number" name="bag_number" inputmode="numeric" maxlength="2" pattern="[0-9]{{1,2}}" autocomplete="off" placeholder="17"></div>
       </div>
       <div class="row2">
         <div><label for="name">Your name</label><input id="name" name="name" required autocomplete="name"></div>
