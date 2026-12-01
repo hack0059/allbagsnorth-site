@@ -53,3 +53,13 @@ GUARDS = {
     "solo":  {"price": 34.99, "product": "prod_01M8RX097JD2BJDQ69S5GT90G4",
               "sizes": {"Youth": "variant_01M8RX0DMPEZ0BEH1BD2778V54", "Adult": "variant_01M8RX0QHFWWZTP7QDS2PNYC71"}},
 }
+
+# Required "name / number" custom fields left over from the old Website Builder products.
+# The store rejects checkout for these variants unless a value is sent (site.js fills it
+# with the name/number typed on the card), so keep this map in sync with the store.
+CUSTOM_FIELDS = {
+    "variant_01KJ5M2V0PVPX8S3ERQGXA082K": "pcf_01KJ5M2TXNYC73SD74AJDZ0ER3",  # Prior Lake iron-on
+    "variant_01KH1M4KSJQ09DKMDCTV967ZAV": "pcf_01KH4MYJ2A1R3C1PTQ948HTSGN",  # Prior Lake embroidered
+    "variant_01KJ5N1FVDQZW337HBC09EAJWV": "pcf_01KJ5N27D8WNH13T4T0FMXV4N6",  # Edina iron-on
+    "variant_01KJ5N5JX36RMQPQ0CEMXWTCX0": "pcf_01KJ5N6EX3QXR2BS8VJR4YRHGE",  # Edina embroidered
+}

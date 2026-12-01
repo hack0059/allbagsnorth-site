@@ -26,13 +26,15 @@ window.ABN_TEAMS = [
     "label": "+ Iron-on name / number",
     "variant": "variant_01KJ5M2V0PVPX8S3ERQGXA082K",
     "price": 119.99,
-    "was": 139.99
+    "was": 139.99,
+    "field": "pcf_01KJ5M2TXNYC73SD74AJDZ0ER3"
    },
    {
     "label": "+ Embroidered name / number",
     "variant": "variant_01KH1M4KSJQ09DKMDCTV967ZAV",
     "price": 129.99,
-    "was": 159.99
+    "was": 159.99,
+    "field": "pcf_01KH4MYJ2A1R3C1PTQ948HTSGN"
    }
   ]
  },
@@ -93,13 +95,15 @@ window.ABN_TEAMS = [
     "label": "+ Iron-on name / number",
     "variant": "variant_01KJ5N1FVDQZW337HBC09EAJWV",
     "price": 119.99,
-    "was": 139.99
+    "was": 139.99,
+    "field": "pcf_01KJ5N27D8WNH13T4T0FMXV4N6"
    },
    {
     "label": "+ Embroidered name / number",
     "variant": "variant_01KJ5N5JX36RMQPQ0CEMXWTCX0",
     "price": 129.99,
-    "was": 159.99
+    "was": 159.99,
+    "field": "pcf_01KJ5N6EX3QXR2BS8VJR4YRHGE"
    }
   ]
  },

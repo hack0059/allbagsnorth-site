@@ -3,7 +3,7 @@
 Edit page content below, products/prices in assets/products.js, then run: python3 _src/build.py"""
 import pathlib, datetime, hashlib, json, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from teams import TEAMS, CHANNEL, GUARDS
+from teams import TEAMS, CHANNEL, GUARDS, CUSTOM_FIELDS
 
 SITE = "https://allbagsnorth.com"
 OUT = pathlib.Path(__file__).resolve().parent.parent  # repo root = web root
@@ -19,6 +19,8 @@ def write_products_js():
         if t.get("fit"): d["fit"] = t["fit"]
         d["page"] = "/" + t["slug"]
         d["options"] = [{k: v for k, v in o.items() if v is not None} for o in t["options"]]
+        for o in d["options"]:
+            if o["variant"] in CUSTOM_FIELDS: o["field"] = CUSTOM_FIELDS[o["variant"]]
         st = t.get("stock") or {}
         if st.get("variant") and int(st.get("qty", 0)) > 0:
             base = t["options"][0]

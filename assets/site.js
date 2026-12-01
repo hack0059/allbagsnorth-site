@@ -109,6 +109,7 @@
       msg.hidden = true;
       var ref = newRef();
       var items = [{ variant_id: o.variant, quantity: qty }];
+      if (o.field) items[0].custom_field_values = [{ custom_field_id: o.field, value: ((pname + " " + pnum).trim() || "See order notes") + (qty > 1 ? " (other names: reply to confirmation email)" : "") }];
       var pre = { ref: ref, team: t.team, option: o.label, variant: o.variant, quantity: String(qty), pname: pname, pnum: pnum };
       if (gd) {
         items.push({ variant_id: G.addon.sizes[gd.size], quantity: qty });
