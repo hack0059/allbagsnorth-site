@@ -8,6 +8,7 @@ OUT = pathlib.Path(__file__).resolve().parent.parent  # repo root = web root
 EMAIL = "support@allbagsnorth.com"
 
 NAV = [("/", "Home"), ("/shop", "Shop"), ("/about", "About"), ("/order", "Contact")]
+NAV_CTA = ("/shop", "Shop bags")
 
 def page(slug, path, title, desc, body, extra_head=""):
     nav = "".join(
@@ -26,6 +27,8 @@ def page(slug, path, title, desc, body, extra_head=""):
 <meta property="og:url" content="{SITE}{path}">
 <meta property="og:image" content="{SITE}/assets/img/hero.svg">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
 {extra_head}
 </head>
@@ -33,7 +36,7 @@ def page(slug, path, title, desc, body, extra_head=""):
 <div class="banner">Team orders open for the season. <a href="/order">Ask about team pricing</a></div>
 <header class="site"><div class="wrap">
   <a class="logo" href="/">ALLBAGS<span>NORTH</span></a>
-  <nav class="main" aria-label="Main">{nav}</nav>
+  <nav class="main" aria-label="Main">{nav}<a class="cta" href="{NAV_CTA[0]}">{NAV_CTA[1]}</a></nav>
 </div></header>
 <main>
 {body}
@@ -67,7 +70,7 @@ NEWSLETTER = f"""
 </div></div></section>"""
 
 REVIEW = """
-<section class="alt"><div class="wrap review">
+<section class="dark"><div class="wrap review">
   <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
   <blockquote>&ldquo;My hockey bag from allbagsnorth keeps everything perfectly organized.&rdquo;</blockquote>
   <p class="muted">Jake M., AllBagsNorth customer</p>
@@ -80,32 +83,33 @@ page("index", "/", "Custom Hockey Bags with Logo & AirTag Pocket | AllBagsNorth"
 f"""
 <section class="hero"><div class="wrap">
   <div>
+    <span class="eyebrow">AirTag pocket in every bag</span>
     <h1>Custom hockey bags that never go missing.</h1>
     <p class="lead">Your logo, your name, your colors. Organized compartments for every piece of gear, plus a hidden AirTag pocket so you always know where your bag is.</p>
     <div class="ctas"><a class="btn" href="/shop">Shop bags</a><a class="btn ghost" href="/order">Team orders</a></div>
+    <div class="proof"><span>Your logo &amp; number</span><span>Hidden AirTag pocket</span><span>Team pricing</span></div>
   </div>
   <img class="hero-img" src="/assets/img/hero.svg" alt="Custom navy hockey bag with a red team logo and an AirTag pocket" width="800" height="600">
 </div></section>
 
 <section><div class="wrap">
-  <h2>Built for the rink, made for your team</h2>
-  <p class="muted" style="max-width:40em">Every AllBagsNorth bag is customized for the player or team that carries it.</p>
-  <div class="grid3" style="margin-top:28px">
-    <div class="card"><div class="icon" aria-hidden="true">&#127991;&#65039;</div><h3>Personalized branding</h3><p class="muted">Team logo, player name, number and colors, so every bag looks like it belongs to your team.</p></div>
-    <div class="card"><div class="icon" aria-hidden="true">&#128205;</div><h3>Hidden AirTag pocket</h3><p class="muted">A secure, hidden pocket sized for an Apple AirTag lets you track your bag at rinks, hotels and airports.</p></div>
-    <div class="card"><div class="icon" aria-hidden="true">&#129507;</div><h3>Organized compartments</h3><p class="muted">Separate spaces for skates, helmet and wet gear keep clean and sweaty gear apart.</p></div>
+  <div class="section-head"><h2>Built for the rink.<br>Made for your team.</h2>
+  <p class="muted">Every AllBagsNorth bag is customized for the player or team that carries it.</p></div>
+  <div class="grid3">
+    <div class="feature"><span class="num" aria-hidden="true">01</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 15.4 6.8 18.1l1-5.8L3.5 8.2l5.9-.9z"/></svg><h3>Personalized branding</h3><p>Team logo, player name, number and colors, so every bag looks like it belongs to your team.</p></div>
+    <div class="feature"><span class="num" aria-hidden="true">02</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><h3>Hidden AirTag pocket</h3><p>A secure, hidden pocket sized for an Apple AirTag lets you track your bag at rinks, hotels and airports.</p></div>
+    <div class="feature"><span class="num" aria-hidden="true">03</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 11h18M10 4v16"/></svg><h3>Organized compartments</h3><p>Separate spaces for skates, helmet and wet gear keep clean and sweaty gear apart.</p></div>
   </div>
 </div></section>
 
 <section class="alt"><div class="wrap">
-  <h2>Popular bags</h2>
-  <div class="products" data-products style="margin-top:24px"></div>
-  <p style="margin-top:24px"><a href="/shop">See all bags &rarr;</a></p>
+  <div class="section-head"><h2>Popular bags</h2><a class="btn ghost" href="/shop">See all bags &rarr;</a></div>
+  <div class="products" data-products></div>
 </div></section>
 
 <section><div class="wrap">
-  <h2>How it works</h2>
-  <ol class="steps" style="margin-top:24px">
+  <div class="section-head"><h2>How it works</h2></div>
+  <ol class="steps">
     <li><strong>Pick your bag</strong><br><span class="muted">A single player bag or a team order.</span></li>
     <li><strong>Order online</strong><br><span class="muted">Secure checkout in a couple of minutes.</span></li>
     <li><strong>Send your design</strong><br><span class="muted">Email your logo, name, number and colors.</span></li>
@@ -152,9 +156,9 @@ page("order", "/order", "Contact & Team Orders | AllBagsNorth",
 f"""
 <div class="pagehead"><div class="wrap"><h1>Questions &amp; team orders</h1>
 <p class="muted">Tell us what you need and we'll reply within 1 business day. You can also email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div></div>
-<section><div class="wrap" style="max-width:760px">
+<section><div class="wrap" style="max-width:820px">
   <p class="notice" data-form-msg hidden></p>
-  <form class="stack" action="/send.php" method="post">
+  <div class="formcard"><form class="stack" action="/send.php" method="post">
     <input type="hidden" name="form" value="order">
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="row2">
@@ -173,7 +177,7 @@ f"""
     <div><label for="needed_by">Needed by (optional)</label><input id="needed_by" name="needed_by" type="date"></div>
     <div><label for="message">Anything else?</label><textarea id="message" name="message" placeholder="Logo details, sizes, questions..."></textarea></div>
     <button class="btn" type="submit">Send</button>
-  </form>
+  </form></div>
 </div></section>
 """)
 

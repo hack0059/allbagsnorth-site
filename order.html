@@ -12,6 +12,8 @@
 <meta property="og:url" content="https://allbagsnorth.com/order">
 <meta property="og:image" content="https://allbagsnorth.com/assets/img/hero.svg">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/style.css">
 
 </head>
@@ -19,15 +21,15 @@
 <div class="banner">Team orders open for the season. <a href="/order">Ask about team pricing</a></div>
 <header class="site"><div class="wrap">
   <a class="logo" href="/">ALLBAGS<span>NORTH</span></a>
-  <nav class="main" aria-label="Main"><a href="/">Home</a><a href="/shop">Shop</a><a href="/about">About</a><a href="/order" aria-current="page">Contact</a></nav>
+  <nav class="main" aria-label="Main"><a href="/">Home</a><a href="/shop">Shop</a><a href="/about">About</a><a href="/order" aria-current="page">Contact</a><a class="cta" href="/shop">Shop bags</a></nav>
 </div></header>
 <main>
 
 <div class="pagehead"><div class="wrap"><h1>Questions &amp; team orders</h1>
 <p class="muted">Tell us what you need and we'll reply within 1 business day. You can also email <a href="mailto:support@allbagsnorth.com">support@allbagsnorth.com</a>.</p></div></div>
-<section><div class="wrap" style="max-width:760px">
+<section><div class="wrap" style="max-width:820px">
   <p class="notice" data-form-msg hidden></p>
-  <form class="stack" action="/send.php" method="post">
+  <div class="formcard"><form class="stack" action="/send.php" method="post">
     <input type="hidden" name="form" value="order">
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="row2">
@@ -46,7 +48,7 @@
     <div><label for="needed_by">Needed by (optional)</label><input id="needed_by" name="needed_by" type="date"></div>
     <div><label for="message">Anything else?</label><textarea id="message" name="message" placeholder="Logo details, sizes, questions..."></textarea></div>
     <button class="btn" type="submit">Send</button>
-  </form>
+  </form></div>
 </div></section>
 
 </main>
