@@ -16,7 +16,7 @@
       }).join("");
       return '<article class="hcard" style="--c1:' + esc(t.colors[0]) + ';--c2:' + esc(t.colors[1]) + '" data-team="' + esc(t.id) + '">' +
         '<div class="hcard-top"><span class="hcard-team">' + esc(t.team) + '</span><span class="hcard-nick">' + esc(t.nick) + '</span></div>' +
-        '<div class="hcard-photo"><img src="' + esc(t.image) + '" alt="' + esc(t.alt) + '" loading="lazy"></div>' +
+        '<div class="hcard-photo"><img' + (t.fit ? ' style="object-fit:' + esc(t.fit) + '"' : '') + ' src="' + esc(t.image) + '" alt="' + esc(t.alt) + '" loading="lazy"></div>' +
         '<div class="hcard-body">' +
           '<div class="hcard-price"><span data-price>' + money(o0.price) + '</span>' + (o0.was ? ' <s data-was>' + money(o0.was) + '</s>' : '') + '</div>' +
           '<fieldset class="opts"><legend>Personalization</legend>' + opts + '</fieldset>' +

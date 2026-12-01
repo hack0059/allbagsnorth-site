@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Builds the AllBagsNorth static site (repo root = web root).
 Edit page content below, products/prices in assets/products.js, then run: python3 _src/build.py"""
-import pathlib, datetime
+import pathlib, datetime, hashlib
 
 SITE = "https://allbagsnorth.com"
 OUT = pathlib.Path(__file__).resolve().parent.parent  # repo root = web root
 EMAIL = "support@allbagsnorth.com"
+
+def _v(rel):
+    return hashlib.md5((OUT / rel).read_bytes()).hexdigest()[:8]
 
 NAV = [("/", "Home"), ("/shop", "Shop"), ("/about", "About"), ("/order", "Team orders")]
 NAV_CTA = ("/shop", "Shop bags")
@@ -47,7 +50,7 @@ def page(slug, path, title, desc, body, extra_head=""):
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={_v('assets/style.css')}">
 {extra_head}
 </head>
 <body>
@@ -70,8 +73,8 @@ def page(slug, path, title, desc, body, extra_head=""):
   </div>
   <div class="legal">&copy; <span data-year>{datetime.date.today().year}</span> AllBagsNorth &middot; <a href="/terms">Terms &amp; conditions</a> &middot; <a href="/privacy">Privacy policy</a></div>
 </div></footer>
-<script src="/assets/products.js"></script>
-<script src="/assets/site.js"></script>
+<script src="/assets/products.js?v={_v('assets/products.js')}"></script>
+<script src="/assets/site.js?v={_v('assets/site.js')}"></script>
 </body>
 </html>
 """
