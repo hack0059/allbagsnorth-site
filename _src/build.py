@@ -348,8 +348,8 @@ BAG_PREVIEW = """<svg viewBox="0 0 600 380" class="bagsvg" role="img" aria-label
   <rect x="60" y="90" width="480" height="250" rx="46" fill="var(--b1)" stroke="rgba(0,0,0,.25)" stroke-width="3"/>
   <rect x="60" y="90" width="480" height="250" rx="46" fill="url(#shade)"/>
   <path d="M95 120 H505" stroke="var(--b2)" stroke-width="6" stroke-linecap="round"/>
-  <rect x="150" y="96" width="34" height="244" fill="var(--b2)"/><rect x="161" y="96" width="12" height="244" fill="var(--b3)"/>
-  <rect x="416" y="96" width="34" height="244" fill="var(--b2)"/><rect x="427" y="96" width="12" height="244" fill="var(--b3)"/>
+  <rect x="150" y="96" width="34" height="244" fill="var(--b2)"/><rect x="161" y="96" width="12" height="244" fill="var(--b1)" opacity=".35"/>
+  <rect x="416" y="96" width="34" height="244" fill="var(--b2)"/><rect x="427" y="96" width="12" height="244" fill="var(--b1)" opacity=".35"/>
   <path d="M60 150 v130 M540 150 v130" stroke="var(--b2)" stroke-width="5"/>
   <circle cx="300" cy="215" r="84" fill="rgba(255,255,255,.0)" stroke="rgba(0,0,0,.18)" stroke-width="2" stroke-dasharray="6 6" data-logo-ring/>
   <text x="300" y="222" text-anchor="middle" font-family="Barlow,Arial,sans-serif" font-size="18" font-weight="700" fill="rgba(0,0,0,.45)" data-logo-hint>Your logo here</text>
@@ -364,7 +364,7 @@ f"""
 <p class="muted" style="max-width:42em">Don't see your team? Upload your logo, pick your colors and we'll send you a mockup and quote, usually within 1 business day. <strong>New team logos have a 6-bag minimum.</strong></p></div></div>
 <section><div class="wrap custom-grid">
   <div class="preview-col">
-    <div class="preview-card" style="--b1:#111111;--b2:#ffffff;--b3:transparent">
+    <div class="preview-card" style="--b1:#111111;--b2:#ffffff">
       {BAG_PREVIEW}
       <p class="muted" style="margin:10px 0 0;font-size:.9rem;text-align:center">Live preview: colors and logo placement are approximate. We'll send a real mockup before production.</p>
     </div>
@@ -378,9 +378,8 @@ f"""
       <div><label for="logo">Upload your logo</label>
         <input id="logo" name="logo" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml,application/pdf,.ai,.eps">
         <p class="hint">PNG with a transparent background works best. JPG, SVG, PDF, AI or EPS also OK, up to 10 MB.</p></div>
-      <fieldset><legend>Main bag color</legend>{swatches("color1", "Black")}</fieldset>
-      <fieldset><legend>Trim &amp; strap color</legend>{swatches("color2", "White")}</fieldset>
-      <fieldset><legend>Accent stripe (optional)</legend>{swatches("color3", "", optional=True)}</fieldset>
+      <fieldset><legend>1. Bag color</legend>{swatches("color1", "Black")}</fieldset>
+      <fieldset><legend>2. Accent color <span class="hint" style="font-weight:500">(straps, zippers &amp; trim)</span></legend>{swatches("color2", "White")}</fieldset>
       <div class="row2">
         <div><label for="quantity">Number of bags (6 minimum)</label><input id="quantity" name="quantity" type="number" min="6" value="6" required></div>
         <div><label for="personalization">Names &amp; numbers</label>

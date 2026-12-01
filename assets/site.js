@@ -118,7 +118,6 @@
     var paint = function () {
       pc.style.setProperty("--b1", hexOf("color1") || "#111111");
       pc.style.setProperty("--b2", hexOf("color2") || "#ffffff");
-      pc.style.setProperty("--b3", hexOf("color3") || "transparent");
     };
     cf.addEventListener("change", paint); cf.addEventListener("input", function (e) {
       if (e.target.matches("[data-picker]")) {
