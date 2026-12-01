@@ -7,7 +7,8 @@
   var box = document.querySelector("[data-products]");
   if (box && window.ABN_TEAMS) {
     var limit = parseInt(box.getAttribute("data-limit") || "0", 10);
-    var teams = limit ? window.ABN_TEAMS.slice(0, limit) : window.ABN_TEAMS;
+    var only = box.getAttribute("data-team");
+    var teams = only ? window.ABN_TEAMS.filter(function (x) { return x.id === only; }) : (limit ? window.ABN_TEAMS.slice(0, limit) : window.ABN_TEAMS);
     box.innerHTML = teams.map(function (t) {
       var o0 = t.options[0];
       var opts = t.options.map(function (o, i) {
@@ -15,7 +16,7 @@
           '<span>' + esc(o.label) + '</span><b>' + money(o.price) + '</b></label>';
       }).join("");
       return '<article class="hcard" style="--c1:' + esc(t.colors[0]) + ';--c2:' + esc(t.colors[1]) + '" data-team="' + esc(t.id) + '">' +
-        '<div class="hcard-top"><span class="hcard-team">' + esc(t.team) + '</span><span class="hcard-nick">' + esc(t.nick) + '</span></div>' +
+        '<div class="hcard-top"><span class="hcard-team">' + (t.page && !only ? '<a href="' + esc(t.page) + '">' + esc(t.team) + '</a>' : esc(t.team)) + '</span><span class="hcard-nick">' + esc(t.nick) + '</span></div>' +
         '<div class="hcard-photo"><img' + (t.fit ? ' style="object-fit:' + esc(t.fit) + '"' : '') + ' src="' + esc(t.image) + '" alt="' + esc(t.alt) + '" loading="lazy"></div>' +
         '<div class="hcard-body">' +
           '<div class="hcard-price"><span data-price>' + money(o0.price) + '</span>' + (o0.was ? ' <s data-was>' + money(o0.was) + '</s>' : '') + '</div>' +

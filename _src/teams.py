@@ -1,0 +1,49 @@
+"""Single source of truth for team bags. build.py turns this into assets/products.js and one SEO page per team.
+Prices/variant IDs must match Hostinger Store Manager (store_01KH1J2PS98XMQVP1BE3440J5R)."""
+CHANNEL = "scha_01M8R0NX99TY4SE3GSFK4XHK2X"  # Hostinger custom sales channel for this website
+CDN = "https://cdn.zyrosite.com/cdn-ecommerce/store_01KH1J2PS98XMQVP1BE3440J5R/assets/"
+
+def opts(v1, v2, v3, was=(None, None, None)):
+    return [
+        {"label": "Team bag", "variant": v1, "price": 99.99, "was": was[0]},
+        {"label": "+ Iron-on name / number", "variant": v2, "price": 119.99, "was": was[1]},
+        {"label": "+ Embroidered name / number", "variant": v3, "price": 129.99, "was": was[2]},
+    ]
+
+TEAMS = [
+    {
+        "id": "prior-lake", "slug": "prior-lake-hockey-bags", "team": "Prior Lake", "nick": "Lakers",
+        "page_title": "Prior Lake Lakers Hockey Bags", "colors": ["#13294b", "#f2b81d"], "color_words": "navy, gold and white",
+        "image": "/assets/img/bag-navy-team.webp",
+        "alt": "Navy Prior Lake Lakers hockey bag with gold and white straps and embroidered Lakers logo",
+        "options": opts("variant_01KH1J2PYJN28ZKE0973FRHVZA", "variant_01KJ5M2V0PVPX8S3ERQGXA082K", "variant_01KH1M4KSJQ09DKMDCTV967ZAV", (129.99, 139.99, 159.99)),
+    },
+    {
+        "id": "spl-loons", "slug": "spl-loons-hockey-bags", "team": "SPL Loons", "nick": "SPL",
+        "page_title": "SPL Loons Hockey Bags", "colors": ["#111111", "#ffffff"], "color_words": "black, white and silver",
+        "image": "/assets/img/bag-spl-loons.webp",
+        "alt": "White SPL Loons hockey bag with the Shakopee Prior Lake Hockey loon logo on the side",
+        "options": opts("variant_01M8R1891JXH8HEWY5CSCRTQCV", "variant_01M8R18AQJ9FXSTXP55M021MG5", "variant_01M8R18C4WTDG42X49Y0F9KABV"),
+    },
+    {
+        "id": "spl", "slug": "shakopee-prior-lake-hockey-bags", "team": "Shakopee Prior Lake", "nick": "SPL",
+        "page_title": "Shakopee Prior Lake (SPL) Hockey Bags", "colors": ["#111111", "#ffffff"], "color_words": "white and black",
+        "image": "/assets/img/bag-white-team-logo.webp",
+        "alt": "White SPL Shakopee Prior Lake hockey bag with black zippers and embroidered logo",
+        "options": opts("variant_01KH1J2Q0QV6SCYCP58WFEMSCT", "variant_01KJ5MCDG4CC4AZ20JP85RDG3E", "variant_01KH1M18872MYDDYP005CQKP5Y", (129.00, 139.99, 159.99)),
+    },
+    {
+        "id": "edina", "slug": "edina-hockey-bags", "team": "Edina", "nick": "Hockey",
+        "page_title": "Edina Hockey Bags", "colors": ["#1f8a3b", "#f2c230"], "color_words": "green, gold and white",
+        "image": "/assets/img/bag-green-team.webp",
+        "alt": "Green Edina Hockey bag with gold and white straps and embroidered shield logo",
+        "options": opts("variant_01KJ5MY58K1S9S1C2NY7HVQH9D", "variant_01KJ5N1FVDQZW337HBC09EAJWV", "variant_01KJ5N5JX36RMQPQ0CEMXWTCX0", (129.99, 139.99, 159.99)),
+    },
+    {
+        "id": "shakopee-sabers", "slug": "shakopee-sabers-hockey-bags", "team": "Shakopee", "nick": "Sabers",
+        "page_title": "Shakopee Sabers Hockey Bags", "colors": ["#b3121b", "#111111"], "color_words": "team colors",
+        "image": CDN + "1c434067-400c-4c4e-a267-97f8be64b75d.jpg", "fit": "contain",
+        "alt": "Shakopee Sabers custom hockey bag with team logo",
+        "options": opts("variant_01KJ5NFSC0RVH9ZB4M8NMG8519", "variant_01KJ5N993PD31N6BQP3SDRWVZ6", "variant_01KJ5NK4RJN9A34AT1A2AXPDAF", (129.99, 139.99, 159.99)),
+    },
+]
