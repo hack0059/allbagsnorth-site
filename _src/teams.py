@@ -10,6 +10,10 @@ def opts(v1, v2, v3, was=(None, None, None)):
         {"label": "+ Embroidered name / number", "variant": v3, "price": 129.99, "was": was[2]},
     ]
 
+# In-stock plain bags (ships in 2-3 days). Set per team when the owner has shelf stock:
+#   "stock": {"variant": "<variant id of the '<Team> Hockey Bag – In Stock' store product>", "qty": 3}
+# The daily order desk keeps qty in sync with the store (the store itself blocks overselling).
+
 TEAMS = [
     {
         "id": "prior-lake", "slug": "prior-lake-hockey-bags", "team": "Prior Lake", "nick": "Lakers",

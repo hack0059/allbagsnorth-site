@@ -19,12 +19,12 @@
         '<div class="hcard-top"><span class="hcard-team">' + (t.page && !only ? '<a href="' + esc(t.page) + '">' + esc(t.team) + '</a>' : esc(t.team)) + '</span><span class="hcard-nick">' + esc(t.nick) + '</span></div>' +
         '<div class="hcard-photo"><img' + (t.fit ? ' style="object-fit:' + esc(t.fit) + '"' : '') + ' src="' + esc(t.image) + '" alt="' + esc(t.alt) + '" loading="lazy"></div>' +
         '<div class="hcard-body">' +
-          '<div class="hcard-price"><span data-price>' + money(o0.price) + '</span>' + (o0.was ? ' <s data-was>' + money(o0.was) + '</s>' : '') + '</div>' +
+          '<div class="hcard-price"><span data-price>' + money(o0.price) + '</span>' + (o0.was ? ' <s data-was>' + money(o0.was) + '</s>' : '') + (t.instock ? ' <span class="instock">In stock</span>' : '') + '</div>' +
           '<fieldset class="opts"><legend>Personalization</legend>' + opts + '</fieldset>' +
           '<div class="pz" hidden><div class="pz-row"><label>Name on bag<input type="text" maxlength="18" autocomplete="off" data-pname placeholder="e.g. SMITH"></label>' +
           '<label class="pz-num">Number<input type="text" inputmode="numeric" maxlength="2" pattern="[0-9]{1,2}" autocomplete="off" data-pnum placeholder="17"></label></div>' +
           '<p class="hint" style="margin:4px 0 0">Leave the number blank if you only want a name. Ordering several bags? Reply to your confirmation email with the other names and numbers.</p></div>' +
-          '<p class="leadtime">&#9201; <span><b>Made to order.</b> Ships in about ' + (window.ABN_LEADTIME || "3–6 weeks") + '.</span></p>' +
+          '<p class="leadtime"' + (o0.instock ? ' hidden' : '') + '>&#9201; <span><b>Made to order.</b> Ships in about ' + (window.ABN_LEADTIME || "3–6 weeks") + '.</span></p>' +
           '<div class="buyrow"><label class="qty">Qty <input type="number" min="1" max="50" value="1" data-qty></label>' +
           '<button class="btn" type="button" data-buy>Buy now</button></div>' +
           '<p class="hcard-note" data-msg hidden></p>' +
@@ -42,7 +42,8 @@
       var t = window.ABN_TEAMS.filter(function (x) { return x.id === card.getAttribute("data-team"); })[0];
       var o = t.options[+e.target.value];
       card.querySelector("[data-price]").textContent = money(o.price);
-      card.querySelector(".pz").hidden = +e.target.value === 0;
+      var oo = t.options[+e.target.value]; card.querySelector(".pz").hidden = !/name/i.test(oo.label);
+      card.querySelector(".leadtime").hidden = !!oo.instock;
       var was = card.querySelector("[data-was]"); if (was) was.textContent = o.was ? money(o.was) : "";
     });
 
@@ -57,7 +58,7 @@
       var optIdx = sel ? +sel.value : 0;
       var pname = (card.querySelector("[data-pname]").value || "").trim().toUpperCase();
       var pnum = (card.querySelector("[data-pnum]").value || "").trim();
-      if (optIdx > 0 && !pname && !pnum) {
+      if (/name/i.test(o.label) && !pname && !pnum) {
         msg.hidden = false; msg.textContent = "Please enter the name and/or number for the bag.";
         card.querySelector("[data-pname]").focus(); return;
       }
