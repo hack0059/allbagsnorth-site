@@ -19,20 +19,20 @@ window.ABN_TEAMS = [
    {
     "label": "Team bag",
     "variant": "variant_01KH1J2PYJN28ZKE0973FRHVZA",
-    "price": 99.99,
+    "price": 109.99,
     "was": 129.99
    },
    {
     "label": "+ Iron-on name / number",
     "variant": "variant_01KJ5M2V0PVPX8S3ERQGXA082K",
-    "price": 119.99,
+    "price": 129.99,
     "was": 139.99,
     "field": "pcf_01KJ5M2TXNYC73SD74AJDZ0ER3"
    },
    {
     "label": "+ Embroidered name / number",
     "variant": "variant_01KH1M4KSJQ09DKMDCTV967ZAV",
-    "price": 129.99,
+    "price": 139.99,
     "was": 159.99,
     "field": "pcf_01KH4MYJ2A1R3C1PTQ948HTSGN"
    }
@@ -56,17 +56,17 @@ window.ABN_TEAMS = [
    {
     "label": "Team bag",
     "variant": "variant_01M8R1891JXH8HEWY5CSCRTQCV",
-    "price": 99.99
+    "price": 109.99
    },
    {
     "label": "+ Iron-on name / number",
     "variant": "variant_01M8R18AQJ9FXSTXP55M021MG5",
-    "price": 119.99
+    "price": 129.99
    },
    {
     "label": "+ Embroidered name / number",
     "variant": "variant_01M8R18C4WTDG42X49Y0F9KABV",
-    "price": 129.99
+    "price": 139.99
    }
   ]
  },
@@ -88,20 +88,20 @@ window.ABN_TEAMS = [
    {
     "label": "Team bag",
     "variant": "variant_01KJ5MY58K1S9S1C2NY7HVQH9D",
-    "price": 99.99,
+    "price": 109.99,
     "was": 129.99
    },
    {
     "label": "+ Iron-on name / number",
     "variant": "variant_01KJ5N1FVDQZW337HBC09EAJWV",
-    "price": 119.99,
+    "price": 129.99,
     "was": 139.99,
     "field": "pcf_01KJ5N27D8WNH13T4T0FMXV4N6"
    },
    {
     "label": "+ Embroidered name / number",
     "variant": "variant_01KJ5N5JX36RMQPQ0CEMXWTCX0",
-    "price": 129.99,
+    "price": 139.99,
     "was": 159.99,
     "field": "pcf_01KJ5N6EX3QXR2BS8VJR4YRHGE"
    }
@@ -126,19 +126,19 @@ window.ABN_TEAMS = [
    {
     "label": "Team bag",
     "variant": "variant_01KJ5NFSC0RVH9ZB4M8NMG8519",
-    "price": 99.99,
+    "price": 109.99,
     "was": 129.99
    },
    {
     "label": "+ Iron-on name / number",
     "variant": "variant_01KJ5N993PD31N6BQP3SDRWVZ6",
-    "price": 119.99,
+    "price": 129.99,
     "was": 139.99
    },
    {
     "label": "+ Embroidered name / number",
     "variant": "variant_01KJ5NK4RJN9A34AT1A2AXPDAF",
-    "price": 129.99,
+    "price": 139.99,
     "was": 159.99
    }
   ]

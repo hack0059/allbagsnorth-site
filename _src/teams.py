@@ -5,9 +5,9 @@ CDN = "https://cdn.zyrosite.com/cdn-ecommerce/store_01KH1J2PS98XMQVP1BE3440J5R/a
 
 def opts(v1, v2, v3, was=(None, None, None)):
     return [
-        {"label": "Team bag", "variant": v1, "price": 99.99, "was": was[0]},
-        {"label": "+ Iron-on name / number", "variant": v2, "price": 119.99, "was": was[1]},
-        {"label": "+ Embroidered name / number", "variant": v3, "price": 129.99, "was": was[2]},
+        {"label": "Team bag", "variant": v1, "price": 109.99, "was": was[0]},
+        {"label": "+ Iron-on name / number", "variant": v2, "price": 129.99, "was": was[1]},
+        {"label": "+ Embroidered name / number", "variant": v3, "price": 139.99, "was": was[2]},
     ]
 
 # In-stock plain bags (ships in 2-3 days). Set per team when the owner has shelf stock:
