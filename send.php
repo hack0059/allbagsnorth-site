@@ -8,6 +8,26 @@ $back = $form === 'newsletter' ? '/' : ($form === 'custom' ? '/custom-team-hocke
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !empty($_POST['website'])) { // 'website' = honeypot
   header('Location: ' . $back); exit;
 }
+// Pre-checkout personalization record (name/number) — saved privately, matched to the store order later.
+if (in_array($_POST['form'] ?? '', ['presale', 'presale_done'], true) && $_SERVER['REQUEST_METHOD'] === 'POST') {
+  $ref = preg_replace('/[^A-Z0-9-]/', '', strtoupper((string)($_POST['ref'] ?? '')));
+  if ($ref === '' || strlen($ref) > 20) { http_response_code(400); exit; }
+  $dir = __DIR__ . '/_requests/presale';
+  if (!is_dir($dir)) { @mkdir($dir, 0750, true); }
+  if (!file_exists(__DIR__ . '/_requests/.htaccess')) { @file_put_contents(__DIR__ . '/_requests/.htaccess', "Require all denied\nDeny from all\n"); }
+  $file = "$dir/$ref.json";
+  $f = fn($k, $m) => trim(mb_substr(preg_replace('/[\r\n\0]+/', ' ', (string)($_POST[$k] ?? '')), 0, $m));
+  if ($_POST['form'] === 'presale' && !file_exists($file)) {
+    $rec = ['ref' => $ref, 'started' => date('c'), 'checkout_returned' => null, 'team' => $f('team', 60), 'option' => $f('option', 60),
+            'variant' => $f('variant', 60), 'quantity' => (int)$f('quantity', 3), 'name_on_bag' => strtoupper($f('pname', 18)), 'number' => $f('pnum', 2)];
+    @file_put_contents($file, json_encode($rec, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
+  } elseif ($_POST['form'] === 'presale_done' && file_exists($file)) {
+    $rec = json_decode((string)file_get_contents($file), true) ?: [];
+    if (empty($rec['checkout_returned'])) { $rec['checkout_returned'] = date('c'); @file_put_contents($file, json_encode($rec, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)); }
+  }
+  http_response_code(204); exit;
+}
+
 function clean($v, $max = 2000) { return trim(mb_substr(str_replace(["\r", "\0"], '', (string)$v), 0, $max)); }
 function oneline($v, $max = 200) { return preg_replace('/[\r\n]+/', ' ', clean($v, $max)); }
 

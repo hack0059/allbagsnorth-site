@@ -21,6 +21,10 @@
         '<div class="hcard-body">' +
           '<div class="hcard-price"><span data-price>' + money(o0.price) + '</span>' + (o0.was ? ' <s data-was>' + money(o0.was) + '</s>' : '') + '</div>' +
           '<fieldset class="opts"><legend>Personalization</legend>' + opts + '</fieldset>' +
+          '<div class="pz" hidden><div class="pz-row"><label>Name on bag<input type="text" maxlength="18" autocomplete="off" data-pname placeholder="e.g. SMITH"></label>' +
+          '<label class="pz-num">Number<input type="text" inputmode="numeric" maxlength="2" pattern="[0-9]{1,2}" autocomplete="off" data-pnum placeholder="17"></label></div>' +
+          '<p class="hint" style="margin:4px 0 0">Leave the number blank if you only want a name. Ordering several bags? Reply to your confirmation email with the other names and numbers.</p></div>' +
+          '<p class="leadtime">&#9201; <span><b>Made to order.</b> Ships in about ' + (window.ABN_LEADTIME || "3–6 weeks") + '.</span></p>' +
           '<div class="buyrow"><label class="qty">Qty <input type="number" min="1" max="50" value="1" data-qty></label>' +
           '<button class="btn" type="button" data-buy>Buy now</button></div>' +
           '<p class="hcard-note" data-msg hidden></p>' +
@@ -38,6 +42,7 @@
       var t = window.ABN_TEAMS.filter(function (x) { return x.id === card.getAttribute("data-team"); })[0];
       var o = t.options[+e.target.value];
       card.querySelector("[data-price]").textContent = money(o.price);
+      card.querySelector(".pz").hidden = +e.target.value === 0;
       var was = card.querySelector("[data-was]"); if (was) was.textContent = o.was ? money(o.was) : "";
     });
 
@@ -49,12 +54,28 @@
       var o = t.options[sel ? +sel.value : 0];
       var qty = Math.max(1, Math.min(50, parseInt(card.querySelector("[data-qty]").value, 10) || 1));
       var msg = card.querySelector("[data-msg]");
-      var fallback = "/order?item=" + encodeURIComponent(t.team + " — " + o.label) + "&qty=" + qty;
+      var optIdx = sel ? +sel.value : 0;
+      var pname = (card.querySelector("[data-pname]").value || "").trim().toUpperCase();
+      var pnum = (card.querySelector("[data-pnum]").value || "").trim();
+      if (optIdx > 0 && !pname && !pnum) {
+        msg.hidden = false; msg.textContent = "Please enter the name and/or number for the bag.";
+        card.querySelector("[data-pname]").focus(); return;
+      }
+      if (pnum && !/^[0-9]{1,2}$/.test(pnum)) { msg.hidden = false; msg.textContent = "Numbers can be 0–99."; return; }
+      msg.hidden = true;
+      var ref = "ABN-" + Date.now().toString(36).toUpperCase().slice(-6) + Math.random().toString(36).slice(2, 4).toUpperCase();
+      try {
+        var fd = new FormData();
+        fd.append("form", "presale"); fd.append("ref", ref); fd.append("team", t.team); fd.append("option", o.label);
+        fd.append("variant", o.variant); fd.append("quantity", String(qty)); fd.append("pname", pname); fd.append("pnum", pnum);
+        navigator.sendBeacon("/send.php", fd);
+      } catch (err) {}
+      var fallback = "/order?item=" + encodeURIComponent(t.team + " — " + o.label + (pname || pnum ? " — " + pname + " " + pnum : "")) + "&qty=" + qty;
       btn.disabled = true; btn.textContent = "Loading checkout…";
       fetch(API + "/channels/" + window.ABN_CHANNEL + "/checkout", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ items: [{ variant_id: o.variant, quantity: qty }],
-          success_url: location.origin + "/thanks", cancel_url: location.origin + "/shop", locale: "en" })
+          success_url: location.origin + "/thanks?ref=" + ref, cancel_url: location.origin + "/shop", locale: "en" })
       }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
         .then(function (d) { if (d && d.url) location.href = d.url; else throw 0; })
         .catch(function () {
@@ -116,6 +137,12 @@
       } else { img.style.display = "none"; hint.textContent = "Logo file attached ✓"; hint.style.display = ""; }
     });
     paint();
+  }
+
+  var refEl = document.querySelector("[data-ref]");
+  if (refEl && q("ref")) {
+    refEl.textContent = q("ref"); refEl.parentNode.hidden = false;
+    try { var d = new FormData(); d.append("form", "presale_done"); d.append("ref", q("ref")); navigator.sendBeacon("/send.php", d); } catch (e) {}
   }
 
   var y = document.querySelector("[data-year]"); if (y) y.textContent = new Date().getFullYear();

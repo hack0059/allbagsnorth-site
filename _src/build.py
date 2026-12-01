@@ -8,6 +8,7 @@ from teams import TEAMS, CHANNEL
 SITE = "https://allbagsnorth.com"
 OUT = pathlib.Path(__file__).resolve().parent.parent  # repo root = web root
 EMAIL = "support@allbagsnorth.com"
+LEADTIME = "3–6 weeks"  # made-to-order: factory 2–4 weeks + batching + shipping
 
 def write_products_js():
     data = []
@@ -92,6 +93,7 @@ def page(slug, path, title, desc, body, extra_head=""):
   </div>
   <div class="legal">&copy; <span data-year>{datetime.date.today().year}</span> AllBagsNorth &middot; <a href="/terms">Terms &amp; conditions</a> &middot; <a href="/privacy">Privacy policy</a></div>
 </div></footer>
+<script>window.ABN_LEADTIME = "{LEADTIME}";</script>
 <script src="/assets/products.js?v={_v('assets/products.js')}"></script>
 <script src="/assets/site.js?v={_v('assets/site.js')}"></script>
 </body>
@@ -177,8 +179,8 @@ f"""
   <div class="scoreboard">
     <div class="period"><div class="lbl">1st period</div><div class="num">01</div><h3>Pick your team</h3><p>Choose your team's bag, or upload any team's logo and colors.</p></div>
     <div class="period"><div class="lbl">2nd period</div><div class="num">02</div><h3>Add name &amp; number</h3><p>Choose bag only, iron-on, or embroidered name and number.</p></div>
-    <div class="period"><div class="lbl">3rd period</div><div class="num">03</div><h3>Check out</h3><p>Pay securely with card or PayPal. Reply to your confirmation email with the name and number.</p></div>
-    <div class="period"><div class="lbl">Final</div><div class="num">W</div><h3>Hit the ice</h3><p>Your bag is made and ships to you, ready for the season.</p></div>
+    <div class="period"><div class="lbl">3rd period</div><div class="num">03</div><h3>Check out</h3><p>Type the name and number on the card, then pay securely with card or PayPal.</p></div>
+    <div class="period"><div class="lbl">Final</div><div class="num">W</div><h3>Hit the ice</h3><p>Your bag is made to order and ships in about {LEADTIME}.</p></div>
   </div>
 </div></section>
 {REVIEW}
@@ -192,7 +194,7 @@ f"""
 <p class="muted" style="max-width:40em">Pick your team (tap the team name for its page), then choose bag only, iron-on name and number, or embroidered name and number. Every bag has divided compartments and a hidden AirTag pocket.</p></div></div>
 <section><div class="wrap">
   <div class="cards" data-products></div>
-  <div class="notice" style="margin-top:32px"><strong>Name &amp; number:</strong> after checkout, reply to your order confirmation email (or email <a href="mailto:{EMAIL}">{EMAIL}</a>) with the exact name and number to put on the bag. <strong>Different team?</strong> <a href="/custom-team-hockey-bags">Upload your logo and colors</a>.</div>
+  <div class="notice" style="margin-top:32px"><strong>Made to order:</strong> every bag is made with your team logo and the player's name and number, and ships in about {LEADTIME}. Enter the name and number on the card before you tap Buy now. <strong>Different team?</strong> <a href="/custom-team-hockey-bags">Upload your logo and colors</a>.</div>
 </div></section>
 {REVIEW}
 """)
@@ -249,7 +251,9 @@ f"""
 page("thanks", "/thanks", "Order received | AllBagsNorth", "Thanks for your order.",
 f"""
 <div class="pagehead"><div class="wrap"><span class="kicker">Goal!</span><h1>Thanks for your order</h1>
-<p style="max-width:40em">You'll get a confirmation email shortly. <strong>Reply to it with the exact name and number</strong> for the bag (if you chose a name/number option), or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
+<p style="max-width:40em">You'll get a confirmation email shortly. We've saved the name and number you entered. Every bag is made to order and ships in about {LEADTIME}; we'll email you when yours is on the way.</p>
+<p hidden>Your reference: <strong data-ref></strong></p>
+<p style="max-width:40em" class="muted">Need to change the name or number, or ordering more than one bag? Reply to your confirmation email or email <a href="mailto:{EMAIL}">{EMAIL}</a> within 24 hours.</p>
 <p><a class="btn" href="/">Back to home</a></p></div></div>
 """, '<meta name="robots" content="noindex">')
 
@@ -257,7 +261,7 @@ page("terms", "/terms", "Terms & Conditions | AllBagsNorth", "Terms and conditio
 f"""
 <div class="pagehead"><div class="wrap"><h1>Terms &amp; conditions</h1></div></div>
 <section class="white"><div class="wrap prose">
-  <h2>Orders</h2><p>Orders are confirmed once payment is received. Personalized bags go into production after we have the name and number for the bag.</p>
+  <h2>Orders</h2><p>Orders are confirmed once payment is received. Bags are made to order and typically ship in about {LEADTIME}; we'll email you if your order will take longer.</p>
   <h2>Custom products</h2><p>Because bags are personalized, orders can't be cancelled or returned once production has started, unless the bag arrives damaged or differs from what you ordered.</p>
   <h2>Damaged or incorrect items</h2><p>If your bag arrives damaged or doesn't match your order, email <a href="mailto:{EMAIL}">{EMAIL}</a> within 14 days of delivery with photos and we'll make it right.</p>
   <h2>AirTag</h2><p>Bags include a pocket designed for an Apple AirTag. AirTags are sold separately. AirTag is a trademark of Apple Inc.; AllBagsNorth is not affiliated with Apple.</p>
@@ -310,7 +314,8 @@ f"""
     <h2>Ordering for the whole team?</h2>
     <p>Managers and coaches can order matching bags for the full roster. <a href="/order">Start a team order</a> and we'll reply within 1 business day.</p>
     <h2>Frequently asked</h2>
-    <p><strong>How do I send the name and number?</strong> After checkout, reply to your order confirmation email (or email <a href="mailto:{EMAIL}">{EMAIL}</a>) with the exact spelling and number.</p>
+    <p><strong>How do I add the name and number?</strong> Choose iron-on or embroidered, then type the name and number on the card before you tap Buy now.</p>
+    <p><strong>When will it arrive?</strong> Every bag is made to order with your team's logo and the player's name and number, so it ships in about {LEADTIME}. We'll email you when it's on the way.</p>
     <p><strong>Can I pay with PayPal?</strong> Yes, checkout accepts cards and PayPal.</p>
   </div>
 </div></section>

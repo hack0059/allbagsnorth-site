@@ -147,6 +147,14 @@ input[type=file]{padding:10px;background:var(--ice)}
 .custom-art small{color:var(--muted);font-weight:600}
 @media(max-width:880px){.custom-grid{grid-template-columns:1fr}.preview-col{position:sticky;top:60px;z-index:5}.preview-card{padding:10px;border-radius:14px}.preview-card p{display:none}}
 
+/* personalization fields on cards */
+.pz{background:var(--ice);border-radius:12px;padding:10px 12px}
+.pz-row{display:grid;grid-template-columns:1fr 84px;gap:10px}
+.pz label{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:0}
+.pz input{margin-top:4px;padding:10px;text-transform:uppercase}
+.leadtime{display:flex;gap:8px;align-items:flex-start;font-size:.88rem;color:var(--muted);margin:0}
+.leadtime b{color:var(--ink)}
+
 /* gallery */
 .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .gallery figure{margin:0;background:#fff;padding:10px 10px 14px;border-radius:12px;box-shadow:0 18px 36px -24px rgba(0,0,0,.6)}
