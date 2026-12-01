@@ -72,7 +72,7 @@ def page(slug, path, title, desc, body, extra_head=""):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}{path}">
-<meta property="og:image" content="{SITE}/assets/img/bag-white-team-logo.webp">
+<meta property="og:image" content="{SITE}/assets/img/bag-spl-loons.webp">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -129,7 +129,7 @@ REVIEW = """
 ORG_LD = f"""<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"AllBagsNorth","url":"{SITE}","email":"{EMAIL}","description":"Custom team hockey bags with logos, names and numbers, organized compartments and a hidden AirTag pocket."}}</script>"""
 
 page("index", "/", "Custom Team Hockey Bags with Name & Number | AllBagsNorth",
-     "Custom team hockey bags for Prior Lake, SPL Loons, Shakopee Prior Lake, Edina, Shakopee and your team. Add an embroidered or iron-on name and number. From $99.99.",
+     "Custom team hockey bags for Prior Lake, SPL Loons, Edina, Shakopee and your team. Add an embroidered or iron-on name and number. From $99.99.",
 f"""
 <section class="hero">{RINK}<div class="wrap">
   <div>
@@ -140,7 +140,7 @@ f"""
     <ul class="chips"><li>Team logo</li><li>Name &amp; number</li><li>AirTag pocket</li><li>Divided compartments</li></ul>
   </div>
   <div class="hero-photo">
-    <img src="/assets/img/bag-white-team-logo.webp" alt="White Shakopee Prior Lake team hockey bag with an embroidered logo and black trim" width="1600" height="1200" fetchpriority="high">
+    <img src="/assets/img/bag-spl-loons.webp" alt="White SPL Loons team hockey bag with the loon logo and black trim" width="1600" height="1200" fetchpriority="high">
     <div class="sticker">Team bags from<b>$99.99</b></div>
   </div>
 </div></section>
@@ -178,7 +178,7 @@ f"""
   <div class="gallery">
     <figure><img src="/assets/img/bag-navy-team.webp" alt="Navy Lakers Hockey bag with gold and white straps and embroidered logo" width="1280" height="960" loading="lazy"><figcaption>Lakers Hockey</figcaption></figure>
     <figure><img src="/assets/img/bag-green-team.webp" alt="Green Edina Hockey bag with gold and white straps and embroidered shield logo" width="1600" height="1200" loading="lazy"><figcaption>Edina Hockey</figcaption></figure>
-    <figure><img src="/assets/img/bag-white-team-logo.webp" alt="White Shakopee Prior Lake bag with black zippers and embroidered logo" width="1600" height="1200" loading="lazy"><figcaption>Shakopee Prior Lake</figcaption></figure>
+    <figure><img src="/assets/img/bag-spl-loons.webp" alt="White SPL Loons hockey bag with the loon logo and black zippers" width="1600" height="1200" loading="lazy"><figcaption>SPL Loons</figcaption></figure>
   </div>
 </div></section>
 
@@ -206,7 +206,7 @@ f"""
 """, ORG_LD)
 
 page("shop", "/shop", "Shop Team Hockey Bags | AllBagsNorth",
-     "Shop custom team hockey bags for Prior Lake, SPL Loons, Shakopee Prior Lake, Edina and Shakopee. Bag only $99.99, iron-on name and number $119.99, embroidered $129.99.",
+     "Shop custom team hockey bags for Prior Lake, SPL Loons, Edina and Shakopee. Bag only $99.99, iron-on name and number $119.99, embroidered $129.99.",
 f"""
 <div class="pagehead"><div class="wrap"><span class="kicker">Shop</span><h1>Team hockey bags</h1>
 <p class="muted" style="max-width:40em">Pick your team (tap the team name for its page), then choose bag only, iron-on name and number, or embroidered name and number. Every bag has divided compartments and a hidden AirTag pocket.</p></div></div>

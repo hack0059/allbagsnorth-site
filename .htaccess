@@ -17,6 +17,7 @@ RewriteRule ^ https://allbagsnorth.com%{REQUEST_URI} [L,R=301]
 
 # Old Website Builder URLs
 RewriteRule ^terms---conditions/?$ /terms [L,R=301]
+RewriteRule ^shakopee-prior-lake-hockey-bags(\.html)?/?$ /spl-loons-hockey-bags [L,R=301]
 
 # /page.html -> /page (canonical)
 RewriteCond %{THE_REQUEST} \s/([a-z0-9-]+)\.html[\s?] [NC]

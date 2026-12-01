@@ -67,40 +67,6 @@ window.ABN_TEAMS = [
   ]
  },
  {
-  "id": "spl",
-  "team": "Shakopee Prior Lake",
-  "nick": "SPL",
-  "colors": [
-   "#111111",
-   "#ffffff"
-  ],
-  "image": "/assets/img/bag-white-team-logo.webp",
-  "alt": "White SPL Shakopee Prior Lake hockey bag with black zippers and embroidered logo",
-  "guard_text": "LOONS",
-  "guard_image": "/assets/img/guards-photo-loons.webp",
-  "page": "/shakopee-prior-lake-hockey-bags",
-  "options": [
-   {
-    "label": "Team bag",
-    "variant": "variant_01KH1J2Q0QV6SCYCP58WFEMSCT",
-    "price": 99.99,
-    "was": 129.0
-   },
-   {
-    "label": "+ Iron-on name / number",
-    "variant": "variant_01KJ5MCDG4CC4AZ20JP85RDG3E",
-    "price": 119.99,
-    "was": 139.99
-   },
-   {
-    "label": "+ Embroidered name / number",
-    "variant": "variant_01KH1M18872MYDDYP005CQKP5Y",
-    "price": 129.99,
-    "was": 159.99
-   }
-  ]
- },
- {
   "id": "edina",
   "team": "Edina",
   "nick": "Hockey",
