@@ -11,8 +11,8 @@ window.ABN_PRODUCTS = [
     badge: "Most popular",
     price: null,
     buyUrl: null,
-    image: null,
-    alt: "Custom hockey bag with embroidered logo and AirTag pocket",
+    image: "/assets/img/bag-green-team.webp",
+    alt: "Green custom hockey bag with an embroidered team shield logo",
     bullets: [
       "Your logo, name and number",
       "Hidden AirTag pocket (AirTag not included)",
@@ -26,8 +26,8 @@ window.ABN_PRODUCTS = [
     price: null,
     priceNote: "per bag",
     buyUrl: null,
-    image: null,
-    alt: "A row of matching custom team hockey bags",
+    image: "/assets/img/bag-navy-team.webp",
+    alt: "Navy custom team hockey bag with gold straps and an embroidered team logo",
     bullets: [
       "Matching team colors and logo",
       "Each player's name and number",

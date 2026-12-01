@@ -25,7 +25,7 @@ def page(slug, path, title, desc, body, extra_head=""):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}{path}">
-<meta property="og:image" content="{SITE}/assets/img/hero.svg">
+<meta property="og:image" content="{SITE}/assets/img/bag-white-team-logo.webp">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&family=Inter:wght@400;500;600;700&display=swap">
@@ -89,7 +89,7 @@ f"""
     <div class="ctas"><a class="btn" href="/shop">Shop bags</a><a class="btn ghost" href="/order">Team orders</a></div>
     <div class="proof"><span>Your logo &amp; number</span><span>Hidden AirTag pocket</span><span>Team pricing</span></div>
   </div>
-  <img class="hero-img" src="/assets/img/hero.svg" alt="Custom navy hockey bag with a red team logo and an AirTag pocket" width="800" height="600">
+  <img class="hero-img" src="/assets/img/bag-white-team-logo.webp" alt="White custom hockey bag with an embroidered Shakopee Prior Lake team logo and black trim" width="1600" height="1200" fetchpriority="high">
 </div></section>
 
 <section><div class="wrap">
@@ -99,6 +99,24 @@ f"""
     <div class="feature"><span class="num" aria-hidden="true">01</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 15.4 6.8 18.1l1-5.8L3.5 8.2l5.9-.9z"/></svg><h3>Personalized branding</h3><p>Team logo, player name, number and colors, so every bag looks like it belongs to your team.</p></div>
     <div class="feature"><span class="num" aria-hidden="true">02</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><h3>Hidden AirTag pocket</h3><p>A secure, hidden pocket sized for an Apple AirTag lets you track your bag at rinks, hotels and airports.</p></div>
     <div class="feature"><span class="num" aria-hidden="true">03</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 11h18M10 4v16"/></svg><h3>Organized compartments</h3><p>Separate spaces for skates, helmet and wet gear keep clean and sweaty gear apart.</p></div>
+  </div>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <div class="section-head"><h2>Made for real teams</h2><p class="muted">Every bag is built in your team's colors with your logo embroidered on the side.</p></div>
+  <div class="gallery">
+    <figure><img src="/assets/img/bag-navy-team.webp" alt="Navy custom hockey bag with yellow and white straps and an embroidered Lakers Hockey logo" width="1280" height="960" loading="lazy"><figcaption>Lakers Hockey &middot; navy, gold &amp; white</figcaption></figure>
+    <figure><img src="/assets/img/bag-green-team.webp" alt="Green custom hockey bag with gold and white straps and an embroidered Edina Hockey shield logo" width="1600" height="1200" loading="lazy"><figcaption>Edina Hockey &middot; green, gold &amp; white</figcaption></figure>
+    <figure><img src="/assets/img/bag-white-team-logo.webp" alt="White custom hockey bag with black zippers and an embroidered Shakopee Prior Lake logo" width="1600" height="1200" loading="lazy"><figcaption>Shakopee Prior Lake &middot; white &amp; black</figcaption></figure>
+  </div>
+</div></section>
+
+<section><div class="wrap grid2">
+  <img class="photo" src="/assets/img/bag-interior-dividers.webp" alt="Inside an open hockey bag showing padded dividers that create separate gear compartments" width="1280" height="960" loading="lazy">
+  <div>
+    <h2>A place for everything</h2>
+    <p class="muted">Padded dividers split the main compartment so skates, helmet and gloves each have their own space, and wet gear stays away from clean clothes. End pockets hold tape, a water bottle and your AirTag.</p>
+    <p><a class="btn" href="/shop">Shop bags</a></p>
   </div>
 </div></section>
 
@@ -146,7 +164,7 @@ f"""
     <p><strong>Organized storage:</strong> multiple compartments so skates, helmet and wet gear each have a place.</p>
     <p><a class="btn" href="/shop">Shop bags</a></p>
   </div>
-  <img src="/assets/img/hero.svg" alt="Illustration of an AllBagsNorth custom hockey bag" width="800" height="600" style="border-radius:14px">
+  <img class="photo" src="/assets/img/bag-interior-green.webp" alt="Inside a green AllBagsNorth hockey bag showing the divided main compartment" width="1600" height="1200" loading="lazy">
 </div></section>
 {NEWSLETTER}
 """)

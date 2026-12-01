@@ -132,3 +132,11 @@ footer.site .legal{border-top:1px solid var(--line);margin-top:40px;padding-top:
 .prose h2{font-size:1.5rem;margin-top:1.6em}
 
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* photos + gallery */
+.photo{width:100%;height:auto;border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;box-shadow:0 24px 50px -28px rgba(12,15,20,.45)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.gallery figure{margin:0}
+.gallery img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r)}
+.gallery figcaption{margin-top:12px;color:var(--ice-dim);font-size:.95rem;font-weight:500}
+@media(max-width:860px){.gallery{grid-template-columns:1fr}}
