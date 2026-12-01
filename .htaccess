@@ -41,4 +41,4 @@ RewriteRule ^([a-z0-9-]+)/?$ /$1.html [L]
 </IfModule>
 
 # Keep source/tooling private
-RedirectMatch 404 ^/(_src|\.git|README\.md|CLAUDE\.md)(/.*)?$
+RedirectMatch 404 ^/(_src|_requests|\.git|README\.md|CLAUDE\.md)(/.*)?$

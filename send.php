@@ -50,6 +50,21 @@ if ($form === 'newsletter') {
   $subject = 'Order question from ' . oneline($_POST['name'] ?? $email, 80);
 }
 
+// Backup copy of every order/custom request in a private folder (not web-accessible) so requests
+// are never lost if an email bounces or lands in spam. Read by the daily order check.
+if ($form !== 'newsletter') {
+  $dir = __DIR__ . '/_requests';
+  if (!is_dir($dir)) { @mkdir($dir, 0750, true); }
+  if (!file_exists("$dir/.htaccess")) { @file_put_contents("$dir/.htaccess", "Require all denied\nDeny from all\n"); }
+  $id = date('Ymd-His') . '-' . bin2hex(random_bytes(3));
+  $rec = ['id' => $id, 'received' => date('c'), 'form' => $form, 'email' => $email, 'subject' => $subject, 'body' => $body, 'logo_file' => null];
+  if ($attachment) {
+    $rec['logo_file'] = "_requests/$id-" . $attachment[0];
+    @file_put_contents("$dir/$id-" . $attachment[0], $attachment[2]);
+  }
+  @file_put_contents("$dir/$id.json", json_encode($rec, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+}
+
 $from = "From: AllBagsNorth Website <no-reply@allbagsnorth.com>\r\nReply-To: $email\r\nMIME-Version: 1.0";
 if ($attachment) {
   $b = 'abn_' . bin2hex(random_bytes(12));
