@@ -68,10 +68,6 @@ Type the name and number on the card, then pay securely with card or PayPal.
 
 Your bag is made to order and ships in about 3–6 weeks.
 
-> “My hockey bag from allbagsnorth keeps everything perfectly organized.”
-
-Jake M., AllBagsNorth customer
-
 ## Get deals & new bag drops
 
 Season promos and new team bags. Occasional emails only.

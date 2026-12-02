@@ -152,12 +152,7 @@ NEWSLETTER = """
   </form>
 </div></div></section>"""
 
-REVIEW = """
-<section class="board"><div class="wrap review">
-  <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-  <blockquote>&ldquo;My hockey bag from allbagsnorth keeps everything perfectly organized.&rdquo;</blockquote>
-  <p class="muted">Jake M., AllBagsNorth customer</p>
-</div></section>"""
+REVIEW = ""  # add real customer reviews here once customers give permission
 
 ORG = {"@context": "https://schema.org", "@type": "OnlineStore", "@id": SITE + "/#store", "name": "AllBagsNorth", "legalName": "AllBagsNorth", "url": SITE,
        "email": EMAIL, "logo": {"@type": "ImageObject", "url": SITE + "/assets/img/logo-512.png", "width": 512, "height": 512},
