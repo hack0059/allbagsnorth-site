@@ -35,6 +35,7 @@ User-agent: Googlebot
 Allow: /
 
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 
 Sitemap: https://allbagsnorth.com/sitemap.xml

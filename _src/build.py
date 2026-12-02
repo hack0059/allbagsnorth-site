@@ -62,6 +62,33 @@ RINK = '''<svg class="rink" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid
   </g>
 </svg>'''
 
+
+from bs4 import BeautifulSoup
+def to_markdown(title, path, body):
+    """Plain Markdown version of a page's main content, served to agents that send Accept: text/markdown."""
+    soup = BeautifulSoup(body, "html.parser")
+    for t in soup(["script", "style", "svg", "form", "noscript", "template"]):
+        t.decompose()
+    for a in soup.find_all("a"):
+        href = a.get("href", "")
+        if href.startswith("/"): href = SITE + href
+        a.replace_with(f"[{a.get_text(' ', strip=True)}]({href})" if a.get_text(strip=True) else "")
+    for img in soup.find_all("img"):
+        img.replace_with(f"![{img.get('alt', '')}]({SITE + img['src'] if img.get('src', '').startswith('/') else img.get('src', '')})")
+    out = []
+    for el in soup.find_all(["h1", "h2", "h3", "h4", "p", "li", "blockquote", "summary", "dt", "dd", "tr"]):
+        if el.find_parent(["li", "p", "blockquote", "tr"]) : continue
+        if el.name == "tr":
+            out.append("- " + ": ".join(c.get_text(" ", strip=True) for c in el.find_all(["td", "th"]))); continue
+        txt = re.sub(r"\s+", " ", el.get_text(" ", strip=True)).strip()
+        if not txt: continue
+        if el.name[0] == "h": out.append("#" * int(el.name[1]) + " " + txt)
+        elif el.name == "li": out.append("- " + txt)
+        elif el.name == "blockquote": out.append("> " + txt)
+        elif el.name == "summary": out.append("### " + txt)
+        else: out.append(txt)
+    return f"# {title}\n\nSource: {SITE}{path}\n\n" + "\n\n".join(out) + f"\n\n---\nAllBagsNorth · {EMAIL} · {SITE}\n"
+
 def page(slug, path, title, desc, body, extra_head=""):
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == path else ""}>{t}</a>' for h, t in NAV)
     html = f"""<!DOCTYPE html>
@@ -82,6 +109,7 @@ def page(slug, path, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/style.css?v={_v('assets/style.css')}">
+<link rel="alternate" type="text/markdown" href="/{slug}.md">
 {extra_head}
 </head>
 <body>
@@ -100,7 +128,7 @@ def page(slug, path, title, desc, body, extra_head=""):
     <div><a class="logo" href="/">{PUCK}AllBags<span>North</span></a>
       <p style="margin-top:12px">Custom team hockey bags with your logo, name and number, organized compartments and a hidden AirTag pocket.</p></div>
     <div><strong>Team bags</strong>{TEAM_LINKS}<a href="/custom-team-hockey-bags">Custom / new team</a></div>
-    <div><strong>Info</strong><a href="/shop">Shop all</a><br><a href="/about">About us</a><br><a href="/faq">FAQ</a><br><a href="/order">Team orders</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+    <div><strong>Info</strong><a href="/shop">Shop all</a><br><a href="/about">About us</a><br><a href="/faq">FAQ</a><br><a href="/order">Team orders</a><br><a href="/contact">Contact</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></div>
   </div>
   <div class="legal">&copy; <span data-year>{datetime.date.today().year}</span> AllBagsNorth &middot; <a href="/terms">Terms &amp; conditions</a> &middot; <a href="/privacy">Privacy policy</a></div>
 </div></footer>
@@ -111,6 +139,7 @@ def page(slug, path, title, desc, body, extra_head=""):
 </html>
 """
     (OUT / f"{slug}.html").write_text(html)
+    if "noindex" not in extra_head: (OUT / f"{slug}.md").write_text(to_markdown(title, path, body))
 
 NEWSLETTER = """
 <section><div class="wrap"><div class="newsletter">
@@ -130,8 +159,12 @@ REVIEW = """
   <p class="muted">Jake M., AllBagsNorth customer</p>
 </div></section>"""
 
-ORG = {"@context": "https://schema.org", "@type": "OnlineStore", "@id": SITE + "/#store", "name": "AllBagsNorth", "url": SITE,
-       "email": EMAIL, "logo": SITE + "/assets/img/favicon.svg", "image": SITE + "/assets/img/bag-spl-loons.webp",
+ORG = {"@context": "https://schema.org", "@type": "OnlineStore", "@id": SITE + "/#store", "name": "AllBagsNorth", "legalName": "AllBagsNorth", "url": SITE,
+       "email": EMAIL, "logo": {"@type": "ImageObject", "url": SITE + "/assets/img/logo-512.png", "width": 512, "height": 512},
+       "address": {"@type": "PostalAddress", "addressLocality": "Prior Lake", "addressRegion": "MN", "addressCountry": "US"},
+       "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "email": EMAIL, "url": SITE + "/contact", "areaServed": "US", "availableLanguage": "English"},
+                        {"@type": "ContactPoint", "contactType": "sales", "email": EMAIL, "url": SITE + "/order", "areaServed": "US", "availableLanguage": "English"}],
+       "founder": {"@type": "Person", "name": "Dan Hackert"}, "foundingLocation": "Prior Lake, Minnesota", "image": SITE + "/assets/img/bag-spl-loons.webp",
        "description": "Minnesota seller of custom team hockey bags with the team logo, the player's embroidered or iron-on name and number, padded divided compartments and a hidden AirTag pocket, plus matching custom skate guards. Made to order; team orders of 10+ welcome.",
        "areaServed": [{"@type": "City", "name": c} for c in ("Prior Lake, MN", "Shakopee, MN", "Savage, MN", "Edina, MN", "Minneapolis-Saint Paul, MN")] + [{"@type": "Country", "name": "United States"}],
        "priceRange": "$29.99-$139.99", "currenciesAccepted": "USD", "paymentAccepted": "Credit card, PayPal",
@@ -523,12 +556,30 @@ page("404", "/404", "Page not found | AllBagsNorth", "Page not found.",
 """<div class="pagehead"><div class="wrap"><span class="kicker">Offside</span><h1>Page not found</h1><p><a class="btn" href="/">Back to home</a></p></div></div>""",
 '<meta name="robots" content="noindex">')
 
+page("contact", "/contact", "Contact AllBagsNorth | Custom Team Hockey Bags",
+     "Contact AllBagsNorth in Prior Lake, Minnesota: email support@allbagsnorth.com for orders, team quotes and questions about custom hockey bags and skate guards.",
+f"""
+<div class="pagehead"><div class="wrap"><span class="kicker">Contact</span><h1>Contact AllBagsNorth</h1></div></div>
+<section class="white"><div class="wrap prose">
+  <p>Questions about a bag, an order, or a team quote? We're a small Minnesota business and answer every message, usually within one business day.</p>
+  <h2>Email</h2>
+  <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+  <h2>Team orders and quotes</h2>
+  <p>For 10+ matching bags, a new team logo, or a fundraiser, use the <a href="/order">team order form</a> or the <a href="/custom-team-hockey-bags">custom bag designer</a>. You'll get a mockup and quote, usually within one business day.</p>
+  <h2>Where we are</h2>
+  <p>Prior Lake, Minnesota. We serve Prior Lake, Shakopee, Savage, Edina and the Twin Cities, and ship anywhere in the United States. Online only, no storefront.</p>
+  <h2>Order help</h2>
+  <p>Already ordered? Email us with your order number. See the <a href="/faq">FAQ</a> for lead times, sizing and returns, and our <a href="/terms">terms</a> and <a href="/privacy">privacy policy</a>.</p>
+</div></section>
+""", '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "ContactPage", "name": "Contact AllBagsNorth", "url": SITE + "/contact", "about": {"@id": SITE + "/#store"}, "mainEntity": {"@id": SITE + "/#store"}}) + "</script>")
+
+
 today = datetime.date.today().isoformat()
-urls = ["/", "/shop"] + ["/" + x["slug"] for x in TEAMS] + ["/custom-team-hockey-bags", "/skate-guards", "/faq", "/about", "/order", "/terms", "/privacy"]
+urls = ["/", "/shop"] + ["/" + x["slug"] for x in TEAMS] + ["/custom-team-hockey-bags", "/skate-guards", "/faq", "/about", "/contact", "/order", "/terms", "/privacy"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 _bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"]
-(OUT / "robots.txt").write_text("".join(f"User-agent: {b}\nAllow: /\n\n" for b in _bots) + f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+(OUT / "robots.txt").write_text("".join(f"User-agent: {b}\nAllow: /\n\n" for b in _bots) + f"User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=no\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 _teams_md = "\n".join(f"- [{t['page_title']}]({SITE}/{t['slug']}): {t['color_words']}, ${min(o['price'] for o in t['options']):.2f} to ${max(o['price'] for o in t['options']):.2f}" for t in TEAMS)
 (OUT / "llms.txt").write_text(f"""# AllBagsNorth
 
@@ -547,6 +598,7 @@ Contact: {EMAIL}. Serves Prior Lake, Shakopee, Savage, Edina and the Twin Cities
 - [FAQ]({SITE}/faq): prices, lead times, team orders, AirTag pocket, returns
 - [Shop all]({SITE}/shop)
 - [About]({SITE}/about)
+- [Contact]({SITE}/contact)
 - [Team orders and questions]({SITE}/order)
 """)
 print("built", sorted(p.name for p in OUT.glob("*.html")))

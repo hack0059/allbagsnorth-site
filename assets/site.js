@@ -224,5 +224,37 @@
     try { var d = new FormData(); d.append("form", "presale_done"); d.append("ref", q("ref")); navigator.sendBeacon("/send.php", d); } catch (e) {}
   }
 
+
+  /* WebMCP: read-only tools for in-browser AI agents (feature-detected; no effect in normal browsers). */
+  try {
+    var mc = navigator.modelContext;
+    if (mc && (mc.provideContext || mc.registerTool)) {
+      var origin = location.origin;
+      var teams = function () {
+        return (window.ABN_TEAMS || []).map(function (t) {
+          return { team: t.team + " " + t.nick, page: origin + t.page, image: origin + t.image,
+            options: (t.options || []).map(function (o) { return { option: o.label, price_usd: o.price }; }),
+            matching_skate_guards: t.guard_text };
+        });
+      };
+      var asText = function (o) { return { content: [{ type: "text", text: JSON.stringify(o) }] }; };
+      var tools = [
+        { name: "list_team_hockey_bags", description: "List AllBagsNorth team hockey bags with options (plain, iron-on or embroidered name/number) and USD prices.",
+          inputSchema: { type: "object", properties: {} }, execute: function () { return asText(teams()); } },
+        { name: "get_skate_guards", description: "Custom skate guard prices and options (youth/adult, team name or player name/number).",
+          inputSchema: { type: "object", properties: {} },
+          execute: function () { var g = window.ABN_GUARDS || {}; return asText({ page: origin + "/skate-guards",
+            price_with_bag_usd: g.addon && g.addon.price, price_alone_usd: g.solo && g.solo.price, sizes: ["Youth", "Adult"] }); } },
+        { name: "get_store_info", description: "Ordering basics: lead time, team order terms and contact.",
+          inputSchema: { type: "object", properties: {} },
+          execute: function () { return asText({ lead_time: window.ABN_LEADTIME, made_to_order: true,
+            team_orders: "10+ bags: 10% off, or 15% back to the association as a fundraiser; custom logos need a 10-bag minimum",
+            custom_bag_designer: origin + "/custom-team-hockey-bags", faq: origin + "/faq", contact: "support@allbagsnorth.com" }); } }
+      ];
+      if (mc.provideContext) mc.provideContext({ tools: tools });
+      else tools.forEach(function (t) { mc.registerTool(t); });
+    }
+  } catch (e) {}
+
   var y = document.querySelector("[data-year]"); if (y) y.textContent = new Date().getFullYear();
 })();
