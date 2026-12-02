@@ -109,7 +109,7 @@ def page(slug, path, title, desc, body, extra_head=""):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/style.css?v={_v('assets/style.css')}">
-<link rel="alternate" type="text/markdown" href="/{slug}.md">
+{"" if "noindex" in extra_head else f'<link rel="alternate" type="text/markdown" href="/{slug}.md">'}
 {extra_head}
 </head>
 <body>
