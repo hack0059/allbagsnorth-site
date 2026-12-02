@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds the AllBagsNorth static site (repo root = web root).
 Edit page content below, products/prices in assets/products.js, then run: python3 _src/build.py"""
+import re
 import pathlib, datetime, hashlib, json, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from teams import TEAMS, CHANNEL, GUARDS, CUSTOM_FIELDS
@@ -99,7 +100,7 @@ def page(slug, path, title, desc, body, extra_head=""):
     <div><a class="logo" href="/">{PUCK}AllBags<span>North</span></a>
       <p style="margin-top:12px">Custom team hockey bags with your logo, name and number, organized compartments and a hidden AirTag pocket.</p></div>
     <div><strong>Team bags</strong>{TEAM_LINKS}<a href="/custom-team-hockey-bags">Custom / new team</a></div>
-    <div><strong>Info</strong><a href="/shop">Shop all</a><br><a href="/about">About us</a><br><a href="/order">Team orders</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+    <div><strong>Info</strong><a href="/shop">Shop all</a><br><a href="/about">About us</a><br><a href="/faq">FAQ</a><br><a href="/order">Team orders</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></div>
   </div>
   <div class="legal">&copy; <span data-year>{datetime.date.today().year}</span> AllBagsNorth &middot; <a href="/terms">Terms &amp; conditions</a> &middot; <a href="/privacy">Privacy policy</a></div>
 </div></footer>
@@ -129,7 +130,17 @@ REVIEW = """
   <p class="muted">Jake M., AllBagsNorth customer</p>
 </div></section>"""
 
-ORG_LD = f"""<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Organization","name":"AllBagsNorth","url":"{SITE}","email":"{EMAIL}","description":"Custom team hockey bags with logos, names and numbers, organized compartments and a hidden AirTag pocket."}}</script>"""
+ORG = {"@context": "https://schema.org", "@type": "OnlineStore", "@id": SITE + "/#store", "name": "AllBagsNorth", "url": SITE,
+       "email": EMAIL, "logo": SITE + "/assets/img/favicon.svg", "image": SITE + "/assets/img/bag-spl-loons.webp",
+       "description": "Minnesota seller of custom team hockey bags with the team logo, the player's embroidered or iron-on name and number, padded divided compartments and a hidden AirTag pocket, plus matching custom skate guards. Made to order; team orders of 10+ welcome.",
+       "areaServed": [{"@type": "City", "name": c} for c in ("Prior Lake, MN", "Shakopee, MN", "Savage, MN", "Edina, MN", "Minneapolis-Saint Paul, MN")] + [{"@type": "Country", "name": "United States"}],
+       "priceRange": "$29.99-$139.99", "currenciesAccepted": "USD", "paymentAccepted": "Credit card, PayPal",
+       "knowsAbout": ["custom hockey bags", "team hockey bags", "youth hockey equipment bags", "hockey skate guards"]}
+WEBSITE = {"@context": "https://schema.org", "@type": "WebSite", "name": "AllBagsNorth", "url": SITE, "publisher": {"@id": SITE + "/#store"}}
+ORG_LD = f'<script type="application/ld+json">{json.dumps(ORG)}</script>\n<script type="application/ld+json">{json.dumps(WEBSITE)}</script>'
+def faq_ld(pairs):
+    return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in pairs]}) + "</script>"
 
 page("index", "/", "Custom Team Hockey Bags with Name & Number | AllBagsNorth",
      "Custom team hockey bags for Prior Lake, SPL Loons, Edina, Shakopee and your team. Add an embroidered or iron-on name and number. From $109.99.",
@@ -309,11 +320,16 @@ def team_page(t):
           "image": [img], "brand": {"@type": "Brand", "name": "AllBagsNorth"},
           "description": f"Custom {t['team']} {t['nick'] if t['nick'] not in ('Hockey','SPL') else ''} hockey bag in {t['color_words']} with the team logo, optional iron-on or embroidered name and number, divided compartments and a hidden AirTag pocket.".replace("  ", " "),
           "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": f"{lo:.2f}", "highPrice": f"{hi:.2f}",
-                     "offerCount": len(t["options"]), "availability": "https://schema.org/InStock", "url": f"{SITE}/{t['slug']}"}}
+                     "offerCount": len(t["options"]), "availability": "https://schema.org/MadeToOrder", "url": f"{SITE}/{t['slug']}", "seller": {"@id": SITE + "/#store"}}}
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Shop", "item": f"{SITE}/shop"},
         {"@type": "ListItem", "position": 2, "name": t["page_title"], "item": f"{SITE}/{t['slug']}"}]}
     head = f'<script type="application/ld+json">{json.dumps(ld)}</script>\n<script type="application/ld+json">{json.dumps(crumbs)}</script>'
+    head += "\n" + faq_ld([
+        ("How do I add the name and number?", "Choose iron-on or embroidered, then type the name and number on the card before you tap Buy now."),
+        ("When will it arrive?", f"Every bag is made to order with your team's logo and the player's name and number, so it ships in about {LEADTIME}."),
+        ("Can I pay with PayPal?", "Yes, checkout accepts cards and PayPal."),
+        (f"How much is a custom {t['team']} hockey bag?", f"${lo:.2f} for the bag with the team logo, up to ${hi:.2f} with an embroidered name and number.")])
     rows = "".join(f'<tr><td>{o["label"].replace("+ ", "Bag + ")}</td><td>${o["price"]:.2f}</td></tr>' for o in t["options"])
     others = " &middot; ".join(f'<a href="/{x["slug"]}">{x["page_title"]}</a>' for x in TEAMS if x["id"] != t["id"])
     team_full = t["team"] + ("" if t["nick"] in ("Hockey", "SPL") else " " + t["nick"])
@@ -431,7 +447,7 @@ GUARD_LD = {"@context": "https://schema.org", "@type": "Product", "name": "Custo
             "brand": {"@type": "Brand", "name": "AllBagsNorth"},
             "description": "Soft stretchy canvas hockey skate guards with terry lining and a walkable rubber sole, in team colors with the team name or player name and number. Youth and adult sizes.",
             "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": f"{ga:.2f}", "highPrice": f"{gs:.2f}", "offerCount": 2,
-                       "availability": "https://schema.org/PreOrder", "url": f"{SITE}/skate-guards"}}
+                       "availability": "https://schema.org/MadeToOrder", "url": f"{SITE}/skate-guards", "seller": {"@id": SITE + "/#store"}}}
 page("skate-guards", "/skate-guards", "Custom Team Skate Guards with Name & Number | AllBagsNorth",
      f"Soft hockey skate guards in your team colors with the team name or player name and number. Terry lining, walkable rubber sole, youth and adult sizes. ${gs:.2f}, or ${ga:.2f} with a team bag.",
 f"""
@@ -470,15 +486,67 @@ f"""
   </div>
   <p class="muted" style="margin-top:14px">Sample designs. Your guards are printed in your team's colors with your team name, or your player's name and number.</p>
 </div></section>
-""", f'<script type="application/ld+json">{json.dumps(GUARD_LD)}</script>')
+""", f'<script type="application/ld+json">{json.dumps(GUARD_LD)}</script>\n' + faq_ld([
+    ("What are AllBagsNorth skate guards made of?", "A durable canvas outer in your team colors, a soft terry lining that wicks water off the blade, a stretch fit, and a rubber sole so players can walk on them."),
+    ("Which size do I need?", "Youth fits most youth skates; Adult fits most junior and senior skates."),
+    ("How much do custom skate guards cost?", f"${gs:.2f} a pair, or ${ga:.2f} when added to a team bag."),
+    ("When will they arrive?", f"Guards are made to order and ship in about {LEADTIME}, with any bags on the same order.")]))
+
+
+FAQS = [
+ ("What is AllBagsNorth?", "AllBagsNorth is a small Minnesota business in Prior Lake that makes custom team hockey bags and matching custom skate guards for youth and adult players and teams."),
+ ("What makes AllBagsNorth bags different from other team hockey bags?", "Each bag combines the team logo and the player's embroidered or iron-on name and number with padded removable dividers that keep skates, helmet and gloves apart, end pockets for tape and a water bottle, and a hidden pocket sized for an Apple AirTag. Most custom team bags have one open compartment, and most bags with dividers can't carry your team's logo."),
+ ("Which teams do you make bags for?", "Prior Lake Lakers, SPL Loons (Shakopee Prior Lake), Edina Hornets and Shakopee Sabers are ready to order online. Any other team can send its logo and colors for a custom design."),
+ ("How much does a custom hockey bag cost?", "Team bags start at $109.99. Add an iron-on name and number for $129.99 or an embroidered name and number for $139.99. Matching skate guards are $29.99 with a bag or $34.99 on their own."),
+ ("How long does it take?", f"Bags are made to order and ship in about {LEADTIME}. Plain team bags that are in stock ship in 2 to 3 days."),
+ ("Can a whole team order matching bags?", "Yes. Team orders of 10 or more personalized bags get 10% off, or the association can choose a fundraiser where 15% of the order total goes back to the team. Each player's bag can have a different name and number."),
+ ("Can you make a bag with our own logo?", "Yes. Upload your logo and pick a bag color and accent color on the custom team page; there is a 10-bag minimum for new team logos, and we reply with a mockup and quote, usually within 1 business day."),
+ ("What is the AirTag pocket?", "A hidden inside pocket sized for an Apple AirTag (sold separately), so families can find a bag left at a rink, hotel or tournament."),
+ ("What's the difference between iron-on and embroidered names?", "Iron-on is heat-applied lettering. Embroidered is stitched into the fabric for a raised, longer-lasting finish."),
+ ("Where are you located and what areas do you serve?", "We're based in Prior Lake, Minnesota and serve Prior Lake, Shakopee, Savage, Edina and the Twin Cities, and ship anywhere in the United States."),
+ ("How do I pay?", "Checkout accepts credit cards and PayPal."),
+ ("Can I return a personalized bag?", "Because bags are personalized, orders can't be cancelled or returned once production has started, unless the bag arrives damaged or differs from what you ordered."),
+ ("How do I contact you?", f"Email {EMAIL} or use the team order form on the website."),
+]
+page("faq", "/faq", "Custom Hockey Bag FAQ: Prices, Team Orders, AirTag Pocket | AllBagsNorth",
+     "Answers about AllBagsNorth custom team hockey bags: prices from $109.99, embroidered names and numbers, divided compartments, AirTag pocket, team orders and skate guards.",
+"""
+<div class="pagehead"><div class="wrap"><span class="kicker">FAQ</span><h1>Custom hockey bag questions</h1>
+<p class="muted" style="max-width:42em">Quick answers about our custom team hockey bags and skate guards. Still wondering something? Email <a href="mailto:""" + EMAIL + """">""" + EMAIL + """</a>.</p></div></div>
+<section><div class="wrap prose" style="max-width:820px">
+""" + "".join(f"<h2>{q}</h2>\n<p>{a}</p>\n" for q, a in FAQS) + """
+<p><a class="btn" href="/shop">Shop team bags</a> <a class="btn ghost" href="/custom-team-hockey-bags">Design a custom team bag</a></p>
+</div></section>
+""", faq_ld(FAQS))
 
 page("404", "/404", "Page not found | AllBagsNorth", "Page not found.",
 """<div class="pagehead"><div class="wrap"><span class="kicker">Offside</span><h1>Page not found</h1><p><a class="btn" href="/">Back to home</a></p></div></div>""",
 '<meta name="robots" content="noindex">')
 
 today = datetime.date.today().isoformat()
-urls = ["/", "/shop"] + ["/" + x["slug"] for x in TEAMS] + ["/custom-team-hockey-bags", "/skate-guards", "/about", "/order", "/terms", "/privacy"]
+urls = ["/", "/shop"] + ["/" + x["slug"] for x in TEAMS] + ["/custom-team-hockey-bags", "/skate-guards", "/faq", "/about", "/order", "/terms", "/privacy"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
-(OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+_bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"]
+(OUT / "robots.txt").write_text("".join(f"User-agent: {b}\nAllow: /\n\n" for b in _bots) + f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+_teams_md = "\n".join(f"- [{t['page_title']}]({SITE}/{t['slug']}): {t['color_words']}, ${min(o['price'] for o in t['options']):.2f} to ${max(o['price'] for o in t['options']):.2f}" for t in TEAMS)
+(OUT / "llms.txt").write_text(f"""# AllBagsNorth
+
+> AllBagsNorth is a small business in Prior Lake, Minnesota that makes custom team hockey bags and matching custom skate guards. Each bag has the team logo, an optional embroidered or iron-on player name and number, padded removable dividers, end pockets and a hidden AirTag pocket. Made to order (ships in about {LEADTIME}); team orders of 10+ get 10% off or a 15% fundraiser for the association.
+
+Contact: {EMAIL}. Serves Prior Lake, Shakopee, Savage, Edina and the Twin Cities; ships across the United States. Prices in USD.
+
+## Team bags
+{_teams_md}
+- [Custom / new team bag]({SITE}/custom-team-hockey-bags): upload your logo, choose bag and accent colors; 10-bag minimum; mockup and quote within about 1 business day
+
+## Skate guards
+- [Custom skate guards]({SITE}/skate-guards): canvas outer in team colors, terry lining, rubber walking sole, team name or player name/number; youth and adult; ${GUARDS['solo']['price']:.2f}, or ${GUARDS['addon']['price']:.2f} with a bag
+
+## Info
+- [FAQ]({SITE}/faq): prices, lead times, team orders, AirTag pocket, returns
+- [Shop all]({SITE}/shop)
+- [About]({SITE}/about)
+- [Team orders and questions]({SITE}/order)
+""")
 print("built", sorted(p.name for p in OUT.glob("*.html")))
