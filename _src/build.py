@@ -163,7 +163,19 @@ ORG = {"@context": "https://schema.org", "@type": "OnlineStore", "@id": SITE + "
        "description": "Minnesota seller of custom team hockey bags with the team logo, the player's embroidered or iron-on name and number, padded divided compartments and a hidden AirTag pocket, plus matching custom skate guards. Made to order; team orders of 10+ welcome.",
        "areaServed": [{"@type": "City", "name": c} for c in ("Prior Lake, MN", "Shakopee, MN", "Savage, MN", "Edina, MN", "Minneapolis-Saint Paul, MN")] + [{"@type": "Country", "name": "United States"}],
        "priceRange": "$29.99-$139.99", "currenciesAccepted": "USD", "paymentAccepted": "Credit card, PayPal",
+       "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "US", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted", "merchantReturnLink": SITE + "/terms"},
        "knowsAbout": ["custom hockey bags", "team hockey bags", "youth hockey equipment bags", "hockey skate guards"]}
+# Shipping and return policy for Product structured data (Google merchant listings).
+# Free US shipping ("Regular", $0 at checkout); made to order, ships in about 3-6 weeks.
+SHIPPING_LD = {"@type": "OfferShippingDetails",
+               "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": "USD"},
+               "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "US"},
+               "deliveryTime": {"@type": "ShippingDeliveryTime",
+                                "handlingTime": {"@type": "QuantitativeValue", "minValue": 21, "maxValue": 42, "unitCode": "DAY"},
+                                "transitTime": {"@type": "QuantitativeValue", "minValue": 2, "maxValue": 6, "unitCode": "DAY"}}}
+RETURN_LD = {"@type": "MerchantReturnPolicy", "applicableCountry": "US",
+             "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+             "merchantReturnLink": SITE + "/terms"}
 WEBSITE = {"@context": "https://schema.org", "@type": "WebSite", "name": "AllBagsNorth", "url": SITE, "publisher": {"@id": SITE + "/#store"}}
 ORG_LD = f'<script type="application/ld+json">{json.dumps(ORG)}</script>\n<script type="application/ld+json">{json.dumps(WEBSITE)}</script>'
 def faq_ld(pairs):
@@ -345,10 +357,11 @@ def team_page(t):
     lo = min(o["price"] for o in t["options"]); hi = max(o["price"] for o in t["options"])
     img = t["image"] if t["image"].startswith("http") else SITE + t["image"]
     ld = {"@context": "https://schema.org", "@type": "Product", "name": t["page_title"].replace("Hockey Bags", "Hockey Bag"),
-          "image": [img], "brand": {"@type": "Brand", "name": "AllBagsNorth"},
+          "image": [img], "brand": {"@type": "Brand", "name": "AllBagsNorth"}, "sku": f"ABN-{t['id']}", "mpn": f"ABN-BAG-{t['id']}",
           "description": f"Custom {t['team']} {t['nick'] if t['nick'] not in ('Hockey','SPL') else ''} hockey bag in {t['color_words']} with the team logo, optional iron-on or embroidered name and number, divided compartments and a hidden AirTag pocket.".replace("  ", " "),
           "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": f"{lo:.2f}", "highPrice": f"{hi:.2f}",
-                     "offerCount": len(t["options"]), "availability": "https://schema.org/MadeToOrder", "url": f"{SITE}/{t['slug']}", "seller": {"@id": SITE + "/#store"}}}
+                     "offerCount": len(t["options"]), "availability": "https://schema.org/MadeToOrder", "url": f"{SITE}/{t['slug']}", "seller": {"@id": SITE + "/#store"},
+                     "shippingDetails": SHIPPING_LD, "hasMerchantReturnPolicy": RETURN_LD}}
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Shop", "item": f"{SITE}/shop"},
         {"@type": "ListItem", "position": 2, "name": t["page_title"], "item": f"{SITE}/{t['slug']}"}]}
@@ -470,12 +483,13 @@ f"""
 
 
 ga = GUARDS["addon"]["price"]; gs = GUARDS["solo"]["price"]
-GUARD_LD = {"@context": "https://schema.org", "@type": "Product", "name": "Custom Team Skate Guards",
+GUARD_LD = {"@context": "https://schema.org", "@type": "Product", "name": "Custom Team Skate Guards", "sku": "ABN-GUARDS", "mpn": "ABN-GUARDS",
             "image": [SITE + "/assets/img/guards-photo-lakers.webp", SITE + "/assets/img/guards-photo-loons.webp", SITE + "/assets/img/guards-photo-sabers.webp", SITE + "/assets/img/guards-photo-edina.webp"],
             "brand": {"@type": "Brand", "name": "AllBagsNorth"},
             "description": "Soft stretchy canvas hockey skate guards with terry lining and a walkable rubber sole, in team colors with the team name or player name and number. Youth and adult sizes.",
             "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": f"{ga:.2f}", "highPrice": f"{gs:.2f}", "offerCount": 2,
-                       "availability": "https://schema.org/MadeToOrder", "url": f"{SITE}/skate-guards", "seller": {"@id": SITE + "/#store"}}}
+                       "availability": "https://schema.org/MadeToOrder", "url": f"{SITE}/skate-guards", "seller": {"@id": SITE + "/#store"},
+                       "shippingDetails": SHIPPING_LD, "hasMerchantReturnPolicy": RETURN_LD}}
 page("skate-guards", "/skate-guards", "Custom Team Skate Guards with Name & Number | AllBagsNorth",
      f"Soft hockey skate guards in your team colors with the team name or player name and number. Terry lining, walkable rubber sole, youth and adult sizes. ${gs:.2f}, or ${ga:.2f} with a team bag.",
 f"""
