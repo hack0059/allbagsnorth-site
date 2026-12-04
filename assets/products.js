@@ -118,13 +118,14 @@ window.ABN_TEAMS = [
    "#b3121b",
    "#111111"
   ],
-  "image": "https://cdn.zyrosite.com/cdn-ecommerce/store_01KH1J2PS98XMQVP1BE3440J5R/assets/1c434067-400c-4c4e-a267-97f8be64b75d.jpg",
+  "image": "/assets/img/bag-shakopee-sabers.webp",
   "alt": "Shakopee Sabers custom hockey bag with team logo",
   "guard_text": "SABERS",
   "guard_image": "/assets/img/guards-photo-sabers.webp",
   "guard_player_image": "/assets/img/guards-player-sabers.webp",
   "fit": "contain",
   "page": "/shakopee-sabers-hockey-bags",
+  "image_srcset": "/assets/img/bag-shakopee-sabers-800.webp 800w, /assets/img/bag-shakopee-sabers.webp 1600w",
   "options": [
    {
     "label": "Team bag",

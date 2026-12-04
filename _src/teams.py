@@ -39,7 +39,7 @@ TEAMS = [
     {
         "id": "shakopee-sabers", "guard_player_image": "/assets/img/guards-player-sabers.webp", "guard_text": "SABERS", "guard_image": "/assets/img/guards-photo-sabers.webp", "slug": "shakopee-sabers-hockey-bags", "team": "Shakopee", "nick": "Sabers",
         "page_title": "Shakopee Sabers Hockey Bags", "colors": ["#b3121b", "#111111"], "color_words": "team colors",
-        "image": CDN + "1c434067-400c-4c4e-a267-97f8be64b75d.jpg", "fit": "contain",
+        "image": "/assets/img/bag-shakopee-sabers.webp", "fit": "contain",
         "alt": "Shakopee Sabers custom hockey bag with team logo",
         "options": opts("variant_01KJ5NFSC0RVH9ZB4M8NMG8519", "variant_01KJ5N993PD31N6BQP3SDRWVZ6", "variant_01KJ5NK4RJN9A34AT1A2AXPDAF", (129.99, 139.99, 159.99)),
     },
