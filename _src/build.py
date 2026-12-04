@@ -9,6 +9,11 @@ from teams import TEAMS, CHANNEL, GUARDS, CUSTOM_FIELDS
 SITE = "https://allbagsnorth.com"
 OUT = pathlib.Path(__file__).resolve().parent.parent  # repo root = web root
 EMAIL = "support@allbagsnorth.com"
+PHONE = "+1-612-234-2251"  # schema.org telephone (E.164-style)
+PHONE_DISPLAY = "(612) 234-2251"
+# Public profiles of this business (Google Business Profile, Facebook, Instagram, ...).
+# Used as schema.org sameAs so agents can confirm it is the same entity. Only list live profiles.
+SAME_AS = []
 LEADTIME = "3–6 weeks"  # made-to-order: factory 2–4 weeks + batching + shipping
 
 def write_products_js():
@@ -128,7 +133,7 @@ def page(slug, path, title, desc, body, extra_head=""):
     <div><a class="logo" href="/">{PUCK}AllBags<span>North</span></a>
       <p style="margin-top:12px">Custom team hockey bags with your logo, name and number, organized compartments and a hidden AirTag pocket.</p></div>
     <div><strong>Team bags</strong>{TEAM_LINKS}<a href="/custom-team-hockey-bags">Custom / new team</a></div>
-    <div><strong>Info</strong><a href="/shop">Shop all</a><br><a href="/about">About us</a><br><a href="/faq">FAQ</a><br><a href="/order">Team orders</a><br><a href="/contact">Contact</a><br><a href="mailto:{EMAIL}">{EMAIL}</a></div>
+    <div><strong>Info</strong><a href="/shop">Shop all</a><br><a href="/about">About us</a><br><a href="/faq">FAQ</a><br><a href="/order">Team orders</a><br><a href="/contact">Contact</a><br><a href="mailto:{EMAIL}">{EMAIL}</a><br><a href="tel:{PHONE}">{PHONE_DISPLAY}</a></div>
   </div>
   <div class="legal">&copy; <span data-year>{datetime.date.today().year}</span> AllBagsNorth &middot; <a href="/terms">Terms &amp; conditions</a> &middot; <a href="/privacy">Privacy policy</a></div>
 </div></footer>
@@ -155,16 +160,18 @@ NEWSLETTER = """
 REVIEW = ""  # add real customer reviews here once customers give permission
 
 ORG = {"@context": "https://schema.org", "@type": ["Organization", "OnlineStore"], "@id": SITE + "/#store", "name": "AllBagsNorth", "legalName": "AllBagsNorth", "url": SITE,
-       "email": EMAIL, "logo": {"@type": "ImageObject", "url": SITE + "/assets/img/logo-512.png", "width": 512, "height": 512},
+       "email": EMAIL, "telephone": PHONE, "logo": {"@type": "ImageObject", "url": SITE + "/assets/img/logo-512.png", "width": 512, "height": 512},
        "address": {"@type": "PostalAddress", "addressLocality": "Prior Lake", "addressRegion": "MN", "addressCountry": "US"},
-       "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "email": EMAIL, "url": SITE + "/contact", "areaServed": "US", "availableLanguage": "English"},
-                        {"@type": "ContactPoint", "contactType": "sales", "email": EMAIL, "url": SITE + "/order", "areaServed": "US", "availableLanguage": "English"}],
+       "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "telephone": PHONE, "email": EMAIL, "url": SITE + "/contact", "areaServed": "US", "availableLanguage": "English"},
+                        {"@type": "ContactPoint", "contactType": "sales", "telephone": PHONE, "email": EMAIL, "url": SITE + "/order", "areaServed": "US", "availableLanguage": "English"}],
        "founder": {"@type": "Person", "name": "Dan Hackert"}, "foundingLocation": "Prior Lake, Minnesota", "image": SITE + "/assets/img/bag-spl-loons.webp",
        "description": "Minnesota seller of custom team hockey bags with the team logo, the player's embroidered or iron-on name and number, padded divided compartments and a hidden AirTag pocket, plus matching custom skate guards. Made to order; team orders of 10+ welcome.",
        "areaServed": [{"@type": "City", "name": c} for c in ("Prior Lake, MN", "Shakopee, MN", "Savage, MN", "Edina, MN", "Minneapolis-Saint Paul, MN")] + [{"@type": "Country", "name": "United States"}],
        "priceRange": "$29.99-$139.99", "currenciesAccepted": "USD", "paymentAccepted": "Credit card, PayPal",
        "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "US", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted", "merchantReturnLink": SITE + "/terms"},
        "knowsAbout": ["custom hockey bags", "team hockey bags", "youth hockey equipment bags", "hockey skate guards"]}
+if SAME_AS:
+    ORG["sameAs"] = SAME_AS
 # Shipping and return policy for Product structured data (Google merchant listings).
 # Free US shipping ("Regular", $0 at checkout); made to order, ships in about 3-6 weeks.
 SHIPPING_LD = {"@type": "OfferShippingDetails",
@@ -582,7 +589,7 @@ FAQS = [
  ("Where are you located and what areas do you serve?", "We're based in Prior Lake, Minnesota and serve Prior Lake, Shakopee, Savage, Edina and the Twin Cities, and ship anywhere in the United States."),
  ("How do I pay?", "Checkout accepts credit cards and PayPal."),
  ("Can I return a personalized bag?", "Because bags are personalized, orders can't be cancelled or returned once production has started, unless the bag arrives damaged or differs from what you ordered."),
- ("How do I contact you?", f"Email {EMAIL} or use the team order form on the website."),
+ ("How do I contact you?", f"Email {EMAIL}, call or text {PHONE_DISPLAY}, or use the team order form on the website."),
 ]
 page("faq", "/faq", "Custom Hockey Bag FAQ: Prices, Team Orders, AirTag Pocket | AllBagsNorth",
      "Answers about AllBagsNorth custom team hockey bags: prices from $109.99, embroidered names and numbers, divided compartments, AirTag pocket, team orders and skate guards.",
@@ -607,6 +614,8 @@ f"""
   <p>Questions about a bag, an order, or a team quote? We're a small Minnesota business and answer every message, usually within one business day.</p>
   <h2>Email</h2>
   <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+  <h2>Phone</h2>
+  <p><a href="tel:{PHONE}">{PHONE_DISPLAY}</a> (call or text)</p>
   <h2>Team orders and quotes</h2>
   <p>For 10+ matching bags, a new team logo, or a fundraiser, use the <a href="/order">team order form</a> or the <a href="/custom-team-hockey-bags">custom bag designer</a>. You'll get a mockup and quote, usually within one business day.</p>
   <h2>Where we are</h2>
@@ -628,7 +637,7 @@ _teams_md = "\n".join(f"- [{t['page_title']}]({SITE}/{t['slug']}): {t['color_wor
 
 > AllBagsNorth is a small business in Prior Lake, Minnesota that makes custom team hockey bags and matching custom skate guards. Each bag has the team logo, an optional embroidered or iron-on player name and number, padded removable dividers, end pockets and a hidden AirTag pocket. Made to order (ships in about {LEADTIME}); team orders of 10+ get 10% off or a 15% fundraiser for the association.
 
-Contact: {EMAIL}. Serves Prior Lake, Shakopee, Savage, Edina and the Twin Cities; ships across the United States. Prices in USD.
+Contact: {EMAIL}, {PHONE_DISPLAY}. Serves Prior Lake, Shakopee, Savage, Edina and the Twin Cities; ships across the United States. Prices in USD.
 
 ## Team bags
 {_teams_md}

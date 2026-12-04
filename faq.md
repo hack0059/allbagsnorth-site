@@ -56,7 +56,7 @@ Because bags are personalized, orders can't be cancelled or returned once produc
 
 ## How do I contact you?
 
-Email support@allbagsnorth.com or use the team order form on the website.
+Email support@allbagsnorth.com, call or text (612) 234-2251, or use the team order form on the website.
 
 [Shop team bags](https://allbagsnorth.com/shop) [Design a custom team bag](https://allbagsnorth.com/custom-team-hockey-bags)
 
