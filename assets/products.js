@@ -15,6 +15,7 @@ window.ABN_TEAMS = [
   "guard_image": "/assets/img/guards-photo-lakers.webp",
   "guard_player_image": "/assets/img/guards-player-lakers.webp",
   "page": "/prior-lake-hockey-bags",
+  "image_srcset": "/assets/img/bag-navy-team-800.webp 800w, /assets/img/bag-navy-team.webp 1280w",
   "options": [
    {
     "label": "Team bag",
@@ -52,6 +53,7 @@ window.ABN_TEAMS = [
   "guard_image": "/assets/img/guards-photo-loons.webp",
   "guard_player_image": "/assets/img/guards-player-loons.webp",
   "page": "/spl-loons-hockey-bags",
+  "image_srcset": "/assets/img/bag-spl-loons-800.webp 800w, /assets/img/bag-spl-loons.webp 1600w",
   "options": [
    {
     "label": "Team bag",
@@ -84,6 +86,7 @@ window.ABN_TEAMS = [
   "guard_image": "/assets/img/guards-photo-edina.webp",
   "guard_player_image": "/assets/img/guards-player-edina.webp",
   "page": "/edina-hockey-bags",
+  "image_srcset": "/assets/img/bag-green-team-800.webp 800w, /assets/img/bag-green-team.webp 1600w",
   "options": [
    {
     "label": "Team bag",
@@ -162,3 +165,4 @@ window.ABN_GUARDS = {
   }
  }
 };
+window.ABN_IMG_SIZES = "(max-width: 880px) 100vw, 50vw";

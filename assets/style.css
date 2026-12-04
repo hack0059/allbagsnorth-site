@@ -1,6 +1,12 @@
 /* AllBagsNorth — neutral modern palette with subtle hockey details.
    Ice-white surfaces, rink red center line, blue lines, faceoff circles,
    jersey sock stripes as dividers, hockey-card product cards, athletic block type. */
+/* Self-hosted fonts (latin subset from Google Fonts, SIL OFL). Big Shoulders is one variable file for 700-900. */
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:700 900;font-display:swap;src:url(/assets/fonts/bigshoulders-latin.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/barlow-400-latin.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/barlow-500-latin.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:600;font-display:swap;src:url(/assets/fonts/barlow-600-latin.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/fonts/barlow-700-latin.woff2) format("woff2")}
 :root{
   --ice:#f5f4f1; --ice-2:#ebe8e3; --white:#fff;
   --red:#1c1d1f; --red-2:#000; --blue:#5b6b78; --blue-2:#46545f;

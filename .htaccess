@@ -56,6 +56,7 @@ RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^([a-z0-9-]+)/?$ /$1.html [L]
 
+AddType font/woff2 .woff2
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType text/css "access plus 1 year"
@@ -65,6 +66,7 @@ RewriteRule ^([a-z0-9-]+)/?$ /$1.html [L]
   ExpiresByType image/jpeg "access plus 30 days"
   ExpiresByType image/png "access plus 30 days"
   ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
 
 # Keep source/tooling private
