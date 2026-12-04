@@ -1,0 +1,40 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "name": "com.allbagsnorth/store",
+  "title": "AllBagsNorth Store",
+  "description": "Read-only catalog for AllBagsNorth custom team hockey bags and skate guards: products, prices, options, lead times, store policies and FAQ.",
+  "serverInfo": {
+    "name": "com.allbagsnorth/store",
+    "title": "AllBagsNorth Store",
+    "version": "1.0.0"
+  },
+  "websiteUrl": "https://allbagsnorth.com/",
+  "documentationUrl": "https://allbagsnorth.com/llms.txt",
+  "iconUrl": "https://allbagsnorth.com/assets/img/logo-512.png",
+  "endpoint": "https://allbagsnorth.com/mcp.php",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://allbagsnorth.com/mcp.php"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://allbagsnorth.com/mcp.php"
+    }
+  ],
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "capabilities": {
+    "tools": { "listChanged": false }
+  },
+  "tools": [
+    { "name": "list_products", "description": "List every team hockey bag and the skate guards with prices, options and page URLs." },
+    { "name": "get_product", "description": "Details for one team bag by id (prior-lake, spl-loons, edina, shakopee-sabers) or 'skate-guards'." },
+    { "name": "get_store_info", "description": "Contact, location, service area, lead time, team-order discount, payment and return policy." },
+    { "name": "search_faq", "description": "Search the store FAQ and return matching questions and answers." }
+  ]
+}

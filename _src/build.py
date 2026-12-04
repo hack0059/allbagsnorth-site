@@ -144,7 +144,7 @@ def page(slug, path, title, desc, body, extra_head=""):
 NEWSLETTER = """
 <section><div class="wrap"><div class="newsletter">
   <div><h2 style="margin:0">Get deals &amp; new bag drops</h2><p class="muted" style="margin:8px 0 0">Season promos and new team bags. Occasional emails only.</p></div>
-  <form action="/send.php" method="post">
+  <form action="/send.php" method="post" toolname="subscribe_newsletter" tooldescription="Sign up for AllBagsNorth season promos and new team bag emails.">
     <input type="hidden" name="form" value="newsletter">
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <input type="email" name="email" placeholder="you@email.com" required aria-label="Email address">
@@ -154,7 +154,7 @@ NEWSLETTER = """
 
 REVIEW = ""  # add real customer reviews here once customers give permission
 
-ORG = {"@context": "https://schema.org", "@type": "OnlineStore", "@id": SITE + "/#store", "name": "AllBagsNorth", "legalName": "AllBagsNorth", "url": SITE,
+ORG = {"@context": "https://schema.org", "@type": ["Organization", "OnlineStore"], "@id": SITE + "/#store", "name": "AllBagsNorth", "legalName": "AllBagsNorth", "url": SITE,
        "email": EMAIL, "logo": {"@type": "ImageObject", "url": SITE + "/assets/img/logo-512.png", "width": 512, "height": 512},
        "address": {"@type": "PostalAddress", "addressLocality": "Prior Lake", "addressRegion": "MN", "addressCountry": "US"},
        "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "email": EMAIL, "url": SITE + "/contact", "areaServed": "US", "availableLanguage": "English"},
@@ -178,6 +178,40 @@ RETURN_LD = {"@type": "MerchantReturnPolicy", "applicableCountry": "US",
              "merchantReturnLink": SITE + "/terms"}
 WEBSITE = {"@context": "https://schema.org", "@type": "WebSite", "name": "AllBagsNorth", "url": SITE, "publisher": {"@id": SITE + "/#store"}}
 ORG_LD = f'<script type="application/ld+json">{json.dumps(ORG)}</script>\n<script type="application/ld+json">{json.dumps(WEBSITE)}</script>'
+def _home_products():
+    items = []
+    for t in TEAMS:
+        prices = [o["price"] for o in t["options"]]
+        items.append({"@type": "Product", "@id": f"{SITE}/{t['slug']}#product", "name": t["page_title"].rstrip("s"),
+                      "url": f"{SITE}/{t['slug']}", "image": t["image"] if t["image"].startswith("http") else SITE + t["image"],
+                      "description": t["alt"], "brand": {"@type": "Brand", "name": "AllBagsNorth"}, "sku": "ABN-" + t["id"],
+                      "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": f"{min(prices):.2f}", "highPrice": f"{max(prices):.2f}",
+                                 "offerCount": len(prices), "availability": "https://schema.org/MadeToOrder", "url": f"{SITE}/{t['slug']}", "seller": {"@id": SITE + "/#store"}}})
+    items.append({"@type": "Product", "@id": SITE + "/skate-guards#product", "name": "Custom Hockey Skate Guards", "url": SITE + "/skate-guards",
+                  "image": SITE + "/assets/img/guards-photo-loons.webp", "brand": {"@type": "Brand", "name": "AllBagsNorth"}, "sku": "ABN-skate-guards",
+                  "description": "Canvas skate guards in team colors with a terry lining and rubber walking sole, printed with the team name or the player's name and number. Youth and adult sizes.",
+                  "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": f"{GUARDS['addon']['price']:.2f}", "highPrice": f"{GUARDS['solo']['price']:.2f}",
+                             "offerCount": 2, "availability": "https://schema.org/MadeToOrder", "url": SITE + "/skate-guards", "seller": {"@id": SITE + "/#store"}}})
+    return items
+_HOME_ITEMS = _home_products()
+# Homepage-only graph: the page, its product list, the custom-design service and the "three periods" ordering steps.
+HOME_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
+    {"@type": "WebPage", "@id": SITE + "/#webpage", "url": SITE + "/", "name": "Custom Team Hockey Bags with Name & Number | AllBagsNorth",
+     "about": {"@id": SITE + "/#store"}, "mainEntity": {"@id": SITE + "/#products"}, "inLanguage": "en-US",
+     "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "/assets/img/bag-spl-loons.webp"}},
+    {"@type": "ItemList", "@id": SITE + "/#products", "name": "Custom team hockey bags and skate guards", "numberOfItems": len(_HOME_ITEMS),
+     "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": it} for i, it in enumerate(_HOME_ITEMS)]},
+    {"@type": "Service", "@id": SITE + "/custom-team-hockey-bags#service", "name": "Custom team hockey bag design", "serviceType": "Custom embroidered team hockey bags",
+     "url": SITE + "/custom-team-hockey-bags", "provider": {"@id": SITE + "/#store"}, "areaServed": {"@type": "Country", "name": "United States"},
+     "description": "Send any team's logo and colors and get a mockup and quote for custom team hockey bags, usually within 1 business day. 10-bag minimum for new team logos.",
+     "offers": {"@type": "Offer", "priceCurrency": "USD", "price": "109.99", "availability": "https://schema.org/MadeToOrder"}},
+    {"@type": "HowTo", "@id": SITE + "/#how-to-order", "name": "How to order a custom team hockey bag",
+     "step": [{"@type": "HowToStep", "position": i + 1, "name": a, "text": b} for i, (a, b) in enumerate([
+         ("Pick your team", "Choose your team's bag, or upload any team's logo and colors."),
+         ("Add name & number", "Choose bag only, iron-on, or embroidered name and number."),
+         ("Check out", "Type the name and number on the card, then pay securely with card or PayPal."),
+         ("Hit the ice", f"Your bag is made to order and ships in about {LEADTIME}.")])]},
+]}).replace("<", "\\u003c") + "</script>"
 def faq_ld(pairs):
     return '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in pairs]}) + "</script>"
@@ -257,7 +291,7 @@ f"""
 </div></section>
 {REVIEW}
 {NEWSLETTER}
-""", ORG_LD)
+""", ORG_LD + "\n" + HOME_LD)
 
 page("shop", "/shop", "Shop Team Hockey Bags | AllBagsNorth",
      "Shop custom team hockey bags for Prior Lake, SPL Loons, Edina and Shakopee. Bag only $109.99, iron-on name and number $129.99, embroidered $139.99.",
@@ -297,7 +331,7 @@ f"""
 <p class="muted" style="max-width:40em">Bags for any team or association, in your colors with your logo. Tell us what you need and we'll reply within 1 business day. Or email <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></div></div>
 <section><div class="wrap" style="max-width:820px">
   <p class="notice" data-form-msg hidden></p>
-  <div class="formcard"><form class="stack" action="/send.php" method="post">
+  <div class="formcard"><form class="stack" action="/send.php" method="post" toolname="request_team_quote" tooldescription="Ask AllBagsNorth about a team order of 10+ bags, a custom bag for a new team, or a general question.">
     <input type="hidden" name="form" value="order">
     <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="row2">
@@ -447,7 +481,7 @@ f"""
   </div>
   <div>
     <p class="notice" data-form-msg hidden></p>
-    <div class="formcard"><form class="stack" action="/send.php" method="post" enctype="multipart/form-data" id="customForm">
+    <div class="formcard"><form class="stack" action="/send.php" method="post" enctype="multipart/form-data" id="customForm" toolname="request_custom_bag_mockup" tooldescription="Request a mockup and quote for custom team hockey bags with your own logo and colors.">
       <input type="hidden" name="form" value="custom">
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div><label for="team">Team / association name</label><input id="team" name="team" required placeholder="e.g. Lakeville Panthers 12U"></div>
