@@ -12,10 +12,10 @@ RewriteRule ^ https://allbagsnorth.com%{REQUEST_URI} [L,R=301]
 # RFC 8288 Link headers: point agents at llms.txt, the MCP server card and (homepage) the Markdown version
 <IfModule mod_headers.c>
   <FilesMatch "\.html$">
-    Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", </.well-known/mcp/server-card.json>; rel=\"mcp-server-card\"; type=\"application/json\""
+    Header always set Link '</llms.txt>; rel="describedby"; type="text/plain", </.well-known/mcp/server-card.json>; rel="mcp-server-card"; type="application/json"'
   </FilesMatch>
   <Files "index.html">
-    Header always set Link "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </.well-known/mcp/server-card.json>; rel=\"mcp-server-card\"; type=\"application/json\""
+    Header always set Link '</index.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain", </.well-known/mcp/server-card.json>; rel="mcp-server-card"; type="application/json"'
   </Files>
   <Files "server-card.json">
     Header always set Access-Control-Allow-Origin "*"
