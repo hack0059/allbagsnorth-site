@@ -51,6 +51,7 @@
   // Save the personalization privately, then open the store checkout. Falls back to the order form.
   var checkout = function (items, pre, btn, msg, fallback, label) {
     try { var fd = new FormData(); fd.append("form", "presale"); for (var k in pre) fd.append(k, pre[k]); navigator.sendBeacon("/send.php", fd); } catch (err) {}
+    try { window.ABN_STAT && window.ABN_STAT("checkout"); } catch (err) {}
     btn.disabled = true; btn.textContent = "Loading checkout…";
     fetch(API + "/channels/" + window.ABN_CHANNEL + "/checkout", {
       method: "POST", headers: { "Content-Type": "application/json" },
@@ -271,4 +272,25 @@
 
 
   var y = document.querySelector("[data-year]"); if (y) y.textContent = new Date().getFullYear();
+})();
+
+/* Private visit stats (stats.php): page views and "Buy now" clicks. No cookies.
+   Visit any page with ?notrack=1 to stop counting your own visits on this browser (?notrack=0 to undo). */
+(function () {
+  var nt = /[?&]notrack=([01])/.exec(location.search);
+  try { if (nt) { if (nt[1] === "1") localStorage.setItem("abn_notrack", "1"); else localStorage.removeItem("abn_notrack"); } } catch (e) {}
+  var off = function () { try { return localStorage.getItem("abn_notrack") === "1"; } catch (e) { return false; } };
+  var send = function (ev) {
+    if (off() || !navigator.sendBeacon) return;
+    try {
+      var fd = new FormData(), ref = "";
+      try { var r = document.referrer && new URL(document.referrer); if (r && r.host !== location.host) ref = r.host; } catch (e) {}
+      var src = /[?&]utm_source=([^&#]+)/.exec(location.search);
+      fd.append("e", ev); fd.append("p", location.pathname); fd.append("r", ref);
+      fd.append("s", src ? decodeURIComponent(src[1]) : ""); fd.append("w", String(window.innerWidth || 0));
+      navigator.sendBeacon("/stats.php", fd);
+    } catch (e) {}
+  };
+  window.ABN_STAT = send;
+  send("view");
 })();
