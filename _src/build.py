@@ -660,6 +660,40 @@ page("faq", "/faq", "Custom Hockey Bag FAQ: Prices & Team Orders | AllBagsNorth"
 </div></section>
 """, faq_ld(FAQS))
 
+AIRTAG_FAQS = [
+ ("Where should I put an AirTag in a hockey bag?", "Somewhere hidden that stays dry and doesn't get emptied at the rink: a zipped inside pocket, away from wet gear. Every AllBagsNorth bag has a hidden pocket sized for an AirTag."),
+ ("Can more than one parent see where the bag is?", "Yes. In the Find My app you can share an AirTag's location with other family members who use an iPhone, so either parent can check where the bag is."),
+ ("How long does an AirTag battery last?", "About a year. It uses a standard CR2032 coin battery, and the Find My app tells you when it is running low. A good habit is to change it before the season starts."),
+ ("Does an AirTag work with Android phones?", "An AirTag needs an iPhone or iPad to set up and track. Families with Android phones can use a tracker made for Android in the same pocket."),
+]
+page("airtag-hockey-bag", "/airtag-hockey-bag", "How to Track a Hockey Bag with an AirTag | AllBagsNorth",
+     "Never lose a hockey bag at a tournament: where to hide an AirTag, sharing it with family, Lost Mode, battery tips, and what to do if a bag goes missing.",
+"""
+<div class="pagehead"><div class="wrap"><span class="kicker">Guide</span><h1>How to track a hockey bag with an AirTag</h1>
+<p class="muted" style="max-width:42em">Hockey bags look alike, travel in carpools and get left behind at rinks and hotels. A small tracker hidden in the bag takes most of the stress out of tournament weekends. Here's how to set it up so it actually helps.</p></div></div>
+<section class="white"><div class="wrap prose" style="max-width:820px">
+  <h2>1. Hide it where it won't get emptied</h2>
+  <p>Put the AirTag in a zipped pocket that players don't open between games, away from wet gear and the skate compartment. A tracker in an open side pocket ends up on the locker room floor. Every <a href="/shop">AllBagsNorth team bag</a> has a hidden inside pocket sized for an AirTag (sold separately).</p>
+  <h2>2. Name it so you know which bag it is</h2>
+  <p>In the Find My app, give the AirTag the player's name and a hockey emoji, like "Jake's hockey bag". If you have two players, you'll know at a glance which bag is still at the rink.</p>
+  <h2>3. Share it with the other parent</h2>
+  <p>Find My lets you share an AirTag's location with family members on iPhone. Share the hockey bag with whoever drives to practice, so anyone can check where it is and nobody gets "unknown AirTag" alerts while carrying it.</p>
+  <h2>4. Know what to do when a bag goes missing</h2>
+  <ul>
+    <li><strong>Check Find My first.</strong> Most "lost" bags are in another family's car or still in the locker room.</li>
+    <li><strong>Turn on Lost Mode.</strong> Add your phone number or email so anyone who finds the bag can see how to reach you by holding a phone near the AirTag.</li>
+    <li><strong>Call the rink or hotel.</strong> Tell the front desk exactly where the map shows the bag; it is usually in lost and found.</li>
+  </ul>
+  <h2>5. Change the battery before the season</h2>
+  <p>An AirTag runs about a year on a CR2032 coin battery. Swap it in the fall with the rest of your pre-season checklist so it doesn't die in the middle of tournament season.</p>
+  <h2>A name on the bag helps too</h2>
+  <p>A tracker tells you where the bag is; a name and number tells everyone else whose bag it is. Team bags with the player's <a href="/custom-team-hockey-bags">name and number embroidered or ironed on</a> are much harder to mix up in a pile of matching bags, and you can add <a href="/skate-guards">matching custom skate guards</a> with the same name. Every bag is made to order and ships in about """ + LEADTIME + """.</p>
+""" + "".join(f"<h2>{q}</h2>\n<p>{a}</p>\n" for q, a in AIRTAG_FAQS) + """
+  <p class="muted">AirTag, iPhone and Find My are trademarks of Apple Inc. AllBagsNorth is not affiliated with Apple.</p>
+  <p><a class="btn" href="/shop">Shop team bags</a> <a class="btn ghost" href="/custom-team-hockey-bags">Order bags for your team</a></p>
+</div></section>
+""", faq_ld(AIRTAG_FAQS))
+
 page("404", "/404", "Page not found | AllBagsNorth", "Page not found.",
 """<div class="pagehead"><div class="wrap"><span class="kicker">Offside</span><h1>Page not found</h1><p><a class="btn" href="/">Back to home</a></p></div></div>""",
 '<meta name="robots" content="noindex">')
@@ -685,7 +719,7 @@ f"""
 
 
 today = datetime.date.today().isoformat()
-urls = ["/", "/shop"] + ["/" + x["slug"] for x in TEAMS] + ["/custom-team-hockey-bags", "/skate-guards", "/faq", "/about", "/contact", "/order", "/terms", "/privacy"]
+urls = ["/", "/shop"] + ["/" + x["slug"] for x in TEAMS] + ["/custom-team-hockey-bags", "/skate-guards", "/faq", "/about", "/contact", "/order", "/airtag-hockey-bag", "/terms", "/privacy"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 _bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"]
