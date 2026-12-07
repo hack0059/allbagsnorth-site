@@ -370,7 +370,7 @@ f"""
 """)
 
 page("about", "/about", "About AllBagsNorth | Custom Team Hockey Bags",
-     "AllBagsNorth makes custom team hockey bags for youth and high school hockey associations: team colors, embroidered logos, names and numbers, and a hidden AirTag pocket.",
+     "AllBagsNorth makes custom team hockey bags for Minnesota youth and high school hockey: team colors and logo, names and numbers, and a hidden AirTag pocket.",
 f"""
 <div class="pagehead"><div class="wrap"><span class="kicker">About</span><h1>Made for hockey families</h1></div></div>
 <section class="white"><div class="wrap grid2">
@@ -427,7 +427,7 @@ f"""
 <p><a class="btn" href="/">Back to home</a></p></div></div>
 """, '<meta name="robots" content="noindex">')
 
-page("terms", "/terms", "Terms & Conditions | AllBagsNorth", "Terms and conditions for orders from AllBagsNorth.",
+page("terms", "/terms", "Terms & Conditions | AllBagsNorth", "Terms for AllBagsNorth custom hockey bag orders: made-to-order timing, personalized items, damaged or incorrect bags, and the AirTag pocket.",
 f"""
 <div class="pagehead"><div class="wrap"><h1>Terms &amp; conditions</h1></div></div>
 <section class="white"><div class="wrap prose">
@@ -439,7 +439,7 @@ f"""
 </div></section>
 """)
 
-page("privacy", "/privacy", "Privacy Policy | AllBagsNorth", "How AllBagsNorth collects and uses your information.",
+page("privacy", "/privacy", "Privacy Policy | AllBagsNorth", "How AllBagsNorth collects and uses your information when you order a custom hockey bag or join our email list. No tracking cookies; we never sell your data.",
 f"""
 <div class="pagehead"><div class="wrap"><h1>Privacy policy</h1></div></div>
 <section class="white"><div class="wrap prose">
@@ -590,7 +590,7 @@ GUARD_LD = {"@context": "https://schema.org", "@type": "Product", "name": "Custo
                        "availability": "https://schema.org/MadeToOrder", "url": f"{SITE}/skate-guards", "seller": {"@id": SITE + "/#store"},
                        "shippingDetails": SHIPPING_LD, "hasMerchantReturnPolicy": RETURN_LD}}
 page("skate-guards", "/skate-guards", "Custom Team Skate Guards with Name & Number | AllBagsNorth",
-     f"Soft hockey skate guards in your team colors with the team name or player name and number. Terry lining, walkable rubber sole, youth and adult sizes. ${gs:.2f}, or ${ga:.2f} with a team bag.",
+     f"Soft skate guards in team colors with the team or player name and number. Terry lining, rubber sole, youth and adult sizes. ${gs:.2f}, or ${ga:.2f} with a bag.",
 f"""
 <div class="pagehead"><div class="wrap"><span class="kicker">New</span><h1>Custom team skate guards</h1>
 <p class="muted" style="max-width:42em">Soft, stretchy skate guards in your team colors with the team name, or your player's name and number. The terry lining soaks up moisture to protect the blades, and the rubber sole lets players walk to the bench. Youth and adult sizes.</p></div></div>
@@ -649,8 +649,8 @@ FAQS = [
  ("Can I return a personalized bag?", "Because bags are personalized, orders can't be cancelled or returned once production has started, unless the bag arrives damaged or differs from what you ordered."),
  ("How do I contact you?", f"Email {EMAIL}, call or text {PHONE_DISPLAY}, or use the team order form on the website."),
 ]
-page("faq", "/faq", "Custom Hockey Bag FAQ: Prices, Team Orders, AirTag Pocket | AllBagsNorth",
-     "Answers about AllBagsNorth custom team hockey bags: prices from $109.99, embroidered names and numbers, divided compartments, AirTag pocket, team orders and skate guards.",
+page("faq", "/faq", "Custom Hockey Bag FAQ: Prices & Team Orders | AllBagsNorth",
+     "Custom team hockey bag answers: prices from $109.99, embroidered names and numbers, the AirTag pocket, team orders of 10+ and matching skate guards.",
 """
 <div class="pagehead"><div class="wrap"><span class="kicker">FAQ</span><h1>Custom hockey bag questions</h1>
 <p class="muted" style="max-width:42em">Quick answers about our custom team hockey bags and skate guards. Still wondering something? Email <a href="mailto:""" + EMAIL + """">""" + EMAIL + """</a>.</p></div></div>

@@ -1,4 +1,4 @@
-# Custom Hockey Bag FAQ: Prices, Team Orders, AirTag Pocket | AllBagsNorth
+# Custom Hockey Bag FAQ: Prices & Team Orders | AllBagsNorth
 
 Source: https://allbagsnorth.com/faq
 
