@@ -252,7 +252,7 @@ def _home_products():
                       "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": f"{min(prices):.2f}", "highPrice": f"{max(prices):.2f}",
                                  "offerCount": len(prices), "availability": "https://schema.org/MadeToOrder", "url": f"{SITE}/{t['slug']}", "seller": {"@id": SITE + "/#store"}}})
     items.append({"@type": "Product", "@id": SITE + "/skate-guards#product", "name": "Custom Hockey Skate Guards", "url": SITE + "/skate-guards",
-                  "image": SITE + "/assets/img/guards-photo-loons.webp", "brand": {"@type": "Brand", "name": "AllBagsNorth"}, "sku": "ABN-skate-guards",
+                  "image": SITE + "/assets/img/guards-real-loons.webp", "brand": {"@type": "Brand", "name": "AllBagsNorth"}, "sku": "ABN-skate-guards",
                   "description": "Canvas skate guards in team colors with a terry lining and rubber walking sole, printed with the team name or the player's name and number. Youth and adult sizes.",
                   "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": f"{GUARDS['addon']['price']:.2f}", "highPrice": f"{GUARDS['solo']['price']:.2f}",
                              "offerCount": 2, "availability": "https://schema.org/MadeToOrder", "url": SITE + "/skate-guards", "seller": {"@id": SITE + "/#store"}}})
@@ -305,7 +305,7 @@ f"""
 </div></section>
 
 <section class="board"><div class="wrap grid2">
-  <img class="photo" src="/assets/img/guards-photo-loons.webp" alt="Custom skate guards in team colors with LOONS printed on the side" width="1588" height="1192" loading="lazy">
+  <img class="photo" src="/assets/img/guards-real-loons.webp" alt="Custom skate guards in team colors with LOONS printed on the side" width="1200" height="900" loading="lazy">
   <div>
     <span class="kicker" style="color:var(--gold)">New: matching skate guards</span>
     <h2>Skate guards in your team colors</h2>
@@ -329,7 +329,7 @@ f"""
   <p class="muted">Every team gets its own colors, straps and embroidered logo.</p></div>
   <div class="gallery">
     <figure><img src="/assets/img/bag-navy-team.webp" alt="Navy Lakers Hockey bag with gold and white straps and embroidered logo" width="1280" height="960" loading="lazy"><figcaption>Lakers Hockey</figcaption></figure>
-    <figure><img src="/assets/img/bag-green-team.webp" alt="Green Edina Hockey bag with gold and white straps and embroidered shield logo" width="1600" height="1200" loading="lazy"><figcaption>Edina Hockey</figcaption></figure>
+    <figure><img src="/assets/img/bag-edina-real.webp" alt="Green Edina Hockey bag with gold and white straps and embroidered shield logo" width="1200" height="900" loading="lazy"><figcaption>Edina Hockey</figcaption></figure>
     <figure><img src="/assets/img/bag-spl-loons.webp" alt="White SPL Loons hockey bag with the loon logo and black zippers" width="1600" height="1200" loading="lazy"><figcaption>SPL Loons</figcaption></figure>
   </div>
 </div></section>
@@ -583,7 +583,7 @@ f"""
 
 ga = GUARDS["addon"]["price"]; gs = GUARDS["solo"]["price"]
 GUARD_LD = {"@context": "https://schema.org", "@type": "Product", "name": "Custom Team Skate Guards", "sku": "ABN-GUARDS", "mpn": "ABN-GUARDS",
-            "image": [SITE + "/assets/img/guards-photo-lakers.webp", SITE + "/assets/img/guards-photo-loons.webp", SITE + "/assets/img/guards-photo-sabers.webp", SITE + "/assets/img/guards-photo-edina.webp"],
+            "image": [SITE + "/assets/img/guards-real-lakers.webp", SITE + "/assets/img/guards-real-loons.webp", SITE + "/assets/img/guards-real-sabers.webp", SITE + "/assets/img/guards-real-hornets.webp"],
             "brand": {"@type": "Brand", "name": "AllBagsNorth"},
             "description": "Soft stretchy canvas hockey skate guards with terry lining and a walkable rubber sole, in team colors with the team name or player name and number. Youth and adult sizes.",
             "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": f"{ga:.2f}", "highPrice": f"{gs:.2f}", "offerCount": 2,
@@ -613,10 +613,10 @@ f"""
 </div></section>
 <section class="board"><div class="wrap">
   <div class="gallery g4">
-    <figure><img src="/assets/img/guards-photo-lakers.webp" alt="Navy and gold skate guards printed LAKERS" width="1588" height="1192" loading="lazy"><figcaption>Lakers</figcaption></figure>
-    <figure><img src="/assets/img/guards-photo-loons.webp" alt="Skate guards in Loons colors printed LOONS" width="1588" height="1192" loading="lazy"><figcaption>Loons</figcaption></figure>
-    <figure><img src="/assets/img/guards-photo-sabers.webp" alt="Red and black skate guards printed SABERS" width="1588" height="1192" loading="lazy"><figcaption>Sabers</figcaption></figure>
-    <figure><img src="/assets/img/guards-photo-edina.webp" alt="Green and gold skate guards printed HORNETS" width="1588" height="1192" loading="lazy"><figcaption>Hornets</figcaption></figure>
+    <figure><img src="/assets/img/guards-real-lakers.webp" alt="Navy and gold skate guards printed LAKERS" width="1200" height="900" loading="lazy"><figcaption>Lakers</figcaption></figure>
+    <figure><img src="/assets/img/guards-real-loons.webp" alt="Black skate guards printed LOONS, with a matching pair printed with a player name" width="1200" height="900" loading="lazy"><figcaption>Loons</figcaption></figure>
+    <figure><img src="/assets/img/guards-real-sabers.webp" alt="Red and black skate guards printed SABERS" width="1200" height="900" loading="lazy"><figcaption>Sabers</figcaption></figure>
+    <figure><img src="/assets/img/guards-real-hornets.webp" alt="Green and gold skate guards printed HORNETS" width="1200" height="900" loading="lazy"><figcaption>Hornets</figcaption></figure>
   </div>
   <h2 style="margin-top:40px">Or the player's name and number</h2>
   <div class="gallery g4">
@@ -625,7 +625,7 @@ f"""
     <figure><img src="/assets/img/guards-player-sabers.webp" alt="Red and black skate guards printed SMITH 17" width="1588" height="1192" loading="lazy"><figcaption>Sabers</figcaption></figure>
     <figure><img src="/assets/img/guards-player-edina.webp" alt="Green and gold skate guards printed SMITH 17" width="1588" height="1192" loading="lazy"><figcaption>Hornets</figcaption></figure>
   </div>
-  <p class="muted" style="margin-top:14px">Sample designs. Your guards are printed in your team's colors with your team name, or your player's name and number.</p>
+  <p class="muted" style="margin-top:14px">Team-name guards above are real photos from our first production run; the player name and number designs are samples. Your guards are printed in your team's colors with your team name, or your player's name and number.</p>
 </div></section>
 """, f'<script type="application/ld+json">{json.dumps(GUARD_LD)}</script>\n' + faq_ld([
     ("What are AllBagsNorth skate guards made of?", "A durable canvas outer in your team colors, a soft terry lining that wicks water off the blade, a stretch fit, and a rubber sole so players can walk on them."),
