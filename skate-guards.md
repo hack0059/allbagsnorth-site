@@ -4,7 +4,7 @@ Source: https://allbagsnorth.com/skate-guards
 
 # Custom team skate guards
 
-Soft, stretchy skate guards in your team colors with the team name, or your player's name and number. The terry lining soaks up moisture to protect the blades, and the rubber sole lets players walk to the bench. Youth and adult sizes.
+Soft, stretchy skate guards in your team colors with the team name, or your player's name and number. The terry lining soaks up moisture to protect the blades after skating and in the bag. Youth and adult sizes.
 
 ## Pricing
 
@@ -20,7 +20,7 @@ Outside: durable canvas, the same fabric as our bags, in your team colors.
 
 Inside: soft terry that wicks water off the blade to help prevent rust.
 
-Bottom: a rubber sole on the walking side, so players can walk from the locker room to the bench.
+Use: soft guards for drying and protecting blades after skating and in the bag. They are not made for walking; use hard guards for that.
 
 Stretch fit: elastic pulls the guard snug over the blade.
 

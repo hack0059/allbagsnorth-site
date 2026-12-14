@@ -20,7 +20,7 @@ Don't see your team? [Design one with your logo and colors](https://allbagsnorth
 
 ## Skate guards in your team colors
 
-Soft, stretchy canvas guards with a terry lining that dries the blades, and a rubber sole so players can walk to the bench. Printed with the team name or the player's name and number. Youth and adult sizes.
+Soft, stretchy canvas guards with a terry lining that dries the blades and protects them in the bag. Printed with the team name or the player's name and number. Youth and adult sizes.
 
 $29.99 added to a bag · $34.99 on their own
 

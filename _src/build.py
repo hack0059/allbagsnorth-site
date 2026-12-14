@@ -257,7 +257,7 @@ def _home_products():
                                  "offerCount": len(prices), "availability": "https://schema.org/MadeToOrder", "url": f"{SITE}/{t['slug']}", "seller": {"@id": SITE + "/#store"}}})
     items.append({"@type": "Product", "@id": SITE + "/skate-guards#product", "name": "Custom Hockey Skate Guards", "url": SITE + "/skate-guards",
                   "image": SITE + "/assets/img/guards-real-loons.webp", "brand": {"@type": "Brand", "name": "AllBagsNorth"}, "sku": "ABN-skate-guards",
-                  "description": "Canvas skate guards in team colors with a terry lining and rubber walking sole, printed with the team name or the player's name and number. Youth and adult sizes.",
+                  "description": "Soft canvas skate guards in team colors with a terry lining, printed with the team name or the player's name and number. Youth and adult sizes.",
                   "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": f"{GUARDS['addon']['price']:.2f}", "highPrice": f"{GUARDS['solo']['price']:.2f}",
                              "offerCount": 2, "availability": "https://schema.org/MadeToOrder", "url": SITE + "/skate-guards", "seller": {"@id": SITE + "/#store"}}})
     return items
@@ -313,7 +313,7 @@ f"""
   <div>
     <span class="kicker" style="color:var(--gold)">New: matching skate guards</span>
     <h2>Skate guards in your team colors</h2>
-    <p>Soft, stretchy canvas guards with a terry lining that dries the blades, and a rubber sole so players can walk to the bench. Printed with the team name or the player's name and number. Youth and adult sizes.</p>
+    <p>Soft, stretchy canvas guards with a terry lining that dries the blades and protects them in the bag. Printed with the team name or the player's name and number. Youth and adult sizes.</p>
     <p><strong>$29.99</strong> added to a bag &middot; $34.99 on their own</p>
     <p><a class="btn" href="/skate-guards">Shop skate guards</a></p>
   </div>
@@ -593,15 +593,15 @@ ga = GUARDS["addon"]["price"]; gs = GUARDS["solo"]["price"]
 GUARD_LD = {"@context": "https://schema.org", "@type": "Product", "name": "Custom Team Skate Guards", "sku": "ABN-GUARDS", "mpn": "ABN-GUARDS",
             "image": [SITE + "/assets/img/guards-real-lakers.webp", SITE + "/assets/img/guards-real-loons.webp", SITE + "/assets/img/guards-real-sabers.webp", SITE + "/assets/img/guards-real-hornets.webp"],
             "brand": {"@type": "Brand", "name": "AllBagsNorth"},
-            "description": "Soft stretchy canvas hockey skate guards with terry lining and a walkable rubber sole, in team colors with the team name or player name and number. Youth and adult sizes.",
+            "description": "Soft stretchy canvas hockey skate guards with terry lining, in team colors with the team name or player name and number. Youth and adult sizes.",
             "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": f"{ga:.2f}", "highPrice": f"{gs:.2f}", "offerCount": 2,
                        "availability": "https://schema.org/MadeToOrder", "url": f"{SITE}/skate-guards", "seller": {"@id": SITE + "/#store"},
                        "shippingDetails": SHIPPING_LD, "hasMerchantReturnPolicy": RETURN_LD}}
 page("skate-guards", "/skate-guards", "Custom Team Skate Guards with Name & Number | AllBagsNorth",
-     f"Soft skate guards in team colors with the team or player name and number. Terry lining, rubber sole, youth and adult sizes. ${gs:.2f}, or ${ga:.2f} with a bag.",
+     f"Soft skate guards in team colors with the team or player name and number. Terry lining, youth and adult sizes. ${gs:.2f}, or ${ga:.2f} with a bag.",
 f"""
 <div class="pagehead"><div class="wrap"><span class="kicker">New</span><h1>Custom team skate guards</h1>
-<p class="muted" style="max-width:42em">Soft, stretchy skate guards in your team colors with the team name, or your player's name and number. The terry lining soaks up moisture to protect the blades, and the rubber sole lets players walk to the bench. Youth and adult sizes.</p></div></div>
+<p class="muted" style="max-width:42em">Soft, stretchy skate guards in your team colors with the team name, or your player's name and number. The terry lining soaks up moisture to protect the blades after skating and in the bag. Youth and adult sizes.</p></div></div>
 <section><div class="wrap grid2" style="align-items:start">
   <div data-guards></div>
   <div class="prose">
@@ -611,7 +611,7 @@ f"""
     <h2>What they're like</h2>
     <p><strong>Outside:</strong> durable canvas, the same fabric as our bags, in your team colors.</p>
     <p><strong>Inside:</strong> soft terry that wicks water off the blade to help prevent rust.</p>
-    <p><strong>Bottom:</strong> a rubber sole on the walking side, so players can walk from the locker room to the bench.</p>
+    <p><strong>Use:</strong> soft guards for drying and protecting blades after skating and in the bag. They are not made for walking; use hard guards for that.</p>
     <p><strong>Stretch fit:</strong> elastic pulls the guard snug over the blade.</p>
     <h2>Frequently asked</h2>
     <p><strong>Which size do I need?</strong> Youth fits most youth skates; Adult fits most junior and senior skates. Not sure? <a href="/order">Ask us</a> with the skate size.</p>
@@ -636,7 +636,7 @@ f"""
   <p class="muted" style="margin-top:14px">Team-name guards above are real photos from our first production run; the player name and number designs are samples. Your guards are printed in your team's colors with your team name, or your player's name and number.</p>
 </div></section>
 """, f'<script type="application/ld+json">{json.dumps(GUARD_LD)}</script>\n' + faq_ld([
-    ("What are AllBagsNorth skate guards made of?", "A durable canvas outer in your team colors, a soft terry lining that wicks water off the blade, a stretch fit, and a rubber sole so players can walk on them."),
+    ("What are AllBagsNorth skate guards made of?", "A durable canvas outer in your team colors, a soft terry lining that wicks water off the blade, and a stretch fit. They're soft guards for drying and storing blades, not for walking."),
     ("Which size do I need?", "Youth fits most youth skates; Adult fits most junior and senior skates."),
     ("How much do custom skate guards cost?", f"${gs:.2f} a pair, or ${ga:.2f} when added to a team bag."),
     ("When will they arrive?", f"Guards are made to order and ship in about {LEADTIME}, with any bags on the same order.")]))
@@ -710,7 +710,7 @@ Contact: {EMAIL}, {PHONE_DISPLAY}. Serves Prior Lake, Shakopee, Savage, Edina an
 - [Custom / new team bag]({SITE}/custom-team-hockey-bags): upload your logo, choose bag and accent colors; 10-bag minimum; mockup and quote within about 1 business day
 
 ## Skate guards
-- [Custom skate guards]({SITE}/skate-guards): canvas outer in team colors, terry lining, rubber walking sole, team name or player name/number; youth and adult; ${GUARDS['solo']['price']:.2f}, or ${GUARDS['addon']['price']:.2f} with a bag
+- [Custom skate guards]({SITE}/skate-guards): canvas outer in team colors, terry lining, soft guards (not for walking), team name or player name/number; youth and adult; ${GUARDS['solo']['price']:.2f}, or ${GUARDS['addon']['price']:.2f} with a bag
 
 ## Info
 - [FAQ]({SITE}/faq): prices, lead times, team orders, AirTag pocket, returns
