@@ -664,6 +664,40 @@ page("faq", "/faq", "Custom Hockey Bag FAQ: Prices & Team Orders | AllBagsNorth"
 </div></section>
 """, faq_ld(FAQS))
 
+GUARD_GUIDE_FAQS = [
+ ("Should I leave hard skate guards on after practice?", "No. Hard plastic guards are for walking. Leaving them on traps water against the steel, which causes rust and dulls the edges. Take them off, wipe the blades dry and switch to soft guards for the ride home."),
+ ("What do soft skate guards do?", "Soft guards, sometimes called soakers, cover the blades in the bag. The absorbent lining pulls leftover moisture off the steel and keeps the edges from nicking other gear or cutting the bag."),
+ ("Can you walk on soft skate guards?", "Basic soft guards have no sole and are not made for walking. AllBagsNorth guards add a rubber sole, so players can walk a short distance, like from the locker room to the bench, in them."),
+ ("What size skate guards do I need?", "AllBagsNorth guards come in Youth, which fits most youth skates, and Adult, which fits most junior and senior skates. They stretch to fit snugly."),
+]
+page("soft-vs-hard-skate-guards", "/soft-vs-hard-skate-guards", "Soft vs Hard Skate Guards for Hockey | AllBagsNorth",
+     "Hard skate guards are for walking; soft guards protect blades in the bag and stop rust. When to use each, a simple after-practice routine, and sizing tips.",
+"""
+<div class="pagehead"><div class="wrap"><span class="kicker">Guide</span><h1>Soft vs hard skate guards: which does your player need?</h1>
+<p class="muted" style="max-width:42em">Sharp edges are expensive, and most dull or rusty blades come from what happens off the ice. Here's what each kind of skate guard is for, and a two-minute routine that keeps blades sharp all season.</p></div></div>
+<section class="white"><div class="wrap prose" style="max-width:820px">
+  <h2>Hard guards: for walking</h2>
+  <p>Hard guards are stiff plastic or rubber covers that snap or spring onto the blade. They protect the edges when a player walks on concrete, rubber mats or the parking lot. Their weak spot: they hold water. Left on after a skate, they keep the steel wet for hours, and that is how rust spots and dull edges start.</p>
+  <h2>Soft guards: for the bag</h2>
+  <p>Soft guards, often called soakers, are fabric covers with an absorbent lining. They go on after the blades are wiped and stay on in the bag. The lining pulls leftover moisture off the steel, and the cover keeps the edges from nicking other gear or slicing the inside of the bag.</p>
+  <h2>The two-minute routine after every skate</h2>
+  <ul>
+    <li><strong>Off the ice:</strong> hard guards on if there's a long walk on concrete.</li>
+    <li><strong>In the locker room:</strong> hard guards off, wipe each blade dry with a towel, including the holder.</li>
+    <li><strong>Into the bag:</strong> soft guards on.</li>
+    <li><strong>At home:</strong> open the bag, take the skates out and let the skates and soft guards air-dry. Never store skates in a closed, wet bag.</li>
+  </ul>
+  <h2>Does a player need both?</h2>
+  <p>Most players do best with soft guards every day, since that's where blades spend most of their time. Hard guards matter most at rinks with long walks on bare floors. <a href="/skate-guards">AllBagsNorth custom skate guards</a> are a soft guard with a rubber sole: the terry lining dries the blades in the bag, and the sole lets players walk short distances, like from the locker room to the bench.</p>
+  <h2>Sizing and fit</h2>
+  <p>A guard should cover the whole blade without bunching. Ours come in Youth, which fits most youth skates, and Adult, which fits most junior and senior skates, and the stretch fabric holds them snug.</p>
+  <h2>Make them match the bag</h2>
+  <p>Guards all look the same in a pile of gear, so ours are made in your team colors and printed with the team name or your player's name and number. They're """ + f"${GUARDS['solo']['price']:.2f}" + """ a pair, or """ + f"${GUARDS['addon']['price']:.2f}" + """ added to a <a href="/shop">personalized team bag</a>. Everything is made to order and ships in about """ + LEADTIME + """.</p>
+""" + "".join(f"<h2>{q}</h2>\n<p>{a}</p>\n" for q, a in GUARD_GUIDE_FAQS) + """
+  <p><a class="btn" href="/skate-guards">Shop custom skate guards</a> <a class="btn ghost" href="/shop">Shop team bags</a></p>
+</div></section>
+""", faq_ld(GUARD_GUIDE_FAQS))
+
 page("404", "/404", "Page not found | AllBagsNorth", "Page not found.",
 """<div class="pagehead"><div class="wrap"><span class="kicker">Offside</span><h1>Page not found</h1><p><a class="btn" href="/">Back to home</a></p></div></div>""",
 '<meta name="robots" content="noindex">')
@@ -689,7 +723,7 @@ f"""
 
 
 today = datetime.date.today().isoformat()
-urls = ["/", "/shop"] + ["/" + x["slug"] for x in TEAMS] + ["/custom-team-hockey-bags", "/skate-guards", "/faq", "/about", "/contact", "/order", "/terms", "/privacy"]
+urls = ["/", "/shop"] + ["/" + x["slug"] for x in TEAMS] + ["/custom-team-hockey-bags", "/skate-guards", "/faq", "/about", "/contact", "/order", "/soft-vs-hard-skate-guards", "/terms", "/privacy"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 _bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"]
