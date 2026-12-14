@@ -12,6 +12,7 @@ def opts(v1, v2, v3, was=(None, None, None)):
 
 # In-stock plain bags (ships in 2-3 days). Set per team when the owner has shelf stock:
 #   "stock": {"variant": "<variant id of the '<Team> Hockey Bag – In Stock' store product>", "qty": 3}
+# or, for several colors, a list: "stock": [{"label": "black", "variant": "...", "qty": 3}, {"label": "white", ...}]
 # The daily order desk keeps qty in sync with the store (the store itself blocks overselling).
 
 TEAMS = [
@@ -28,6 +29,11 @@ TEAMS = [
         "image": "/assets/img/bag-spl-loons.webp",
         "alt": "White SPL Loons hockey bag with the Shakopee Prior Lake Hockey loon logo on the side",
         "options": opts("variant_01M8R1891JXH8HEWY5CSCRTQCV", "variant_01M8R18AQJ9FXSTXP55M021MG5", "variant_01M8R18C4WTDG42X49Y0F9KABV"),
+        "stock": [
+            {"label": "black", "variant": "variant_01M9VB3PF2DD5BJ0M7K38Z77NG", "qty": 3},
+            {"label": "white", "variant": "variant_01M9VB3QWHBQCNPBAVCBYD2BWA", "qty": 1},
+            {"label": "red", "variant": "variant_01M9VB3SAPF3G71Z1BW7PG2E58", "qty": 1},
+        ],
     },
     {
         "id": "edina", "guard_player_image": "/assets/img/guards-player-edina.webp", "guard_text": "HORNETS", "guard_image": "/assets/img/guards-real-hornets.webp", "slug": "edina-hockey-bags", "team": "Edina", "nick": "Hockey",
@@ -35,6 +41,7 @@ TEAMS = [
         "image": "/assets/img/bag-edina-real.webp",
         "alt": "Green Edina Hockey bag with gold and white straps and embroidered shield logo",
         "options": opts("variant_01KJ5MY58K1S9S1C2NY7HVQH9D", "variant_01KJ5N1FVDQZW337HBC09EAJWV", "variant_01KJ5N5JX36RMQPQ0CEMXWTCX0", (129.99, 139.99, 159.99)),
+        "stock": {"variant": "variant_01M9VB3TKSG7ARRHWB4HKQDC0E", "qty": 1},
     },
     {
         "id": "shakopee-sabers", "guard_player_image": "/assets/img/guards-player-sabers.webp", "guard_text": "SABERS", "guard_image": "/assets/img/guards-real-sabers.webp", "slug": "shakopee-sabers-hockey-bags", "team": "Shakopee", "nick": "Sabers",
