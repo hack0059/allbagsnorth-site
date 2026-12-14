@@ -1,4 +1,4 @@
-# Shakopee Sabers Hockey Bags with Name & Number | AllBagsNorth
+# Shakopee Sabers Hockey Bags: Name & Number | AllBagsNorth
 
 Source: https://allbagsnorth.com/shakopee-sabers-hockey-bags
 
@@ -23,6 +23,8 @@ Name & number (optional): iron-on is heat-applied lettering; embroidered is stit
 Divided compartments: padded dividers keep skates, helmet and gloves apart, and end pockets hold tape, a water bottle and extras.
 
 Hidden AirTag pocket: sized for an Apple AirTag (sold separately) so you can find the bag at the rink, a hotel or a tournament.
+
+Matching skate guards: add [custom skate guards](https://allbagsnorth.com/skate-guards) printed with Sabers or your player's name and number, $29.99 with a bag.
 
 ## Ordering for the whole team?
 

@@ -252,7 +252,7 @@ def _home_products():
                       "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": f"{min(prices):.2f}", "highPrice": f"{max(prices):.2f}",
                                  "offerCount": len(prices), "availability": "https://schema.org/MadeToOrder", "url": f"{SITE}/{t['slug']}", "seller": {"@id": SITE + "/#store"}}})
     items.append({"@type": "Product", "@id": SITE + "/skate-guards#product", "name": "Custom Hockey Skate Guards", "url": SITE + "/skate-guards",
-                  "image": SITE + "/assets/img/guards-photo-loons.webp", "brand": {"@type": "Brand", "name": "AllBagsNorth"}, "sku": "ABN-skate-guards",
+                  "image": SITE + "/assets/img/guards-real-loons.webp", "brand": {"@type": "Brand", "name": "AllBagsNorth"}, "sku": "ABN-skate-guards",
                   "description": "Canvas skate guards in team colors with a terry lining and rubber walking sole, printed with the team name or the player's name and number. Youth and adult sizes.",
                   "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": f"{GUARDS['addon']['price']:.2f}", "highPrice": f"{GUARDS['solo']['price']:.2f}",
                              "offerCount": 2, "availability": "https://schema.org/MadeToOrder", "url": SITE + "/skate-guards", "seller": {"@id": SITE + "/#store"}}})
@@ -305,7 +305,7 @@ f"""
 </div></section>
 
 <section class="board"><div class="wrap grid2">
-  <img class="photo" src="/assets/img/guards-photo-loons.webp" alt="Custom skate guards in team colors with LOONS printed on the side" width="1588" height="1192" loading="lazy">
+  <img class="photo" src="/assets/img/guards-real-loons.webp" alt="Custom skate guards in team colors with LOONS printed on the side" width="1200" height="900" loading="lazy">
   <div>
     <span class="kicker" style="color:var(--gold)">New: matching skate guards</span>
     <h2>Skate guards in your team colors</h2>
@@ -329,7 +329,7 @@ f"""
   <p class="muted">Every team gets its own colors, straps and embroidered logo.</p></div>
   <div class="gallery">
     <figure><img src="/assets/img/bag-navy-team.webp" alt="Navy Lakers Hockey bag with gold and white straps and embroidered logo" width="1280" height="960" loading="lazy"><figcaption>Lakers Hockey</figcaption></figure>
-    <figure><img src="/assets/img/bag-green-team.webp" alt="Green Edina Hockey bag with gold and white straps and embroidered shield logo" width="1600" height="1200" loading="lazy"><figcaption>Edina Hockey</figcaption></figure>
+    <figure><img src="/assets/img/bag-edina-real.webp" alt="Green Edina Hockey bag with gold and white straps and embroidered shield logo" width="1200" height="900" loading="lazy"><figcaption>Edina Hockey</figcaption></figure>
     <figure><img src="/assets/img/bag-spl-loons.webp" alt="White SPL Loons hockey bag with the loon logo and black zippers" width="1600" height="1200" loading="lazy"><figcaption>SPL Loons</figcaption></figure>
   </div>
 </div></section>
@@ -473,8 +473,11 @@ def team_page(t):
     rows = "".join(f'<tr><td>{o["label"].replace("+ ", "Bag + ")}</td><td>${o["price"]:.2f}</td></tr>' for o in t["options"])
     others = " &middot; ".join(f'<a href="/{x["slug"]}">{x["page_title"]}</a>' for x in TEAMS if x["id"] != t["id"])
     team_full = t["team"] + ("" if t["nick"] in ("Hockey", "SPL") else " " + t["nick"])
-    page(t["slug"], "/" + t["slug"], f'{t["page_title"]} with Name & Number | AllBagsNorth',
-         f'Custom {team_full} hockey bags in {t["color_words"]} with the team logo. Add an iron-on or embroidered name and number. From ${lo:.2f}.',
+    title = f'{t["page_title"]} with Name & Number | AllBagsNorth'
+    if len(title) > 60:  # keep titles from being cut off in Google results
+        title = f'{t["page_title"]}: Name & Number | AllBagsNorth'
+    page(t["slug"], "/" + t["slug"], title,
+         f'Custom {team_full} hockey bags in {t["color_words"]}: team logo, embroidered or iron-on name and number, matching skate guards. From ${lo:.2f}.',
 f"""
 <div class="pagehead"><div class="wrap"><span class="kicker"><a href="/shop" style="color:inherit;text-decoration:none">Shop</a> / {t["team"]}</span><h1>{t["page_title"]}</h1>
 <p class="muted" style="max-width:42em">Custom {team_full} hockey bags in {t["color_words"]} with the team logo on the side. Add your player's name and number, iron-on or embroidered. Every bag has padded divided compartments and a hidden AirTag pocket.</p></div></div>
@@ -488,6 +491,7 @@ f"""
     <p><strong>Name &amp; number (optional):</strong> iron-on is heat-applied lettering; embroidered is stitched into the fabric for a raised, longer-lasting finish.</p>
     <p><strong>Divided compartments:</strong> padded dividers keep skates, helmet and gloves apart, and end pockets hold tape, a water bottle and extras.</p>
     <p><strong>Hidden AirTag pocket:</strong> sized for an Apple AirTag (sold separately) so you can find the bag at the rink, a hotel or a tournament.</p>
+    <p><strong>Matching skate guards:</strong> add <a href="/skate-guards">custom skate guards</a> printed with {t.get("guard_text", t["team"]).title()} or your player's name and number, ${GUARDS["addon"]["price"]:.2f} with a bag.</p>
     <h2>Ordering for the whole team?</h2>
     <p>Managers and coaches can order matching bags for the full roster. <a href="/order">Start a team order</a> and we'll reply within 1 business day.</p>
     <h2>Frequently asked</h2>
@@ -583,7 +587,7 @@ f"""
 
 ga = GUARDS["addon"]["price"]; gs = GUARDS["solo"]["price"]
 GUARD_LD = {"@context": "https://schema.org", "@type": "Product", "name": "Custom Team Skate Guards", "sku": "ABN-GUARDS", "mpn": "ABN-GUARDS",
-            "image": [SITE + "/assets/img/guards-photo-lakers.webp", SITE + "/assets/img/guards-photo-loons.webp", SITE + "/assets/img/guards-photo-sabers.webp", SITE + "/assets/img/guards-photo-edina.webp"],
+            "image": [SITE + "/assets/img/guards-real-lakers.webp", SITE + "/assets/img/guards-real-loons.webp", SITE + "/assets/img/guards-real-sabers.webp", SITE + "/assets/img/guards-real-hornets.webp"],
             "brand": {"@type": "Brand", "name": "AllBagsNorth"},
             "description": "Soft stretchy canvas hockey skate guards with terry lining and a walkable rubber sole, in team colors with the team name or player name and number. Youth and adult sizes.",
             "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": f"{ga:.2f}", "highPrice": f"{gs:.2f}", "offerCount": 2,
@@ -613,10 +617,10 @@ f"""
 </div></section>
 <section class="board"><div class="wrap">
   <div class="gallery g4">
-    <figure><img src="/assets/img/guards-photo-lakers.webp" alt="Navy and gold skate guards printed LAKERS" width="1588" height="1192" loading="lazy"><figcaption>Lakers</figcaption></figure>
-    <figure><img src="/assets/img/guards-photo-loons.webp" alt="Skate guards in Loons colors printed LOONS" width="1588" height="1192" loading="lazy"><figcaption>Loons</figcaption></figure>
-    <figure><img src="/assets/img/guards-photo-sabers.webp" alt="Red and black skate guards printed SABERS" width="1588" height="1192" loading="lazy"><figcaption>Sabers</figcaption></figure>
-    <figure><img src="/assets/img/guards-photo-edina.webp" alt="Green and gold skate guards printed HORNETS" width="1588" height="1192" loading="lazy"><figcaption>Hornets</figcaption></figure>
+    <figure><img src="/assets/img/guards-real-lakers.webp" alt="Navy and gold skate guards printed LAKERS" width="1200" height="900" loading="lazy"><figcaption>Lakers</figcaption></figure>
+    <figure><img src="/assets/img/guards-real-loons.webp" alt="Black skate guards printed LOONS, with a matching pair printed with a player name" width="1200" height="900" loading="lazy"><figcaption>Loons</figcaption></figure>
+    <figure><img src="/assets/img/guards-real-sabers.webp" alt="Red and black skate guards printed SABERS" width="1200" height="900" loading="lazy"><figcaption>Sabers</figcaption></figure>
+    <figure><img src="/assets/img/guards-real-hornets.webp" alt="Green and gold skate guards printed HORNETS" width="1200" height="900" loading="lazy"><figcaption>Hornets</figcaption></figure>
   </div>
   <h2 style="margin-top:40px">Or the player's name and number</h2>
   <div class="gallery g4">
@@ -625,7 +629,7 @@ f"""
     <figure><img src="/assets/img/guards-player-sabers.webp" alt="Red and black skate guards printed SMITH 17" width="1588" height="1192" loading="lazy"><figcaption>Sabers</figcaption></figure>
     <figure><img src="/assets/img/guards-player-edina.webp" alt="Green and gold skate guards printed SMITH 17" width="1588" height="1192" loading="lazy"><figcaption>Hornets</figcaption></figure>
   </div>
-  <p class="muted" style="margin-top:14px">Sample designs. Your guards are printed in your team's colors with your team name, or your player's name and number.</p>
+  <p class="muted" style="margin-top:14px">Team-name guards above are real photos from our first production run; the player name and number designs are samples. Your guards are printed in your team's colors with your team name, or your player's name and number.</p>
 </div></section>
 """, f'<script type="application/ld+json">{json.dumps(GUARD_LD)}</script>\n' + faq_ld([
     ("What are AllBagsNorth skate guards made of?", "A durable canvas outer in your team colors, a soft terry lining that wicks water off the blade, a stretch fit, and a rubber sole so players can walk on them."),

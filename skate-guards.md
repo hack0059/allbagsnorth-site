@@ -34,7 +34,7 @@ Different team? We can make guards for any team. [Send your logo and colors](htt
 
 ## Or the player's name and number
 
-Sample designs. Your guards are printed in your team's colors with your team name, or your player's name and number.
+Team-name guards above are real photos from our first production run; the player name and number designs are samples. Your guards are printed in your team's colors with your team name, or your player's name and number.
 
 ---
 AllBagsNorth · support@allbagsnorth.com · https://allbagsnorth.com
