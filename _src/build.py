@@ -473,8 +473,11 @@ def team_page(t):
     rows = "".join(f'<tr><td>{o["label"].replace("+ ", "Bag + ")}</td><td>${o["price"]:.2f}</td></tr>' for o in t["options"])
     others = " &middot; ".join(f'<a href="/{x["slug"]}">{x["page_title"]}</a>' for x in TEAMS if x["id"] != t["id"])
     team_full = t["team"] + ("" if t["nick"] in ("Hockey", "SPL") else " " + t["nick"])
-    page(t["slug"], "/" + t["slug"], f'{t["page_title"]} with Name & Number | AllBagsNorth',
-         f'Custom {team_full} hockey bags in {t["color_words"]} with the team logo. Add an iron-on or embroidered name and number. From ${lo:.2f}.',
+    title = f'{t["page_title"]} with Name & Number | AllBagsNorth'
+    if len(title) > 60:  # keep titles from being cut off in Google results
+        title = f'{t["page_title"]}: Name & Number | AllBagsNorth'
+    page(t["slug"], "/" + t["slug"], title,
+         f'Custom {team_full} hockey bags in {t["color_words"]}: team logo, embroidered or iron-on name and number, matching skate guards. From ${lo:.2f}.',
 f"""
 <div class="pagehead"><div class="wrap"><span class="kicker"><a href="/shop" style="color:inherit;text-decoration:none">Shop</a> / {t["team"]}</span><h1>{t["page_title"]}</h1>
 <p class="muted" style="max-width:42em">Custom {team_full} hockey bags in {t["color_words"]} with the team logo on the side. Add your player's name and number, iron-on or embroidered. Every bag has padded divided compartments and a hidden AirTag pocket.</p></div></div>
@@ -488,6 +491,7 @@ f"""
     <p><strong>Name &amp; number (optional):</strong> iron-on is heat-applied lettering; embroidered is stitched into the fabric for a raised, longer-lasting finish.</p>
     <p><strong>Divided compartments:</strong> padded dividers keep skates, helmet and gloves apart, and end pockets hold tape, a water bottle and extras.</p>
     <p><strong>Hidden AirTag pocket:</strong> sized for an Apple AirTag (sold separately) so you can find the bag at the rink, a hotel or a tournament.</p>
+    <p><strong>Matching skate guards:</strong> add <a href="/skate-guards">custom skate guards</a> printed with {t.get("guard_text", t["team"]).title()} or your player's name and number, ${GUARDS["addon"]["price"]:.2f} with a bag.</p>
     <h2>Ordering for the whole team?</h2>
     <p>Managers and coaches can order matching bags for the full roster. <a href="/order">Start a team order</a> and we'll reply within 1 business day.</p>
     <h2>Frequently asked</h2>

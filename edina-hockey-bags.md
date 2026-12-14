@@ -24,6 +24,8 @@ Divided compartments: padded dividers keep skates, helmet and gloves apart, and 
 
 Hidden AirTag pocket: sized for an Apple AirTag (sold separately) so you can find the bag at the rink, a hotel or a tournament.
 
+Matching skate guards: add [custom skate guards](https://allbagsnorth.com/skate-guards) printed with Hornets or your player's name and number, $29.99 with a bag.
+
 ## Ordering for the whole team?
 
 Managers and coaches can order matching bags for the full roster. [Start a team order](https://allbagsnorth.com/order) and we'll reply within 1 business day.
