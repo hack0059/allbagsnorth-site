@@ -63,13 +63,6 @@ window.ABN_TEAMS = [
     "qty": 3
    },
    {
-    "label": "In stock, white: ships in 2\u20133 days",
-    "variant": "variant_01M9VB3QWHBQCNPBAVCBYD2BWA",
-    "price": 109.99,
-    "instock": true,
-    "qty": 1
-   },
-   {
     "label": "In stock, red: ships in 2\u20133 days",
     "variant": "variant_01M9VB3SAPF3G71Z1BW7PG2E58",
     "price": 109.99,
@@ -92,7 +85,7 @@ window.ABN_TEAMS = [
     "price": 139.99
    }
   ],
-  "instock": 5
+  "instock": 4
  },
  {
   "id": "edina",

@@ -31,7 +31,6 @@ TEAMS = [
         "options": opts("variant_01M8R1891JXH8HEWY5CSCRTQCV", "variant_01M8R18AQJ9FXSTXP55M021MG5", "variant_01M8R18C4WTDG42X49Y0F9KABV"),
         "stock": [
             {"label": "black", "variant": "variant_01M9VB3PF2DD5BJ0M7K38Z77NG", "qty": 3},
-            {"label": "white", "variant": "variant_01M9VB3QWHBQCNPBAVCBYD2BWA", "qty": 1},
             {"label": "red", "variant": "variant_01M9VB3SAPF3G71Z1BW7PG2E58", "qty": 1},
         ],
     },
