@@ -56,6 +56,20 @@ window.ABN_TEAMS = [
   "image_srcset": "/assets/img/bag-spl-loons-800.webp 800w, /assets/img/bag-spl-loons.webp 1600w",
   "options": [
    {
+    "label": "In stock, black: ships in 2\u20133 days",
+    "variant": "variant_01M9VB3PF2DD5BJ0M7K38Z77NG",
+    "price": 109.99,
+    "instock": true,
+    "qty": 3
+   },
+   {
+    "label": "In stock, red: ships in 2\u20133 days",
+    "variant": "variant_01M9VB3SAPF3G71Z1BW7PG2E58",
+    "price": 109.99,
+    "instock": true,
+    "qty": 1
+   },
+   {
     "label": "Team bag",
     "variant": "variant_01M8R1891JXH8HEWY5CSCRTQCV",
     "price": 109.99
@@ -70,7 +84,8 @@ window.ABN_TEAMS = [
     "variant": "variant_01M8R18C4WTDG42X49Y0F9KABV",
     "price": 139.99
    }
-  ]
+  ],
+  "instock": 4
  },
  {
   "id": "edina",
@@ -88,6 +103,14 @@ window.ABN_TEAMS = [
   "page": "/edina-hockey-bags",
   "image_srcset": "/assets/img/bag-edina-real-800.webp 800w, /assets/img/bag-edina-real.webp 1200w",
   "options": [
+   {
+    "label": "In stock: ships in 2\u20133 days",
+    "variant": "variant_01M9VB3TKSG7ARRHWB4HKQDC0E",
+    "price": 109.99,
+    "was": 129.99,
+    "instock": true,
+    "qty": 1
+   },
    {
     "label": "Team bag",
     "variant": "variant_01KJ5MY58K1S9S1C2NY7HVQH9D",
@@ -108,7 +131,8 @@ window.ABN_TEAMS = [
     "was": 159.99,
     "field": "pcf_01KJ5N6EX3QXR2BS8VJR4YRHGE"
    }
-  ]
+  ],
+  "instock": 1
  },
  {
   "id": "shakopee-sabers",
