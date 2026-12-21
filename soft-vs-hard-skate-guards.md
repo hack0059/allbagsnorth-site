@@ -26,7 +26,7 @@ Soft guards, often called soakers, are fabric covers with an absorbent lining. T
 
 ## Does a player need both?
 
-Most players do best with soft guards every day, since that's where blades spend most of their time. Hard guards matter most at rinks with long walks on bare floors. [AllBagsNorth custom skate guards](https://allbagsnorth.com/skate-guards) are a soft guard with a rubber sole: the terry lining dries the blades in the bag, and the sole lets players walk short distances, like from the locker room to the bench.
+Most players do best with soft guards every day, since that's where blades spend most of their time. Hard guards matter most at rinks with long walks on bare floors. [AllBagsNorth custom skate guards](https://allbagsnorth.com/skate-guards) are soft guards: the terry lining pulls water off the steel and the canvas cover protects the edges in the bag. They are not made for walking, so keep a hard pair for that.
 
 ## Sizing and fit
 
@@ -46,7 +46,7 @@ Soft guards, sometimes called soakers, cover the blades in the bag. The absorben
 
 ## Can you walk on soft skate guards?
 
-Basic soft guards have no sole and are not made for walking. AllBagsNorth guards add a rubber sole, so players can walk a short distance, like from the locker room to the bench, in them.
+No. Soft guards are made for drying and protecting blades after skating and in the bag, and AllBagsNorth guards are the same. Use hard guards for walking.
 
 ## What size skate guards do I need?
 
