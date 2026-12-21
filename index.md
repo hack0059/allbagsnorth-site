@@ -16,7 +16,7 @@ Hockey bags in your team's colors with the team logo, plus your player's name an
 
 ## Pick your team
 
-Don't see your team? [Design one with your logo and colors](https://allbagsnorth.com/custom-team-hockey-bags) in your colors with your logo.
+Don't see your team? [Design one with your logo and colors](https://allbagsnorth.com/custom-team-hockey-bags) .
 
 ## Skate guards in your team colors
 

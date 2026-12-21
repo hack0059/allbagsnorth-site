@@ -155,7 +155,7 @@ def to_markdown(title, path, body):
 
 CSS = inline_css()
 
-def page(slug, path, title, desc, body, extra_head=""):
+def page(slug, path, title, desc, body, extra_head="", image="/assets/img/bag-spl-loons.webp"):
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == path else ""}>{t}</a>' for h, t in NAV)
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -169,7 +169,9 @@ def page(slug, path, title, desc, body, extra_head=""):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{SITE}{path}">
-<meta property="og:image" content="{SITE}/assets/img/bag-spl-loons.webp">
+<meta property="og:site_name" content="AllBagsNorth">
+<meta property="og:image" content="{image if image.startswith("http") else SITE + image}">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/bigshoulders-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -305,7 +307,7 @@ f"""
   <div class="section-head"><div><span class="kicker">Shop by team</span><h2>Pick your team</h2></div>
   <a class="btn ghost" href="/shop">All team bags</a></div>
   <div class="cards" data-products></div>
-  <p class="muted" style="margin-top:24px">Don't see your team? <a href="/custom-team-hockey-bags">Design one with your logo and colors</a> in your colors with your logo.</p>
+  <p class="muted" style="margin-top:24px">Don't see your team? <a href="/custom-team-hockey-bags">Design one with your logo and colors</a>.</p>
 </div></section>
 
 <section class="board"><div class="wrap grid2">
@@ -505,7 +507,7 @@ f"""
   </div>
 </div></section>
 <section class="white"><div class="wrap"><p class="muted" style="margin:0"><strong>Other team bags:</strong> {others} &middot; <a href="/custom-team-hockey-bags">Don't see your team? Design a custom bag</a></p></div></section>
-""", head)
+""", head, image=t["image"])
 
 for _t in TEAMS:
     team_page(_t)
@@ -639,7 +641,7 @@ f"""
     ("What are AllBagsNorth skate guards made of?", "A durable canvas outer in your team colors, a soft terry lining that wicks water off the blade, and a stretch fit. They're soft guards for drying and storing blades, not for walking."),
     ("Which size do I need?", "Youth fits most youth skates; Adult fits most junior and senior skates."),
     ("How much do custom skate guards cost?", f"${gs:.2f} a pair, or ${ga:.2f} when added to a team bag."),
-    ("When will they arrive?", f"Guards are made to order and ship in about {LEADTIME}, with any bags on the same order.")]))
+    ("When will they arrive?", f"Guards are made to order and ship in about {LEADTIME}, with any bags on the same order.")]), image="/assets/img/guards-real-loons.webp")
 
 
 FAQS = [
