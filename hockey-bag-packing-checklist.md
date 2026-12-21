@@ -1,4 +1,4 @@
-# Hockey Bag Packing Checklist for Youth Players | AllBagsNorth
+# Youth Hockey Bag Packing Checklist | AllBagsNorth
 
 Source: https://allbagsnorth.com/hockey-bag-packing-checklist
 

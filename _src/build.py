@@ -676,7 +676,7 @@ CHECKLIST_FAQS = [
  ("How do you keep a hockey bag from smelling?", "Take everything out and hang it to dry after every skate, leave the bag open, and wash the base layers each time. Gear that stays zipped up wet is what causes the smell."),
  ("How do you keep hockey bags from getting mixed up?", "Put the player's name and number on the outside of the bag, and keep a tracker such as an AirTag in an inside pocket."),
 ]
-page("hockey-bag-packing-checklist", "/hockey-bag-packing-checklist", "Hockey Bag Packing Checklist for Youth Players | AllBagsNorth",
+page("hockey-bag-packing-checklist", "/hockey-bag-packing-checklist", "Youth Hockey Bag Packing Checklist | AllBagsNorth",
      "A simple youth hockey bag checklist: every piece of gear to pack, the small extras parents forget, tournament weekend add-ons and how to pack it all.",
 """
 <div class="pagehead"><div class="wrap"><span class="kicker">Guide</span><h1>Hockey bag packing checklist</h1>
