@@ -670,6 +670,62 @@ page("faq", "/faq", "Custom Hockey Bag FAQ: Prices & Team Orders | AllBagsNorth"
 </div></section>
 """, faq_ld(FAQS))
 
+CHECKLIST_FAQS = [
+ ("What should be in a youth hockey bag?", "Skates, helmet with face mask, mouthguard, neck guard, shoulder pads, elbow pads, gloves, hockey pants, shin guards, pelvic protector, hockey socks and jerseys, plus a stick carried separately. Add tape, spare laces, a towel and a water bottle."),
+ ("Do youth hockey players have to wear a neck guard?", "In USA Hockey youth, girls, high school and junior play, yes. Neck laceration protectors have been required in games and practices since August 1, 2024. Check with your association for its own rules too."),
+ ("How do you keep a hockey bag from smelling?", "Take everything out and hang it to dry after every skate, leave the bag open, and wash the base layers each time. Gear that stays zipped up wet is what causes the smell."),
+ ("How do you keep hockey bags from getting mixed up?", "Put the player's name and number on the outside of the bag, and keep a tracker such as an AirTag in an inside pocket."),
+]
+page("hockey-bag-packing-checklist", "/hockey-bag-packing-checklist", "Hockey Bag Packing Checklist for Youth Players | AllBagsNorth",
+     "A simple youth hockey bag checklist: every piece of gear to pack, the small extras parents forget, tournament weekend add-ons and how to pack it all.",
+"""
+<div class="pagehead"><div class="wrap"><span class="kicker">Guide</span><h1>Hockey bag packing checklist</h1>
+<p class="muted" style="max-width:42em">The worst time to find out a glove is missing is ten minutes before warm-ups. Run through this list the night before, and let your player do the packing: the list makes it easy for them to own it.</p></div></div>
+<section class="white"><div class="wrap prose" style="max-width:820px">
+  <h2>The gear: head to toe</h2>
+  <p>Count from the top down and nothing gets skipped.</p>
+  <ul>
+    <li><strong>Head and neck:</strong> helmet with face mask, mouthguard, neck guard</li>
+    <li><strong>Upper body:</strong> shoulder pads, elbow pads, gloves</li>
+    <li><strong>Lower body:</strong> pelvic protector, hockey pants, shin guards</li>
+    <li><strong>Feet:</strong> skates, with soft guards on the blades</li>
+    <li><strong>Clothing:</strong> base layer, hockey socks, both jerseys (home and away)</li>
+    <li><strong>Outside the bag:</strong> stick, and a spare if you have one</li>
+  </ul>
+  <p>The neck guard is easy to forget and hard to borrow. USA Hockey has required neck laceration protectors for youth, girls, high school and junior players in games and practices since August 1, 2024.</p>
+  <h2>The small stuff that saves a game</h2>
+  <ul>
+    <li>Stick tape and sock tape</li>
+    <li>Spare laces and a spare mouthguard</li>
+    <li>A small screwdriver and a couple of helmet screws</li>
+    <li>A towel for drying the blades</li>
+    <li>A full water bottle with the player's name on it</li>
+    <li>Bandages and a hair tie</li>
+  </ul>
+  <h2>Extras for a tournament weekend</h2>
+  <ul>
+    <li>A second base layer and second pair of skate socks, so the next game starts dry</li>
+    <li>A bag for wet clothes</li>
+    <li>Snacks that can handle a cold rink</li>
+    <li>Warm clothes and shoes for between games</li>
+    <li>The schedule, rink addresses and hotel details saved on your phone</li>
+  </ul>
+  <h2>How to pack it</h2>
+  <p>Pack in reverse. What goes on last goes in first, so skates and helmet sit at the bottom or in their own section, and the base layer is on top. Keep the skates away from soft gear, since sharp edges cut fabric. Small items go in an end pocket, always the same one.</p>
+  <p>Dividers make this easier. <a href="/shop">AllBagsNorth team bags</a> have padded dividers that keep skates, helmet and gloves apart, end pockets for tape and a water bottle, and a hidden pocket sized for an AirTag (sold separately).</p>
+  <h2>After the game</h2>
+  <ol>
+    <li>Wipe the blades dry and put <a href="/skate-guards">soft skate guards</a> on.</li>
+    <li>Count the gear back in, head to toe, before you leave the locker room.</li>
+    <li>At home, take everything out, hang it up and leave the bag open.</li>
+  </ol>
+  <h2>Put a name on it</h2>
+  <p>When a whole team carries the same bag, a name and number is what gets yours home. Team bags with an iron-on name and number are """ + f"${TEAMS[0]['options'][1]['price']:.2f}" + """, or """ + f"${TEAMS[0]['options'][2]['price']:.2f}" + """ embroidered. They're made to order and ship in about """ + LEADTIME + """. Ordering for a full team? <a href="/custom-team-hockey-bags">Send your logo and colors</a> for a mockup and quote.</p>
+""" + "".join(f"<h2>{q}</h2>\n<p>{a}</p>\n" for q, a in CHECKLIST_FAQS) + """
+  <p><a class="btn" href="/shop">Shop team bags</a> <a class="btn ghost" href="/skate-guards">Shop skate guards</a></p>
+</div></section>
+""", faq_ld(CHECKLIST_FAQS))
+
 page("404", "/404", "Page not found | AllBagsNorth", "Page not found.",
 """<div class="pagehead"><div class="wrap"><span class="kicker">Offside</span><h1>Page not found</h1><p><a class="btn" href="/">Back to home</a></p></div></div>""",
 '<meta name="robots" content="noindex">')
@@ -695,7 +751,7 @@ f"""
 
 
 today = datetime.date.today().isoformat()
-urls = ["/", "/shop"] + ["/" + x["slug"] for x in TEAMS] + ["/custom-team-hockey-bags", "/skate-guards", "/faq", "/about", "/contact", "/order", "/terms", "/privacy"]
+urls = ["/", "/shop"] + ["/" + x["slug"] for x in TEAMS] + ["/custom-team-hockey-bags", "/skate-guards", "/faq", "/about", "/contact", "/order", "/hockey-bag-packing-checklist", "/terms", "/privacy"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 _bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"]
