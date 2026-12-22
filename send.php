@@ -19,7 +19,7 @@ if (in_array($_POST['form'] ?? '', ['presale', 'presale_done'], true) && $_SERVE
   $f = fn($k, $m) => trim(mb_substr(preg_replace('/[\r\n\0]+/', ' ', (string)($_POST[$k] ?? '')), 0, $m));
   if ($_POST['form'] === 'presale' && !file_exists($file)) {
     $rec = ['ref' => $ref, 'started' => date('c'), 'checkout_returned' => null, 'team' => $f('team', 60), 'option' => $f('option', 60),
-            'variant' => $f('variant', 60), 'quantity' => (int)$f('quantity', 3), 'name_on_bag' => strtoupper($f('pname', 18)), 'number' => $f('pnum', 2)];
+            'variant' => $f('variant', 60), 'quantity' => (int)$f('quantity', 3), 'name_on_bag' => strtoupper($f('pname', 18)), 'number' => $f('pnum', 2), 'phone' => $f('phone', 20)];
     if ($f('guards_variant', 60) !== '') {
       $rec['guards'] = ['variant' => $f('guards_variant', 60), 'size' => $f('guards_size', 10), 'text' => strtoupper($f('guards_text', 40)), 'quantity' => (int)$f('guards_qty', 3)];
     }
@@ -67,7 +67,7 @@ if ($form === 'newsletter') {
     $body .= "Logo: not uploaded (ask the customer to email it)\n";
   }
 } else {
-  $fields = ['name' => 'Name', 'item' => 'Interested in', 'quantity' => 'Quantity', 'team' => 'Team / name on bag', 'colors' => 'Colors', 'needed_by' => 'Needed by', 'message' => 'Details'];
+  $fields = ['name' => 'Name', 'phone' => 'Phone', 'item' => 'Interested in', 'quantity' => 'Quantity', 'team' => 'Team / name on bag', 'colors' => 'Colors', 'needed_by' => 'Needed by', 'message' => 'Details'];
   $body = "New order question from allbagsnorth.com\n\nEmail: $email\n";
   foreach ($fields as $k => $label) { $body .= $label . ': ' . clean($_POST[$k] ?? '') . "\n"; }
   $subject = 'Order question from ' . oneline($_POST['name'] ?? $email, 80);
