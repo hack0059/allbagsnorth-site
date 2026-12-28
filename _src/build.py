@@ -671,6 +671,50 @@ page("faq", "/faq", "Custom Hockey Bag FAQ: Prices & Team Orders | AllBagsNorth"
 </div></section>
 """, faq_ld(FAQS))
 
+TEAMORDER_FAQS = [
+ ("What is the minimum for a custom team hockey bag order?", "10 bags per design. Every bag in the order shares the same logo and colors, and each one can carry a different player name and number."),
+ ("How long does a team order take?", "Bags are made to order and ship in about " + LEADTIME + " after you approve the mockup and the order is placed. Allow a few extra days for the mockup and for collecting names and numbers."),
+ ("Is there a team discount?", "Yes. Team orders of 10 or more bags get 10% off. Associations can choose a fundraiser instead, where 15% of the order total goes back to the association."),
+ ("Can we use our association's logo?", "Yes, with the board's permission. Send the logo file with your request and tell us who approved it. AllBagsNorth is an independent business and isn't affiliated with any team or association."),
+ ("Can we add matching skate guards?", "Yes. Custom skate guards in team colors can carry the team name or each player's name and number, in youth and adult sizes. Add them to the same quote."),
+]
+page("ordering-team-hockey-bags", "/ordering-team-hockey-bags", "How to Order Matching Hockey Bags for a Team | AllBagsNorth",
+     "A team manager's guide to ordering matching hockey bags: the 10-bag minimum, collecting names and numbers, logo approval, timing and team pricing.",
+"""
+<div class="pagehead"><div class="wrap"><span class="kicker">Guide</span><h1>How to order matching hockey bags for your team</h1>
+<p class="muted" style="max-width:42em">Matching bags make a team look like a team, and a name and number on each one ends the locker room mix-ups. Here is how a team order works, from the first email to the bags arriving, so the manager isn't chasing details at the last minute.</p></div></div>
+<section class="white"><div class="wrap prose" style="max-width:820px">
+  <h2>1. Start with the basics</h2>
+  <p>Before you ask for a quote, have three things ready:</p>
+  <ul>
+    <li><strong>How many bags:</strong> the minimum is 10 per design. Count players and coaches, and add one or two for late joiners.</li>
+    <li><strong>The logo:</strong> the best file you have. A vector file (AI, EPS, SVG or PDF) is ideal, but a clear PNG works for the mockup.</li>
+    <li><strong>The colors:</strong> your team's main and accent colors. If you know the exact shades, include them.</li>
+  </ul>
+  <h2>2. Get the logo approved</h2>
+  <p>Association and school logos usually belong to the association or school. Check with your board or athletic director before ordering bags with the logo, and tell us who approved it. It saves a delay later.</p>
+  <h2>3. Ask for a mockup and quote</h2>
+  <p><a href="/custom-team-hockey-bags">Send your logo and colors</a> and we'll reply with a free mockup of the bag in your colors and a quote for your team. Nothing is ordered until you approve both.</p>
+  <h2>4. Collect names and numbers</h2>
+  <p>This is the step that takes longest, so start it while you wait for the mockup. A shared spreadsheet with one row per player works well:</p>
+  <ul>
+    <li>Name exactly as it should appear on the bag (check the spelling with each family)</li>
+    <li>Jersey number</li>
+    <li>Iron-on or embroidered name and number</li>
+    <li>Skate guards, if they want them, and youth or adult size</li>
+  </ul>
+  <p>Not sure which finish to pick? Iron-on is heat-applied lettering. Embroidered is stitched into the fabric for a raised, longer-lasting finish. Many teams pick one finish for everyone so the bags match exactly.</p>
+  <h2>5. Plan the timing</h2>
+  <p>Every bag is made to order with your logo and each player's name and number, so bags ship in about """ + LEADTIME + """ after the order is placed. Count back from the day you want them, and leave time for the mockup and for collecting names. The easy times to order are spring, for next season, and late summer, before tryouts and the first practices.</p>
+  <h2>6. Team pricing</h2>
+  <p>Single bags with a name and number are """ + f"${TEAMS[0]['options'][1]['price']:.2f}" + """ iron-on or """ + f"${TEAMS[0]['options'][2]['price']:.2f}" + """ embroidered. Team orders of 10 or more get 10% off. Associations can choose a fundraiser instead, with 15% of the order total going back to the association. Matching <a href="/skate-guards">skate guards</a> can go on the same order.</p>
+  <h2>What every bag includes</h2>
+  <p>Your team logo and colors, the player's name and number, padded dividers that keep skates, helmet and gloves apart, end pockets for tape and a water bottle, and a hidden pocket sized for an AirTag (sold separately).</p>
+""" + "".join(f"<h2>{q}</h2>\n<p>{a}</p>\n" for q, a in TEAMORDER_FAQS) + """
+  <p><a class="btn" href="/custom-team-hockey-bags">Get a free mockup and quote</a> <a class="btn ghost" href="/shop">See team bags</a></p>
+</div></section>
+""", faq_ld(TEAMORDER_FAQS))
+
 page("404", "/404", "Page not found | AllBagsNorth", "Page not found.",
 """<div class="pagehead"><div class="wrap"><span class="kicker">Offside</span><h1>Page not found</h1><p><a class="btn" href="/">Back to home</a></p></div></div>""",
 '<meta name="robots" content="noindex">')
@@ -696,7 +740,7 @@ f"""
 
 
 today = datetime.date.today().isoformat()
-urls = ["/", "/shop"] + ["/" + x["slug"] for x in TEAMS] + ["/custom-team-hockey-bags", "/skate-guards", "/faq", "/about", "/contact", "/order", "/terms", "/privacy"]
+urls = ["/", "/shop"] + ["/" + x["slug"] for x in TEAMS] + ["/custom-team-hockey-bags", "/skate-guards", "/faq", "/about", "/contact", "/order", "/ordering-team-hockey-bags", "/terms", "/privacy"]
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 _bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "Googlebot"]
