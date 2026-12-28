@@ -47,6 +47,12 @@
   var money = function (n) { return "$" + n.toFixed(2); };
   var API = "https://api-ecommerce.hostinger.com/v2";
   var G = window.ABN_GUARDS;
+  // Returns a cleaned phone number, or "" after showing an error.
+  var readPhone = function (root, msg) {
+    var el = root.querySelector("[data-phone]"), v = (el.value || "").trim();
+    if (v.replace(/\D/g, "").length < 10) { msg.hidden = false; msg.textContent = "Please enter a mobile phone number so we can text you about pickup or delivery."; el.focus(); return ""; }
+    return v;
+  };
   var newRef = function () { return "ABN-" + Date.now().toString(36).toUpperCase().slice(-6) + Math.random().toString(36).slice(2, 4).toUpperCase(); };
   // Save the personalization privately, then open the store checkout. Falls back to the order form.
   var checkout = function (items, pre, btn, msg, fallback, label) {
@@ -108,6 +114,7 @@
           '<p class="hint" style="margin:4px 0 0">Leave the number blank if you only want a name. Ordering several bags? Reply to your confirmation email with the other names and numbers.</p></div>' +
           (G ? '<div class="gaddon"><label class="gchk"><input type="checkbox" data-g> <span>Add matching skate guards</span><b>+' + money(G.addon.price) + '</b></label>' + guardFields("SMITH").replace('<div class="gopts">', '<div class="gopts" hidden>') + '</div>' : '') +
           '<p class="leadtime"' + (o0.instock ? ' hidden' : '') + '>&#9201; <span><b>Made to order.</b> Ships in about ' + (window.ABN_LEADTIME || "3–6 weeks") + '.</span></p>' +
+          '<label class="phone">Mobile phone (for pickup/delivery texts)<input type="tel" inputmode="tel" autocomplete="tel" maxlength="20" data-phone placeholder="952-555-0123" required></label>' +
           '<div class="buyrow"><label class="qty">Qty <input type="number" min="1" max="50" value="1" data-qty></label>' +
           '<button class="btn" type="button" data-buy>Buy now</button></div>' +
           '<p class="hcard-note" data-msg hidden></p>' +
@@ -146,6 +153,7 @@
         card.querySelector("[data-pname]").focus(); return;
       }
       if (pnum && !/^[0-9]{1,2}$/.test(pnum)) { msg.hidden = false; msg.textContent = "Numbers can be 0–99."; return; }
+      var phone = readPhone(card, msg); if (!phone) return;
       var gd = null, gbox = card.querySelector("[data-g]");
       if (G && gbox && gbox.checked) {
         gd = readGuards(card, t, pname, pnum);
@@ -154,13 +162,13 @@
       msg.hidden = true;
       var ref = newRef();
       var items = [{ variant_id: o.variant, quantity: qty }];
-      if (o.field) items[0].custom_field_values = [{ custom_field_id: o.field, value: ((pname + " " + pnum).trim() || "See order notes") + (qty > 1 ? " (other names: reply to confirmation email)" : "") }];
-      var pre = { ref: ref, team: t.team, option: o.label, variant: o.variant, quantity: String(qty), pname: pname, pnum: pnum };
+      if (o.field) items[0].custom_field_values = [{ custom_field_id: o.field, value: ((pname + " " + pnum).trim() || "See order notes") + (qty > 1 ? " (other names: reply to confirmation email)" : "") + " | Phone: " + phone }];
+      var pre = { ref: ref, team: t.team, option: o.label, variant: o.variant, quantity: String(qty), pname: pname, pnum: pnum, phone: phone };
       if (gd) {
         items.push({ variant_id: G.addon.sizes[gd.size], quantity: qty });
         pre.guards_variant = G.addon.sizes[gd.size]; pre.guards_size = gd.size; pre.guards_text = gd.text; pre.guards_qty = String(qty);
       }
-      var fallback = "/order?item=" + encodeURIComponent(t.team + " — " + o.label + (pname || pnum ? " — " + pname + " " + pnum : "") + (gd ? " + skate guards (" + gd.size + ", " + gd.text + ")" : "")) + "&qty=" + qty;
+      var fallback = "/order?item=" + encodeURIComponent(t.team + " — " + o.label + (pname || pnum ? " — " + pname + " " + pnum : "") + (gd ? " + skate guards (" + gd.size + ", " + gd.text + ")" : "")) + "&qty=" + qty + "&phone=" + encodeURIComponent(phone);
       checkout(items, pre, btn, msg, fallback, "Buy now");
     });
   }
@@ -177,6 +185,7 @@
       '<p class="hint" data-gsample style="margin:-4px 0 0" hidden>Photo shows a sample design; yours will be in your team\'s colors.</p>' +
       guardFields("SMITH") +
       '<p class="leadtime">&#9201; <span><b>Made to order.</b> Ships in about ' + (window.ABN_LEADTIME || "3–6 weeks") + '.</span></p>' +
+      '<label class="phone">Mobile phone (for pickup/delivery texts)<input type="tel" inputmode="tel" autocomplete="tel" maxlength="20" data-phone placeholder="952-555-0123" required></label>' +
       '<div class="buyrow"><label class="qty">Qty <input type="number" min="1" max="50" value="1" data-qty></label><button class="btn" type="button" data-gbuy>Buy now</button></div>' +
       '<p class="hcard-note" data-msg hidden></p></div></article>';
     var gc = gb.querySelector(".gcard");
@@ -194,12 +203,13 @@
       var t = T[+gb.querySelector("[data-gteam]").value], m = gb.querySelector("[data-msg]"), btn = this;
       var gd = readGuards(gb, t);
       if (typeof gd === "string") { m.hidden = false; m.textContent = gd; return; }
+      var phone = readPhone(gb, m); if (!phone) return;
       m.hidden = true;
       var qty = Math.max(1, Math.min(50, parseInt(gb.querySelector("[data-qty]").value, 10) || 1));
       var v = G.solo.sizes[gd.size], ref = newRef();
       checkout([{ variant_id: v, quantity: qty }],
         { ref: ref, team: t.team, option: "Skate guards only", variant: "", quantity: "0", pname: "", pnum: "",
-          guards_variant: v, guards_size: gd.size, guards_text: gd.text, guards_qty: String(qty) },
+          guards_variant: v, guards_size: gd.size, guards_text: gd.text, guards_qty: String(qty), phone: phone },
         btn, m, "/order?item=" + encodeURIComponent("Skate guards — " + t.team + " — " + gd.size + " — " + gd.text) + "&qty=" + qty, "Buy now");
     });
   }
@@ -214,6 +224,7 @@
     item.value = v;
   }
   var qty = document.querySelector("#quantity"); if (qty && q("qty")) qty.value = q("qty");
+  var ph = document.querySelector("#phone"); if (ph && q("phone")) ph.value = q("phone");
 
   var msg = document.querySelector("[data-form-msg]");
   if (msg) {
