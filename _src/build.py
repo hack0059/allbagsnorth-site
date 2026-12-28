@@ -417,6 +417,7 @@ f"""
       <div><label for="team">Team / association</label><input id="team" name="team"></div>
       <div><label for="colors">Team colors</label><input id="colors" name="colors" placeholder="e.g. navy and gold"></div>
     </div>
+    <div><label for="phone">Mobile phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
     <div><label for="needed_by">Needed by (optional)</label><input id="needed_by" name="needed_by" type="date"></div>
     <div><label for="message">Names, numbers, logo details or questions</label><textarea id="message" name="message"></textarea></div>
     <button class="btn" type="submit">Send</button>
@@ -579,7 +580,7 @@ f"""
         <div><label for="email">Email</label><input id="email" type="email" name="email" required autocomplete="email"></div>
       </div>
       <div class="row2">
-        <div><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div><label for="phone">Mobile phone</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
         <div><label for="needed_by">Needed by (optional)</label><input id="needed_by" name="needed_by" type="date"></div>
       </div>
       <div><label for="message">Notes (full roster names/numbers, logo placement, questions)</label><textarea id="message" name="message"></textarea></div>
