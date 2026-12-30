@@ -32,6 +32,20 @@ Plus: end pockets for tape and a water bottle, and a hidden pocket sized for an 
 
 [Shop team bags](https://allbagsnorth.com/shop)
 
+## Features parents love
+
+### Hidden AirTag pocket
+
+A hidden pocket sized for an Apple AirTag (sold separately) so you can find the bag at the rink, a hotel or a tournament.
+
+### Padded dividers
+
+Three compartments keep pads and gloves, helmet and skates apart, and wet gear away from clean clothes.
+
+### End pockets
+
+Room for tape, a water bottle and the little extras that always go missing.
+
 ## Skate guards in your team colors
 
 Soft, stretchy canvas guards with a terry lining that dries the blades and protects them in the bag. Printed with the team name or the player's name and number. Youth and adult sizes.
@@ -39,20 +53,6 @@ Soft, stretchy canvas guards with a terry lining that dries the blades and prote
 $24.99 a pair, on their own or added to a bag
 
 [Shop skate guards](https://allbagsnorth.com/skate-guards)
-
-## Why players love them
-
-### Team logo, your name
-
-The team logo embroidered on the side, plus the player's name and number, embroidered or iron-on.
-
-### Hidden AirTag pocket
-
-A hidden pocket sized for an Apple AirTag lets you track the bag at rinks, hotels and tournaments.
-
-### Divided compartments
-
-Padded dividers separate skates, helmet and gloves, and end pockets hold tape, a bottle and extras.
 
 ## Bags we've made
 

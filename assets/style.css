@@ -299,3 +299,5 @@ footer.site .legal{border-top:1px solid #2a313b;margin-top:40px;padding-top:20px
 .pinlist{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
 .pinlist li{display:flex;align-items:center;gap:10px;font-weight:600}
 .pinlist b{width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem;flex:none}
+.feat .ficon{position:absolute;left:24px;top:20px;width:56px;height:56px;color:var(--ink)}
+.feat h3{margin-top:64px}

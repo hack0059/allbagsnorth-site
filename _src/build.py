@@ -331,6 +331,15 @@ f"""
   </div>
 </div></section>
 
+<section><div class="wrap">
+  <div class="section-head"><div><span class="kicker">Built for the rink</span><h2>Features parents love</h2></div></div>
+  <div class="grid3">
+    <div class="jersey feat"><svg class="ficon" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="40" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8 26h48" stroke="currentColor" stroke-width="3" stroke-dasharray="4 3"/><circle cx="32" cy="40" r="9" fill="#fff" stroke="var(--accent)" stroke-width="3"/><circle cx="32" cy="40" r="3" fill="var(--accent)"/><path d="M44 8a12 12 0 0 1 0 12M49 4a18 18 0 0 1 0 20" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/></svg><h3>Hidden AirTag pocket</h3><p>A hidden pocket sized for an Apple AirTag (sold separately) so you can find the bag at the rink, a hotel or a tournament.</p></div>
+    <div class="jersey feat"><svg class="ficon" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="14" width="52" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 14v36M26 32h32" stroke="var(--accent)" stroke-width="3"/><text x="16" y="36" font-size="9" font-weight="800" text-anchor="middle" fill="currentColor">1</text><text x="42" y="26" font-size="9" font-weight="800" text-anchor="middle" fill="currentColor">2</text><text x="42" y="45" font-size="9" font-weight="800" text-anchor="middle" fill="currentColor">3</text></svg><h3>Padded dividers</h3><p>Three compartments keep pads and gloves, helmet and skates apart, and wet gear away from clean clothes.</p></div>
+    <div class="jersey feat"><svg class="ficon" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 22h44v28a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10 30h44" stroke="currentColor" stroke-width="3"/><rect x="18" y="6" width="10" height="24" rx="3" fill="none" stroke="var(--accent)" stroke-width="3"/><circle cx="42" cy="24" r="8" fill="none" stroke="var(--accent)" stroke-width="3"/><circle cx="42" cy="24" r="3" fill="none" stroke="var(--accent)" stroke-width="2"/></svg><h3>End pockets</h3><p>Room for tape, a water bottle and the little extras that always go missing.</p></div>
+  </div>
+</div></section>
+
 <section class="board"><div class="wrap grid2">
   <img class="photo" src="/assets/img/guards-real-loons.webp" alt="Custom skate guards in team colors with LOONS printed on the side" width="1200" height="900" loading="lazy">
   <div>
@@ -342,14 +351,6 @@ f"""
   </div>
 </div></section>
 
-<section><div class="wrap">
-  <div class="section-head"><div><span class="kicker">Built for the rink</span><h2>Why players love them</h2></div></div>
-  <div class="grid3">
-    <div class="jersey"><span class="no" aria-hidden="true">07</span><h3>Team logo, your name</h3><p>The team logo embroidered on the side, plus the player's name and number, embroidered or iron-on.</p></div>
-    <div class="jersey"><span class="no" aria-hidden="true">19</span><h3>Hidden AirTag pocket</h3><p>A hidden pocket sized for an Apple AirTag lets you track the bag at rinks, hotels and tournaments.</p></div>
-    <div class="jersey"><span class="no" aria-hidden="true">99</span><h3>Divided compartments</h3><p>Padded dividers separate skates, helmet and gloves, and end pockets hold tape, a bottle and extras.</p></div>
-  </div>
-</div></section>
 
 <section class="board"><div class="wrap">
   <div class="section-head"><div><span class="kicker" style="color:var(--gold)">On the ice</span><h2>Bags we've made</h2></div>
