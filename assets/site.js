@@ -282,6 +282,15 @@
 
 
 
+  // Home hero: thumbnails swap the main photo
+  var hm = document.querySelector("[data-hero-main]");
+  if (hm) document.querySelectorAll(".hero-thumbs button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      hm.removeAttribute("srcset"); hm.src = b.getAttribute("data-src"); hm.alt = b.getAttribute("data-alt");
+      document.querySelectorAll(".hero-thumbs button").forEach(function (x) { x.classList.toggle("on", x === b); });
+    });
+  });
+
   var y = document.querySelector("[data-year]"); if (y) y.textContent = new Date().getFullYear();
 })();
 

@@ -298,8 +298,15 @@ f"""
     <ul class="chips"><li>Padded dividers</li><li>Hidden AirTag pocket</li><li>Team logo</li><li>Name &amp; number</li></ul>
   </div>
   <div class="hero-photo">
-    <img src="/assets/img/bag-navy-team.webp" alt="Navy Prior Lake Lakers team hockey bag with gold and white straps and embroidered Lakers logo" width="1280" height="960" fetchpriority="high">
-    <div class="sticker">Team bags from<b>$109.99</b></div>
+    <div class="hero-main">
+      <img data-hero-main src="/assets/img/bag-navy-team.webp" alt="Navy Prior Lake Lakers team hockey bag with gold and white straps and embroidered Lakers logo" width="1280" height="960" fetchpriority="high">
+      <div class="sticker">Team bags from<b>$109.99</b></div>
+    </div>
+    <div class="hero-thumbs">
+      <button type="button" class="on" data-src="/assets/img/bag-navy-team.webp" data-alt="Navy Prior Lake Lakers team hockey bag with gold and white straps and embroidered Lakers logo" aria-label="Show the team bag"><img src="/assets/img/bag-navy-team.webp" alt="" width="1280" height="960" loading="lazy"><span>The bag</span></button>
+      <button type="button" data-src="/assets/img/bag-interior-navy.webp" data-alt="Inside a navy AllBagsNorth hockey bag showing padded dividers forming three compartments" aria-label="Show inside the bag"><img src="/assets/img/bag-interior-navy.webp" alt="" width="1600" height="1200" loading="lazy"><span>Inside</span></button>
+      <button type="button" data-src="/assets/img/guards-real-lakers.webp" data-alt="Custom Lakers skate guards in team colors" aria-label="Show matching skate guards"><img src="/assets/img/guards-real-lakers.webp" alt="" width="1200" height="900" loading="lazy"><span>Skate guards</span></button>
+    </div>
   </div>
 </div></section>
 
