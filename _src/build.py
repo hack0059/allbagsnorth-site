@@ -341,7 +341,7 @@ f"""
 </div></section>
 
 <section class="white"><div class="wrap grid2">
-  <img class="photo" src="/assets/img/bag-interior-dividers.webp" alt="Inside an open hockey bag showing padded dividers that create separate gear compartments" width="1280" height="960" loading="lazy">
+  <img class="photo" src="/assets/img/bag-interior-navy.webp" alt="Top-down view inside a navy AllBagsNorth hockey bag showing padded dividers forming separate compartments for skates, helmet and gear" width="1600" height="1200" loading="lazy">
   <div>
     <span class="kicker">Inside the bag</span>
     <h2>A spot for every piece of gear</h2>
@@ -389,7 +389,7 @@ f"""
     <p><strong>Organized storage:</strong> padded dividers and end pockets so every piece of gear has a place.</p>
     <p><a class="btn" href="/shop">Shop team bags</a></p>
   </div>
-  <img class="photo" src="/assets/img/bag-interior-green.webp" alt="Inside a green AllBagsNorth hockey bag showing the divided main compartment" width="1600" height="1200" loading="lazy">
+  <img class="photo" src="/assets/img/bag-interior-dividers.webp" alt="Inside an open hockey bag showing padded dividers that create separate gear compartments" width="1280" height="960" loading="lazy">
 </div></section>
 {NEWSLETTER}
 """)
