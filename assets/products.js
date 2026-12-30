@@ -56,18 +56,18 @@ window.ABN_TEAMS = [
   "image_srcset": "/assets/img/bag-spl-loons-800.webp 800w, /assets/img/bag-spl-loons.webp 1600w",
   "options": [
    {
-    "label": "In stock, black: ships in 2\u20133 days",
-    "variant": "variant_01M9VB3PF2DD5BJ0M7K38Z77NG",
-    "price": 109.99,
-    "instock": true,
-    "qty": 3
-   },
-   {
     "label": "In stock, red: ships in 2\u20133 days",
     "variant": "variant_01M9VB3SAPF3G71Z1BW7PG2E58",
     "price": 109.99,
     "instock": true,
     "qty": 1
+   },
+   {
+    "label": "In stock, black: ships in 2\u20133 days",
+    "variant": "variant_01M9VB3PF2DD5BJ0M7K38Z77NG",
+    "price": 109.99,
+    "instock": true,
+    "qty": 3
    },
    {
     "label": "Team bag",
