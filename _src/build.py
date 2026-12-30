@@ -298,7 +298,7 @@ f"""
     <ul class="chips"><li>Padded dividers</li><li>Hidden AirTag pocket</li><li>Team logo</li><li>Name &amp; number</li></ul>
   </div>
   <div class="hero-photo">
-    <img src="/assets/img/bag-spl-loons.webp" alt="White SPL Loons team hockey bag with the loon logo and black trim" width="1600" height="1200" fetchpriority="high">
+    <img src="/assets/img/bag-navy-team.webp" alt="Navy Prior Lake Lakers team hockey bag with gold and white straps and embroidered Lakers logo" width="1280" height="960" fetchpriority="high">
     <div class="sticker">Team bags from<b>$109.99</b></div>
   </div>
 </div></section>
