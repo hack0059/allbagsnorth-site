@@ -155,7 +155,7 @@ def to_markdown(title, path, body):
 
 CSS = inline_css()
 
-def page(slug, path, title, desc, body, extra_head="", image="/assets/img/bag-spl-loons.webp"):
+def page(slug, path, title, desc, body, extra_head="", image="/assets/img/bag-spl-loons-red.webp"):
     nav = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == path else ""}>{t}</a>' for h, t in NAV)
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -227,7 +227,7 @@ ORG = {"@context": "https://schema.org", "@type": ["Organization", "OnlineStore"
        "address": {"@type": "PostalAddress", "addressLocality": "Prior Lake", "addressRegion": "MN", "addressCountry": "US"},
        "contactPoint": [{"@type": "ContactPoint", "contactType": "customer service", "telephone": PHONE, "email": EMAIL, "url": SITE + "/contact", "areaServed": "US", "availableLanguage": "English"},
                         {"@type": "ContactPoint", "contactType": "sales", "telephone": PHONE, "email": EMAIL, "url": SITE + "/order", "areaServed": "US", "availableLanguage": "English"}],
-       "founder": {"@type": "Person", "name": "Dan Hackert"}, "foundingLocation": "Prior Lake, Minnesota", "image": SITE + "/assets/img/bag-spl-loons.webp",
+       "founder": {"@type": "Person", "name": "Dan Hackert"}, "foundingLocation": "Prior Lake, Minnesota", "image": SITE + "/assets/img/bag-spl-loons-red.webp",
        "description": "Minnesota seller of custom team hockey bags with the team logo, the player's embroidered or iron-on name and number, padded divided compartments and a hidden AirTag pocket, plus matching custom skate guards. Made to order; team orders of 10+ welcome.",
        "areaServed": [{"@type": "City", "name": c} for c in ("Prior Lake, MN", "Shakopee, MN", "Savage, MN", "Edina, MN", "Minneapolis-Saint Paul, MN")] + [{"@type": "Country", "name": "United States"}],
        "priceRange": "$24.99-$139.99", "currenciesAccepted": "USD", "paymentAccepted": "Credit card, PayPal",
@@ -268,7 +268,7 @@ _HOME_ITEMS = _home_products()
 HOME_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
     {"@type": "WebPage", "@id": SITE + "/#webpage", "url": SITE + "/", "name": "Custom Team Hockey Bags with Name & Number | AllBagsNorth",
      "about": {"@id": SITE + "/#store"}, "mainEntity": {"@id": SITE + "/#products"}, "inLanguage": "en-US",
-     "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "/assets/img/bag-spl-loons.webp"}},
+     "primaryImageOfPage": {"@type": "ImageObject", "url": SITE + "/assets/img/bag-spl-loons-red.webp"}},
     {"@type": "ItemList", "@id": SITE + "/#products", "name": "Custom team hockey bags and skate guards", "numberOfItems": len(_HOME_ITEMS),
      "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": it} for i, it in enumerate(_HOME_ITEMS)]},
     {"@type": "Service", "@id": SITE + "/custom-team-hockey-bags#service", "name": "Custom team hockey bag design", "serviceType": "Custom embroidered team hockey bags",
@@ -365,7 +365,7 @@ f"""
   <div class="gallery">
     <figure><img src="/assets/img/bag-navy-team.webp" alt="Navy Lakers Hockey bag with gold and white straps and embroidered logo" width="1280" height="960" loading="lazy"><figcaption>Lakers Hockey</figcaption></figure>
     <figure><img src="/assets/img/bag-edina-real.webp" alt="Green Edina Hockey bag with gold and white straps and embroidered shield logo" width="1200" height="900" loading="lazy"><figcaption>Edina Hockey</figcaption></figure>
-    <figure><img src="/assets/img/bag-spl-loons.webp" alt="White SPL Loons hockey bag with the loon logo and black zippers" width="1600" height="1200" loading="lazy"><figcaption>SPL Loons</figcaption></figure>
+    <figure><img src="/assets/img/bag-spl-loons-red.webp" alt="Red SPL Loons hockey bag with black straps and the embroidered Shakopee Prior Lake Hockey loon logo" width="1184" height="888" loading="lazy"><figcaption>SPL Loons</figcaption></figure>
   </div>
 </div></section>
 

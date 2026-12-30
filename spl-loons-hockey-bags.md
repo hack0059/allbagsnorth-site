@@ -4,7 +4,7 @@ Source: https://allbagsnorth.com/spl-loons-hockey-bags
 
 # SPL Loons Hockey Bags
 
-Custom SPL Loons hockey bags in black, white and silver with the team logo on the side. Add your player's name and number, iron-on or embroidered. Every bag has padded divided compartments and a hidden AirTag pocket.
+Custom SPL Loons hockey bags in red or black with the team logo on the side. Add your player's name and number, iron-on or embroidered. Every bag has padded divided compartments and a hidden AirTag pocket.
 
 ## Pricing
 
@@ -16,7 +16,7 @@ Custom SPL Loons hockey bags in black, white and silver with the team logo on th
 
 ## What's included
 
-Team logo: the SPL Loons logo on the side of the bag in black, white and silver.
+Team logo: the SPL Loons logo on the side of the bag in red or black.
 
 Name & number (optional): iron-on is heat-applied lettering; embroidered is stitched into the fabric for a raised, longer-lasting finish.
 

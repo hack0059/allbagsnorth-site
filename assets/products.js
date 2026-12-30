@@ -44,16 +44,16 @@ window.ABN_TEAMS = [
   "team": "SPL Loons",
   "nick": "SPL",
   "colors": [
-   "#111111",
-   "#ffffff"
+   "#c8102e",
+   "#111111"
   ],
-  "image": "/assets/img/bag-spl-loons.webp",
-  "alt": "White SPL Loons hockey bag with the Shakopee Prior Lake Hockey loon logo on the side",
+  "image": "/assets/img/bag-spl-loons-red.webp",
+  "alt": "Red SPL Loons hockey bag with black straps and the Shakopee Prior Lake Hockey loon logo on the side",
   "guard_text": "LOONS",
   "guard_image": "/assets/img/guards-real-loons.webp",
   "guard_player_image": "/assets/img/guards-player-loons.webp",
   "page": "/spl-loons-hockey-bags",
-  "image_srcset": "/assets/img/bag-spl-loons-800.webp 800w, /assets/img/bag-spl-loons.webp 1600w",
+  "image_srcset": "/assets/img/bag-spl-loons-red-800.webp 800w, /assets/img/bag-spl-loons-red.webp 1184w",
   "options": [
    {
     "label": "In stock, black: ships in 2\u20133 days",

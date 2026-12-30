@@ -25,9 +25,9 @@ TEAMS = [
     },
     {
         "id": "spl-loons", "guard_player_image": "/assets/img/guards-player-loons.webp", "guard_text": "LOONS", "guard_image": "/assets/img/guards-real-loons.webp", "slug": "spl-loons-hockey-bags", "team": "SPL Loons", "nick": "SPL",
-        "page_title": "SPL Loons Hockey Bags", "colors": ["#111111", "#ffffff"], "color_words": "black, white and silver",
-        "image": "/assets/img/bag-spl-loons.webp",
-        "alt": "White SPL Loons hockey bag with the Shakopee Prior Lake Hockey loon logo on the side",
+        "page_title": "SPL Loons Hockey Bags", "colors": ["#c8102e", "#111111"], "color_words": "red or black",
+        "image": "/assets/img/bag-spl-loons-red.webp",
+        "alt": "Red SPL Loons hockey bag with black straps and the Shakopee Prior Lake Hockey loon logo on the side",
         "options": opts("variant_01M8R1891JXH8HEWY5CSCRTQCV", "variant_01M8R18AQJ9FXSTXP55M021MG5", "variant_01M8R18C4WTDG42X49Y0F9KABV"),
         "stock": [
             {"label": "black", "variant": "variant_01M9VB3PF2DD5BJ0M7K38Z77NG", "qty": 3},
