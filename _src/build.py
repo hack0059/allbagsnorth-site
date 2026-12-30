@@ -305,7 +305,7 @@ f"""
     <div class="hero-thumbs">
       <button type="button" class="on" data-src="/assets/img/bag-navy-team.webp" data-alt="Navy Prior Lake Lakers team hockey bag with gold and white straps and embroidered Lakers logo" aria-label="Show the team bag"><img src="/assets/img/bag-navy-team.webp" alt="" width="1280" height="960" loading="lazy"><span>The bag</span></button>
       <button type="button" data-src="/assets/img/bag-interior-navy.webp" data-alt="Inside a navy AllBagsNorth hockey bag showing padded dividers forming three compartments" aria-label="Show inside the bag"><img src="/assets/img/bag-interior-navy.webp" alt="" width="1600" height="1200" loading="lazy"><span>Inside</span></button>
-      <button type="button" data-src="/assets/img/guards-real-lakers.webp" data-alt="Custom Lakers skate guards in team colors" aria-label="Show matching skate guards"><img src="/assets/img/guards-real-lakers.webp" alt="" width="1200" height="900" loading="lazy"><span>Skate guards</span></button>
+      <button type="button" data-src="/assets/img/airtag-pocket.svg" data-alt="Illustration of the hidden pocket sized for an Apple AirTag inside the bag" aria-label="Show the hidden AirTag pocket"><img src="/assets/img/airtag-pocket.svg" alt="" width="1200" height="900" loading="lazy"><span>AirTag pocket</span></button>
     </div>
   </div>
 </div></section>
