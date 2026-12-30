@@ -6,17 +6,31 @@ Source: https://allbagsnorth.com/
 
 Hockey bags in your team's colors with the team logo, plus your player's name and number, embroidered or iron-on. Divided compartments keep gear organized, and a hidden AirTag pocket keeps the bag from going missing.
 
+- Padded dividers
+
+- Hidden AirTag pocket
+
 - Team logo
 
 - Name & number
 
-- AirTag pocket
-
-- Divided compartments
-
 ## Pick your team
 
 Don't see your team? [Design one with your logo and colors](https://allbagsnorth.com/custom-team-hockey-bags) .
+
+## A spot for every piece of gear
+
+Padded dividers split the main compartment, so gear stays organized and wet gear stays away from clean clothes.
+
+- 1 Pads & gloves
+
+- 2 Helmet
+
+- 3 Skates
+
+Plus: end pockets for tape and a water bottle, and a hidden pocket sized for an Apple AirTag.
+
+[Shop team bags](https://allbagsnorth.com/shop)
 
 ## Skate guards in your team colors
 
@@ -43,12 +57,6 @@ Padded dividers separate skates, helmet and gloves, and end pockets hold tape, a
 ## Bags we've made
 
 Every team gets its own colors, straps and embroidered logo.
-
-## A spot for every piece of gear
-
-Padded dividers split the main compartment so skates, helmet and gloves each have their own space, and wet gear stays away from clean clothes. End pockets hold tape, a water bottle and the AirTag.
-
-[Shop team bags](https://allbagsnorth.com/shop)
 
 ## Three periods and you're done
 

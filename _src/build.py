@@ -295,7 +295,7 @@ f"""
     <h1>Your team.<br>Your name.<br><span class="red">Your bag.</span></h1>
     <p class="lead">Hockey bags in your team's colors with the team logo, plus your player's name and number, embroidered or iron-on. Divided compartments keep gear organized, and a hidden AirTag pocket keeps the bag from going missing.</p>
     <div class="ctas"><a class="btn" href="/shop">Shop team bags</a><a class="btn ghost" href="/custom-team-hockey-bags">Custom team</a></div>
-    <ul class="chips"><li>Team logo</li><li>Name &amp; number</li><li>AirTag pocket</li><li>Divided compartments</li></ul>
+    <ul class="chips"><li>Padded dividers</li><li>Hidden AirTag pocket</li><li>Team logo</li><li>Name &amp; number</li></ul>
   </div>
   <div class="hero-photo">
     <img src="/assets/img/bag-spl-loons.webp" alt="White SPL Loons team hockey bag with the loon logo and black trim" width="1600" height="1200" fetchpriority="high">
@@ -308,6 +308,27 @@ f"""
   <a class="btn ghost" href="/shop">All team bags</a></div>
   <div class="cards" data-products></div>
   <p class="muted" style="margin-top:24px">Don't see your team? <a href="/custom-team-hockey-bags">Design one with your logo and colors</a>.</p>
+</div></section>
+
+<section class="white"><div class="wrap grid2">
+  <figure class="pins">
+    <img class="photo" src="/assets/img/bag-interior-navy.webp" alt="Top-down view inside a navy AllBagsNorth hockey bag showing padded dividers forming three separate compartments" width="1600" height="1200" loading="lazy">
+    <span class="pin" style="left:22%;top:36%" aria-hidden="true">1</span>
+    <span class="pin" style="left:66%;top:20%" aria-hidden="true">2</span>
+    <span class="pin" style="left:66%;top:50%" aria-hidden="true">3</span>
+  </figure>
+  <div>
+    <span class="kicker">Inside the bag</span>
+    <h2>A spot for every piece of gear</h2>
+    <p class="muted">Padded dividers split the main compartment, so gear stays organized and wet gear stays away from clean clothes.</p>
+    <ol class="pinlist">
+      <li><b>1</b> Pads &amp; gloves</li>
+      <li><b>2</b> Helmet</li>
+      <li><b>3</b> Skates</li>
+    </ol>
+    <p><strong>Plus:</strong> end pockets for tape and a water bottle, and a hidden pocket sized for an Apple AirTag.</p>
+    <p><a class="btn" href="/shop">Shop team bags</a></p>
+  </div>
 </div></section>
 
 <section class="board"><div class="wrap grid2">
@@ -340,15 +361,6 @@ f"""
   </div>
 </div></section>
 
-<section class="white"><div class="wrap grid2">
-  <img class="photo" src="/assets/img/bag-interior-navy.webp" alt="Top-down view inside a navy AllBagsNorth hockey bag showing padded dividers forming separate compartments for skates, helmet and gear" width="1600" height="1200" loading="lazy">
-  <div>
-    <span class="kicker">Inside the bag</span>
-    <h2>A spot for every piece of gear</h2>
-    <p class="muted">Padded dividers split the main compartment so skates, helmet and gloves each have their own space, and wet gear stays away from clean clothes. End pockets hold tape, a water bottle and the AirTag.</p>
-    <p><a class="btn" href="/shop">Shop team bags</a></p>
-  </div>
-</div></section>
 
 <section><div class="wrap">
   <div class="section-head"><div><span class="kicker">How it works</span><h2>Three periods and you're done</h2></div></div>
