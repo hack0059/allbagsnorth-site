@@ -174,7 +174,7 @@ window.ABN_TEAMS = [
 ];
 window.ABN_GUARDS = {
  "addon": {
-  "price": 29.99,
+  "price": 24.99,
   "product": "prod_01M8RX081W53ZMTFZGFQ2Y1D6S",
   "sizes": {
    "Youth": "variant_01M8RX0CB4JDKH81HM6J0N31TX",
@@ -182,7 +182,7 @@ window.ABN_GUARDS = {
   }
  },
  "solo": {
-  "price": 34.99,
+  "price": 24.99,
   "product": "prod_01M8RX097JD2BJDQ69S5GT90G4",
   "sizes": {
    "Youth": "variant_01M8RX0DMPEZ0BEH1BD2778V54",

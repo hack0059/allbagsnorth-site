@@ -8,11 +8,9 @@ Soft, stretchy skate guards in your team colors with the team name, or your play
 
 ## Pricing
 
-- Skate guards (pair): $34.99
+- Skate guards (pair): $24.99
 
-- Added to a team bag: $29.99
-
-Buying a bag too? Tick “Add matching skate guards” on the [bag card](https://allbagsnorth.com/shop) to get the $29.99 price, and they ship together.
+Buying a bag too? Tick “Add matching skate guards” on the [bag card](https://allbagsnorth.com/shop) and they ship together.
 
 ## What they're like
 

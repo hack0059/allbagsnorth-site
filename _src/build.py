@@ -230,7 +230,7 @@ ORG = {"@context": "https://schema.org", "@type": ["Organization", "OnlineStore"
        "founder": {"@type": "Person", "name": "Dan Hackert"}, "foundingLocation": "Prior Lake, Minnesota", "image": SITE + "/assets/img/bag-spl-loons.webp",
        "description": "Minnesota seller of custom team hockey bags with the team logo, the player's embroidered or iron-on name and number, padded divided compartments and a hidden AirTag pocket, plus matching custom skate guards. Made to order; team orders of 10+ welcome.",
        "areaServed": [{"@type": "City", "name": c} for c in ("Prior Lake, MN", "Shakopee, MN", "Savage, MN", "Edina, MN", "Minneapolis-Saint Paul, MN")] + [{"@type": "Country", "name": "United States"}],
-       "priceRange": "$29.99-$139.99", "currenciesAccepted": "USD", "paymentAccepted": "Credit card, PayPal",
+       "priceRange": "$24.99-$139.99", "currenciesAccepted": "USD", "paymentAccepted": "Credit card, PayPal",
        "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "US", "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted", "merchantReturnLink": SITE + "/terms"},
        "knowsAbout": ["custom hockey bags", "team hockey bags", "youth hockey equipment bags", "hockey skate guards"]}
 if SAME_AS:
@@ -337,7 +337,7 @@ f"""
     <span class="kicker" style="color:var(--gold)">New: matching skate guards</span>
     <h2>Skate guards in your team colors</h2>
     <p>Soft, stretchy canvas guards with a terry lining that dries the blades and protects them in the bag. Printed with the team name or the player's name and number. Youth and adult sizes.</p>
-    <p><strong>$29.99</strong> added to a bag &middot; $34.99 on their own</p>
+    <p><strong>$24.99</strong> a pair, on their own or added to a bag</p>
     <p><a class="btn" href="/skate-guards">Shop skate guards</a></p>
   </div>
 </div></section>
@@ -613,7 +613,7 @@ GUARD_LD = {"@context": "https://schema.org", "@type": "Product", "name": "Custo
                        "availability": "https://schema.org/MadeToOrder", "url": f"{SITE}/skate-guards", "seller": {"@id": SITE + "/#store"},
                        "shippingDetails": SHIPPING_LD, "hasMerchantReturnPolicy": RETURN_LD}}
 page("skate-guards", "/skate-guards", "Custom Team Skate Guards with Name & Number | AllBagsNorth",
-     f"Soft skate guards in team colors with the team or player name and number. Terry lining, youth and adult sizes. ${gs:.2f}, or ${ga:.2f} with a bag.",
+     f"Soft skate guards in team colors with the team or player name and number. Terry lining, youth and adult sizes. ${gs:.2f} a pair.",
 f"""
 <div class="pagehead"><div class="wrap"><span class="kicker">New</span><h1>Custom team skate guards</h1>
 <p class="muted" style="max-width:42em">Soft, stretchy skate guards in your team colors with the team name, or your player's name and number. The terry lining soaks up moisture to protect the blades after skating and in the bag. Youth and adult sizes.</p></div></div>
@@ -621,8 +621,8 @@ f"""
   <div data-guards></div>
   <div class="prose">
     <h2 style="margin-top:0">Pricing</h2>
-    <table class="pricing"><tbody><tr><td>Skate guards (pair)</td><td>${gs:.2f}</td></tr><tr><td>Added to a team bag</td><td>${ga:.2f}</td></tr></tbody></table>
-    <p class="muted">Buying a bag too? Tick &ldquo;Add matching skate guards&rdquo; on the <a href="/shop">bag card</a> to get the ${ga:.2f} price, and they ship together.</p>
+    <table class="pricing"><tbody><tr><td>Skate guards (pair)</td><td>${gs:.2f}</td></tr></tbody></table>
+    <p class="muted">Buying a bag too? Tick &ldquo;Add matching skate guards&rdquo; on the <a href="/shop">bag card</a> and they ship together.</p>
     <h2>What they're like</h2>
     <p><strong>Outside:</strong> durable canvas, the same fabric as our bags, in your team colors.</p>
     <p><strong>Inside:</strong> soft terry that wicks water off the blade to help prevent rust.</p>
@@ -661,7 +661,7 @@ FAQS = [
  ("What is AllBagsNorth?", "AllBagsNorth is a small Minnesota business in Prior Lake that makes custom team hockey bags and matching custom skate guards for youth and adult players and teams."),
  ("What makes AllBagsNorth bags different from other team hockey bags?", "Each bag combines the team logo and the player's embroidered or iron-on name and number with padded removable dividers that keep skates, helmet and gloves apart, end pockets for tape and a water bottle, and a hidden pocket sized for an Apple AirTag. Most custom team bags have one open compartment, and most bags with dividers can't carry your team's logo."),
  ("Which teams do you make bags for?", "Prior Lake Lakers, SPL Loons (Shakopee Prior Lake), Edina Hornets and Shakopee Sabers are ready to order online. Any other team can send its logo and colors for a custom design."),
- ("How much does a custom hockey bag cost?", "Team bags start at $109.99. Add an iron-on name and number for $129.99 or an embroidered name and number for $139.99. Matching skate guards are $29.99 with a bag or $34.99 on their own."),
+ ("How much does a custom hockey bag cost?", "Team bags start at $109.99. Add an iron-on name and number for $129.99 or an embroidered name and number for $139.99. Matching skate guards are $24.99 a pair."),
  ("How long does it take?", f"Bags are made to order and ship in about {LEADTIME}. Plain team bags that are in stock ship in 2 to 3 days."),
  ("Can a whole team order matching bags?", "Yes. Team orders of 10 or more personalized bags get 10% off, or the association can choose a fundraiser where 15% of the order total goes back to the team. Each player's bag can have a different name and number."),
  ("Can you make a bag with our own logo?", "Yes. Upload your logo and pick a bag color and accent color on the custom team page; there is a 10-bag minimum for new team logos, and we reply with a mockup and quote, usually within 1 business day."),
@@ -725,7 +725,7 @@ Contact: {EMAIL}, {PHONE_DISPLAY}. Serves Prior Lake, Shakopee, Savage, Edina an
 - [Custom / new team bag]({SITE}/custom-team-hockey-bags): upload your logo, choose bag and accent colors; 10-bag minimum; mockup and quote within about 1 business day
 
 ## Skate guards
-- [Custom skate guards]({SITE}/skate-guards): canvas outer in team colors, terry lining, soft guards (not for walking), team name or player name/number; youth and adult; ${GUARDS['solo']['price']:.2f}, or ${GUARDS['addon']['price']:.2f} with a bag
+- [Custom skate guards]({SITE}/skate-guards): canvas outer in team colors, terry lining, soft guards (not for walking), team name or player name/number; youth and adult; ${GUARDS['solo']['price']:.2f} a pair
 
 ## Info
 - [FAQ]({SITE}/faq): prices, lead times, team orders, AirTag pocket, returns

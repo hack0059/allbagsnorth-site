@@ -36,7 +36,7 @@ Plus: end pockets for tape and a water bottle, and a hidden pocket sized for an 
 
 Soft, stretchy canvas guards with a terry lining that dries the blades and protects them in the bag. Printed with the team name or the player's name and number. Youth and adult sizes.
 
-$29.99 added to a bag · $34.99 on their own
+$24.99 a pair, on their own or added to a bag
 
 [Shop skate guards](https://allbagsnorth.com/skate-guards)
 

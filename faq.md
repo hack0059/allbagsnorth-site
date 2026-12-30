@@ -20,7 +20,7 @@ Prior Lake Lakers, SPL Loons (Shakopee Prior Lake), Edina Hornets and Shakopee S
 
 ## How much does a custom hockey bag cost?
 
-Team bags start at $109.99. Add an iron-on name and number for $129.99 or an embroidered name and number for $139.99. Matching skate guards are $29.99 with a bag or $34.99 on their own.
+Team bags start at $109.99. Add an iron-on name and number for $129.99 or an embroidered name and number for $139.99. Matching skate guards are $24.99 a pair.
 
 ## How long does it take?
 

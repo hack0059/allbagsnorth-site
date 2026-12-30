@@ -24,7 +24,7 @@ Divided compartments: padded dividers keep skates, helmet and gloves apart, and 
 
 Hidden AirTag pocket: sized for an Apple AirTag (sold separately) so you can find the bag at the rink, a hotel or a tournament.
 
-Matching skate guards: add [custom skate guards](https://allbagsnorth.com/skate-guards) printed with Sabers or your player's name and number, $29.99 with a bag.
+Matching skate guards: add [custom skate guards](https://allbagsnorth.com/skate-guards) printed with Sabers or your player's name and number, $24.99 with a bag.
 
 ## Ordering for the whole team?
 

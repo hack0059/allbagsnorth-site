@@ -54,9 +54,9 @@ TEAMS = [
 
 # Custom skate guards (made to order, ship with the next factory order). Prices in USD.
 GUARDS = {
-    "addon": {"price": 29.99, "product": "prod_01M8RX081W53ZMTFZGFQ2Y1D6S",
+    "addon": {"price": 24.99, "product": "prod_01M8RX081W53ZMTFZGFQ2Y1D6S",
               "sizes": {"Youth": "variant_01M8RX0CB4JDKH81HM6J0N31TX", "Adult": "variant_01M8RX0P86PX4943P5G90ZKAG0"}},
-    "solo":  {"price": 34.99, "product": "prod_01M8RX097JD2BJDQ69S5GT90G4",
+    "solo":  {"price": 24.99, "product": "prod_01M8RX097JD2BJDQ69S5GT90G4",
               "sizes": {"Youth": "variant_01M8RX0DMPEZ0BEH1BD2778V54", "Adult": "variant_01M8RX0QHFWWZTP7QDS2PNYC71"}},
 }
 
