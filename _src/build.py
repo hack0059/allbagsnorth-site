@@ -305,7 +305,7 @@ f"""
     <div class="hero-thumbs">
       <button type="button" class="on" data-src="/assets/img/bag-navy-team.webp" data-alt="Navy Prior Lake Lakers team hockey bag with gold and white straps and embroidered Lakers logo" aria-label="Show the team bag"><img src="/assets/img/bag-navy-team.webp" alt="" width="1280" height="960" loading="lazy"><span>The bag</span></button>
       <button type="button" data-src="/assets/img/bag-interior-navy.webp" data-alt="Inside a navy AllBagsNorth hockey bag showing padded dividers forming three compartments" aria-label="Show inside the bag"><img src="/assets/img/bag-interior-navy.webp" alt="" width="1600" height="1200" loading="lazy"><span>Inside</span></button>
-      <button type="button" data-src="/assets/img/airtag-pocket.webp" data-alt="Zippered inside pocket of a red AllBagsNorth hockey bag with elastic sleeves that hold an Apple AirTag" aria-label="Show the hidden AirTag pocket"><img src="/assets/img/airtag-pocket.webp" alt="" width="1200" height="900" loading="lazy"><span>AirTag pocket</span></button>
+      <button type="button" data-src="/assets/img/airtag-pocket-real.webp" data-alt="An Apple AirTag tucked into the elastic sleeve inside the zippered pocket of a red AllBagsNorth hockey bag" aria-label="Show the hidden AirTag pocket"><img src="/assets/img/airtag-pocket-real.webp" alt="" width="1200" height="900" loading="lazy"><span>AirTag pocket</span></button>
     </div>
   </div>
 </div></section>
